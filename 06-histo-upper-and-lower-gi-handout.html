@@ -1,0 +1,1498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Histology of the gastrointestinal tract · lecture handout</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.legend { margin-top: auto; font-size: .84em; color: var(--muted); border-top: .8pt solid var(--rule); padding-top: 1.5mm }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .75mm 1.5mm }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=4f1a5b16">
+<script src="study/study.js?v=4f1a5b16" defer></script>
+</head>
+<body data-subject="gi">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>3000268 Alimentary System I · GI Block</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Histology of the gastrointestinal tract</h1>
+  <p class="meta">Vinida Bundit, MD, PhD (UCSF) · Department of Anatomy</p>
+  <p class="meta">Source: 06 Histo Upper&amp;LowerGI Jan69 .pdf (92 pages; the slides print no numbers, so PDF page numbers are used)</p>
+  <p class="meta">24 topics · 42 past-paper items from AC68–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/gi-1-handouts/06-histo-upper-and-lower-gi-handout.html"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h1m2 0h4m1 0h1m1 0h6m6 0h7m-37 1h1m5 0h1m1 0h4m1 0h1m3 0h1m2 0h1m1 0h3m1 0h1m3 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m1 0h2m4 0h3m3 0h5m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m3 0h4m1 0h1m1 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m2 0h3m1 0h1m2 0h2m3 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h1m1 0h2m4 0h6m2 0h2m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m1 0h2m1 0h1m1 0h4m4 0h1m3 0h2m-29 1h1m1 0h2m1 0h3m1 0h2m1 0h1m2 0h4m2 0h3m2 0h2m2 0h1m2 0h1m1 0h2m-37 1h2m2 0h2m2 0h1m1 0h2m3 0h1m1 0h1m1 0h3m1 0h1m4 0h1m2 0h1m1 0h1m1 0h1m-36 1h4m1 0h4m1 0h1m6 0h2m1 0h2m1 0h3m2 0h3m1 0h1m-33 1h2m2 0h2m2 0h7m3 0h1m1 0h1m1 0h5m2 0h2m3 0h1m-34 1h1m2 0h4m2 0h1m1 0h2m2 0h2m1 0h1m4 0h4m1 0h2m1 0h1m1 0h3m-33 1h2m1 0h4m2 0h1m1 0h3m1 0h3m2 0h1m1 0h8m2 0h1m-37 1h2m1 0h2m1 0h1m4 0h1m1 0h1m4 0h3m4 0h1m2 0h3m1 0h1m1 0h1m-33 1h2m1 0h1m2 0h2m1 0h1m2 0h3m4 0h2m3 0h1m1 0h2m1 0h2m2 0h1m-33 1h5m4 0h1m5 0h8m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-37 1h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m1 0h5m2 0h1m2 0h1m2 0h4m-37 1h3m2 0h3m1 0h1m4 0h3m1 0h1m1 0h1m1 0h1m4 0h1m2 0h7m-34 1h2m2 0h1m5 0h2m1 0h2m2 0h1m3 0h1m7 0h1m2 0h1m-36 1h1m1 0h5m2 0h2m2 0h3m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h2m3 0h1m-35 1h3m4 0h3m2 0h1m1 0h1m1 0h4m1 0h1m1 0h2m1 0h1m4 0h1m-34 1h1m1 0h2m1 0h2m2 0h1m2 0h2m2 0h3m2 0h5m2 0h1m1 0h2m3 0h1m-35 1h3m1 0h1m1 0h4m3 0h2m4 0h1m4 0h1m3 0h1m2 0h5m-37 1h3m3 0h1m2 0h1m1 0h1m2 0h1m2 0h2m3 0h11m1 0h1m1 0h1m-35 1h1m1 0h2m1 0h3m5 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h7m-36 1h4m1 0h1m2 0h2m1 0h3m1 0h1m2 0h1m2 0h1m2 0h2m1 0h3m2 0h3m-36 1h1m1 0h2m4 0h1m1 0h2m1 0h1m1 0h2m4 0h2m4 0h1m1 0h1m2 0h1m3 0h1m-31 1h1m2 0h1m4 0h1m3 0h5m2 0h2m1 0h5m1 0h1m-27 1h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h6m1 0h2m3 0h1m1 0h3m-37 1h7m1 0h6m1 0h1m1 0h1m2 0h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h3m3 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m2 0h4m4 0h2m2 0h2m5 0h6m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h3m2 0h2m1 0h5m2 0h1m1 0h1m1 0h1m1 0h2m1 0h5m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m3 0h1m2 0h5m4 0h1m1 0h1m-33 1h1m5 0h1m2 0h1m2 0h3m1 0h1m2 0h2m3 0h2m1 0h1m1 0h1m1 0h4m-35 1h7m1 0h2m2 0h3m2 0h1m1 0h1m3 0h4m2 0h2m1 0h5"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1XiE_8BaZB8J7R1h4j9fPtBGT4YKh0kFP"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h4m4 0h1m1 0h2m2 0h1m3 0h1m3 0h7m-37 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h6m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h5m1 0h3m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h3m1 0h4m3 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m2 0h1m2 0h1m3 0h1m3 0h3m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m1 0h3m3 0h3m3 0h1m2 0h2m-29 1h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m-37 1h1m1 0h1m2 0h1m5 0h3m2 0h1m1 0h1m3 0h1m1 0h4m1 0h2m3 0h3m-37 1h2m1 0h4m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m1 0h2m1 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m1 0h2m9 0h2m4 0h2m-34 1h1m2 0h4m1 0h3m1 0h2m2 0h1m2 0h2m3 0h1m3 0h1m1 0h2m1 0h2m1 0h1m-37 1h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h4m1 0h2m1 0h3m2 0h5m1 0h1m1 0h2m-31 1h3m2 0h2m2 0h2m2 0h5m1 0h4m1 0h1m2 0h4m-37 1h2m2 0h1m4 0h1m1 0h4m2 0h1m1 0h2m2 0h2m2 0h7m1 0h2m-37 1h2m1 0h1m2 0h4m7 0h1m1 0h2m7 0h1m1 0h3m-33 1h1m2 0h3m1 0h2m2 0h2m1 0h1m5 0h1m3 0h1m1 0h4m1 0h1m3 0h2m-37 1h2m2 0h3m8 0h1m1 0h1m2 0h1m1 0h3m2 0h7m2 0h1m-37 1h1m2 0h2m4 0h1m1 0h4m3 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-34 1h2m4 0h1m3 0h1m4 0h1m4 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m4 0h2m3 0h1m1 0h1m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m4 0h1m-35 1h3m1 0h7m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m1 0h1m1 0h2m3 0h2m7 0h3m1 0h2m4 0h1m1 0h4m1 0h1m-35 1h7m1 0h3m3 0h4m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-34 1h1m3 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-37 1h2m1 0h1m2 0h2m5 0h1m2 0h1m1 0h8m1 0h3m1 0h1m2 0h1m1 0h1m-33 1h2m3 0h2m4 0h2m5 0h1m1 0h1m4 0h1m3 0h1m-34 1h7m1 0h1m2 0h1m2 0h1m4 0h2m2 0h2m3 0h5m1 0h2m-28 1h2m1 0h2m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m-33 1h7m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m6 0h1m1 0h3m2 0h1m2 0h2m2 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h2m4 0h1m1 0h3m3 0h1m1 0h6m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h3m8 0h1m1 0h1m3 0h2m2 0h1m1 0h1m-35 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h3m2 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m4 0h2m1 0h1m3 0h1m4 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h9m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1"/></svg><span>All GI I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC ที่ตรงกับเรื่องนั้นไม่เกิน 4 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้ ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ไม่ใช่แค่ถาม AI ความรู้นอกสไลด์มีแค่ในบรรทัด m.) x.) [USMLE] กับคำอธิบายเฉลย และสไลด์จริงอยู่หน้าเดียวกันให้เทียบได้เสมอ</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>GI tract map, tongue features and oral mucosae</td><td>2–4</td><td>2</td></tr>
+    <tr><td>2</td><td>Lip, teeth and the developing tooth</td><td>5–8</td><td>3</td></tr>
+    <tr><td>3</td><td>Tooth layers, papillae and the tongue in section</td><td>9–12</td><td>4</td></tr>
+    <tr><td>4</td><td>Taste buds, palate and oral lesions</td><td>13–15</td><td>5</td></tr>
+    <tr><td>5</td><td>Comparing the walls; the esophagus</td><td>16–19</td><td>6</td></tr>
+    <tr><td>6</td><td>Esophageal mucosa, varices and Barrett</td><td>20–23</td><td>7</td></tr>
+    <tr><td>7</td><td>General plan of the GI wall</td><td>24–27</td><td>8</td></tr>
+    <tr><td>8</td><td>GERD, stomach regions and the gastric wall</td><td>28–31</td><td>9</td></tr>
+    <tr><td>9</td><td>Fundic glands and their five cell types</td><td>32–35</td><td>10</td></tr>
+    <tr><td>10</td><td>Gland cell fine structure and products</td><td>36–39</td><td>11</td></tr>
+    <tr><td>11</td><td>Enteroendocrine cells</td><td>40–41</td><td>12</td></tr>
+    <tr><td>12</td><td>Mucosal protection, blood supply and ulcers</td><td>42–45</td><td>13</td></tr>
+    <tr><td>13</td><td>Lower tube: parts and functions</td><td>46–49</td><td>14</td></tr>
+    <tr><td>14</td><td>Six cell types of small-intestine glands</td><td>50–53</td><td>15</td></tr>
+    <tr><td>15</td><td>Gland base in EM and the absorptive surface</td><td>54–57</td><td>16</td></tr>
+    <tr><td>16</td><td>Gastroduodenal junction</td><td>58–61</td><td>17</td></tr>
+    <tr><td>17</td><td>Duodenum and jejunum</td><td>62–65</td><td>18</td></tr>
+    <tr><td>18</td><td>Ileum, the intestinal barrier and Peyer's patches</td><td>66–69</td><td>19</td></tr>
+    <tr><td>19</td><td>M cells, IgA and Paneth granules</td><td>70–73</td><td>20</td></tr>
+    <tr><td>20</td><td>AMPs, the crypt base and small-intestine supply</td><td>74–77</td><td>21</td></tr>
+    <tr><td>21</td><td>Large intestine</td><td>78–81</td><td>22</td></tr>
+    <tr><td>22</td><td>Appendix and colon sections</td><td>82–85</td><td>23</td></tr>
+    <tr><td>23</td><td>Rectum, anal canal and anus</td><td>86–89</td><td>24</td></tr>
+    <tr><td>24</td><td>Clinical lower GI</td><td>90–91</td><td>25</td></tr>
+    <tr><td></td><td>Summary 1: mouth, esophagus and stomach</td><td>2–45</td><td>26</td></tr>
+    <tr><td></td><td>Summary 2: intestines and their defences</td><td>46–91</td><td>27</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 1 of 24</span><span><b>Pages 2–4</b> · p. 2</span></div>
+  <h1>GI tract map, tongue features and oral mucosae</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="06-histo-upper-and-lower-gi-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+    <figure class="slide" data-page="3"><img src="06-histo-upper-and-lower-gi-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="06-histo-upper-and-lower-gi-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Roadmap <small>p. 2–3</small></h2>
+      <ul>
+        <li>Tube: oral cavity → esophagus → stomach → small intestine → appendix → large intestine → anal canal and anus.</li>
+        <li>Digestive glands: salivary glands, liver, gallbladder and <span class="k">pancreas</span>.</li>
+        <li>Upper tube: lips, tongue, teeth, palate, esophagus and the four stomach regions.</li>
+      </ul>
+      <h2>Lingual features <small>p. 3</small></h2>
+      <ul>
+        <li>Lined by <span class="k">moist</span> stratified squamous epithelium with papillae; taste buds hold basal and taste cells.</li>
+        <li>Core: interlacing bundles of <span class="k">skeletal muscle</span> with sero-mucous glands.</li>
+        <li>Four papillae: circumvallate (with <span class="k">von Ebner's glands</span>), fungiform on the margin, foliate (rare in humans), and <span class="k">filiform</span>, which lack taste buds.</li>
+      </ul>
+      <h2>Three oral mucosae <small>p. 4</small></h2>
+      <ul>
+        <li>Masticatory: keratinized stratified squamous, on <span class="k">gingiva</span> and hard palate.</li>
+        <li>Lining: non-keratinized, on lips, cheeks, <span class="k">ventral</span> tongue, soft palate and mouth floor.</li>
+        <li>Specialized: non-keratinized with papillae and taste buds, on the <span class="k">dorsal</span> tongue.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Specialized mucosa of oral cavity is found at? <span class="src">AC81</span>
+        <div class="opts"><span>A. Dorsal tongue</span><span>B. Ventral tongue</span><span>C. Root of tongue</span><span>D. Vulca</span><span>E. Vermiform</span></div></li>
+      <li>Which papillae lack taste buds? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Specialized mucosa, with papillae and taste buds, covers the dorsal tongue (p. 4). No answer key; answered from the slide.</p>
+    <p><b>2.</b> Filiform papillae (p. 3).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 2 of 24</span><span><b>Pages 5–8</b> · p. 3</span></div>
+  <h1>Lip, teeth and the developing tooth</h1>
+  <div class="slides">
+    <figure class="slide" data-page="5"><img src="06-histo-upper-and-lower-gi-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="06-histo-upper-and-lower-gi-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="06-histo-upper-and-lower-gi-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="06-histo-upper-and-lower-gi-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Lip and tooth overview <small>p. 5–6</small></h2>
+      <ul>
+        <li>Tooth parts: enamel, dentine, pulp chamber, periodontal membrane, cementum and apical foramen; gingiva at the neck.</li>
+        <li>Lip section: oral mucous region inside, red <span class="k">vermilion</span> region, and a cutaneous region with hair follicles and sebaceous glands.</li>
+        <li><span class="k">Orbicularis oris</span> muscle fills the core.</li>
+      </ul>
+      <h2>Three calcified tissues <small>p. 7</small></h2>
+      <ul>
+        <li>Enamel: made by ameloblasts, present only during development; the <span class="k">hardest substance</span> of the body, built of enamel rods.</li>
+        <li>Dentin: made by odontoblasts at its inner side; forms the <span class="k">bulk</span> of the tooth; its tubules hold their apical process.</li>
+        <li>Cementum: bonelike, made by <span class="k">cementoblasts</span>; trapped cells become cementocytes.</li>
+        <li>Pulp: blood vessels, <span class="k">lymphatic vessels</span> and connective tissue.</li>
+      </ul>
+      <h2>Tooth bud <small>p. 8</small></h2>
+      <ul>
+        <li>Ameloblasts lie outside the enamel and odontoblasts inside the dentin, around the <span class="k">dental papilla</span>, the future pulp.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is a feature of ameloblasts? <span class="src">AC79</span>
+        <div class="opts"><span>A. During tooth development, enamel moves outward and dentin moves downward</span><span>B. Located peripherally to the dental pulp</span><span>C. Disappear once tooth eruption occurs</span><span>D. Produce mineralized bone</span><span>E. Located in the periodontal ligament</span></div></li>
+      <li>Which cells form dentin? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Ameloblasts exist only while the tooth develops, so they are gone after eruption (p. 7). Peer key C.</p>
+    <p><b>2.</b> Odontoblasts, at the inner side of the dentin (p. 7).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 3 of 24</span><span><b>Pages 9–12</b> · p. 4</span></div>
+  <h1>Tooth layers, papillae and the tongue in section</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="06-histo-upper-and-lower-gi-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="06-histo-upper-and-lower-gi-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="06-histo-upper-and-lower-gi-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="06-histo-upper-and-lower-gi-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Dentin and enamel forming <small>p. 9</small></h2>
+      <ul>
+        <li>From the pulp outward: odontoblasts, <span class="k">predentin</span>, dentin, enamel, ameloblasts, then <span class="k">stellate reticulum</span>.</li>
+      </ul>
+      <h2>Four kinds on the dorsal surface <small>p. 10</small></h2>
+      <ul>
+        <li><span class="k">Vallate</span> ones form a row just in front of the root.</li>
+        <li>Taste buds sit on these, fungiform and foliate ones; <span class="k">filiform</span> ones have none.</li>
+      </ul>
+      <h2>Whole and posterior views <small>p. 11–12</small></h2>
+      <ul>
+        <li>Low power: papillae on top over a thick core of interlacing muscle bundles.</li>
+        <li>Posterior third: the <span class="k">lingual tonsil</span> under non-keratinized epithelium.</li>
+        <li>Foliate papillae carry taste buds; ducts of serous <span class="k">Ebner's glands</span> open nearby.</li>
+        <li>Sero-mucous glands sit among <span class="k">striated</span> muscle bundles.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which papillae form a row in front of the root of the tongue? <span class="src">Check</span></li>
+      <li>Which tonsil sits in the posterior third of the tongue? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Vallate (circumvallate) papillae (p. 10).</p>
+    <p><b>2.</b> The lingual tonsil (p. 12).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 4 of 24</span><span><b>Pages 13–15</b> · p. 5</span></div>
+  <h1>Taste buds, palate and oral lesions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="06-histo-upper-and-lower-gi-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="06-histo-upper-and-lower-gi-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="06-histo-upper-and-lower-gi-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Bud structure <small>p. 13</small></h2>
+      <ul>
+        <li>A pale barrel in the epithelium opens through a <span class="k">pore</span> at the surface.</li>
+        <li>Cells: gustatory (sensory), <span class="k">supporting</span> and <span class="k">basal</span> cells; nerve fibers enter at the base.</li>
+      </ul>
+      <h2>Soft versus hard <small>p. 14</small></h2>
+      <ul>
+        <li>Soft palate: <span class="k">non-keratinized</span> epithelium over a submucosa full of sero-mucous glands.</li>
+        <li>Hard palate: keratinized epithelium and a thin submucosa over <span class="k">bone</span>.</li>
+      </ul>
+      <h2>Mucosal disease <small>p. 15</small></h2>
+      <ul>
+        <li>Herpes simplex ulcerates gingiva and palate; <span class="k">human papillomavirus</span> gives verrucous papillary growths.</li>
+        <li>Hairy leukoplakia on the lateral tongue: <span class="k">Epstein-Barr</span> virus in HIV-positive or immunosuppressed patients; koilocytes in the stratum spinosum.</li>
+        <li><span class="k">Squamous cell carcinoma</span> is the main oral malignancy, mostly lateral tongue and floor of mouth.</li>
+        <li>Melanomas sit on palate and gingiva and are mostly found at <span class="k">advanced stages</span>.</li>
+      </ul>
+<div class="aid">
+        <p>x.) not oral candidiasis, which scrapes off; hairy leukoplakia cannot be scraped away.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient presents with a painless, persistent, non-scrapable white lesion on the lateral margin of the tongue. The lesion has a hairy (papillated) surface and has been present for several weeks. The patient denies pain, bleeding, or recent trauma. Physical examination reveals no ulceration, induration, or cervical lymphadenopathy. This oral lesion is most commonly associated with which condition? <span class="src">AC80</span>
+        <div class="opts"><span>A. Squamous cell carcinoma of the tongue</span><span>B. Human papillomavirus infection</span><span>C. Human immunodeficiency virus infection</span><span>D. Herpes simplex virus infection</span><span>E. COVID-19–related oral inflammation</span></div></li>
+      <li>Name the three cell types in a taste bud. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Hairy leukoplakia is opportunistic EBV in HIV-positive or immunosuppressed patients (p. 15). Peer key 3 (C).</p>
+    <p><b>2.</b> Gustatory (sensory), supporting and basal cells (p. 13).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 5 of 24</span><span><b>Pages 16–19</b> · p. 6</span></div>
+  <h1>Comparing the walls; the esophagus</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="06-histo-upper-and-lower-gi-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="06-histo-upper-and-lower-gi-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="06-histo-upper-and-lower-gi-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="06-histo-upper-and-lower-gi-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Upper versus lower tract <small>p. 16</small></h2>
+      <ul>
+        <li>Four layers run from esophagus to colon.</li>
+        <li>Mucosal features change: pits in the stomach, <span class="k">villi</span> in the small intestine, gland openings in the colon.</li>
+        <li><span class="k">Brunner's</span> glands mark the duodenal submucosa; Peyer's patches the ileum.</li>
+        <li><span class="k">Adventitia</span>, not serosa, on esophagus, duodenum, ascending and descending colon, caecum, appendix and anal canal (p. 82 shows serosa on the appendix).</li>
+      </ul>
+      <h2>Sphincters and muscle zones <small>p. 17–19</small></h2>
+      <ul>
+        <li>Upper sphincter: the <span class="k">cricopharyngeal</span> muscle; it starts swallowing.</li>
+        <li>Lower sphincter: no anatomically distinct sphincter; it prevents <span class="k">reflux</span> of gastric juice.</li>
+        <li>Muscularis externa: upper third <span class="k">striated</span>, middle third mixed, lower third <span class="k">predominantly smooth</span>.</li>
+        <li>Mucosa: <span class="k">longitudinal folds</span> of moist stratified squamous epithelium; submucosa with glands, plexuses and vessels; an outer coat of dense irregular connective tissue.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following structures is under voluntary control? <span class="src">AC79</span>
+        <div class="opts"><span>A. Upper esophageal sphincter</span><span>B. Spiral valve of Heister</span><span>C. Ileocecal valve</span><span>D. Lower esophageal sphincter</span><span>E. Pyloric sphincter</span></div></li>
+      <li>Which of the following statements best reflects an accurate feature of the GI tract? <span class="src">AC80</span>
+        <div class="opts"><span>A. The epithelial lining of the mucosa is uniform from the esophagus to the anal canal</span><span>B. Brunner’s glands are present in the submucosa throughout the small intestine</span><span>C. Meissner’s plexus directly coordinates muscular contractions in the muscularis externa</span><span>D. Goblet cell density remains consistent across intestinal segments</span><span>E. The mucosa exhibits structural variation depending on its functional location</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The upper sphincter is the striated cricopharyngeal muscle (p. 17, 19). Peer key A.</p>
+    <p><b>2. E</b> The mucosa changes by region (p. 16); Brunner's glands are duodenal only. Peer key 5 (E).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 6 of 24</span><span><b>Pages 20–23</b> · p. 7</span></div>
+  <h1>Esophageal mucosa, varices and Barrett</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="06-histo-upper-and-lower-gi-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="06-histo-upper-and-lower-gi-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="06-histo-upper-and-lower-gi-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="06-histo-upper-and-lower-gi-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Muscularis mucosae, top to bottom <small>p. 20–21</small></h2>
+      <ul>
+        <li>Upper esophagus (× 200): skeletal fibers in the muscularis; the muscularis mucosae is <span class="k">not well developed</span>.</li>
+        <li>Lower esophagus: <span class="k">well developed</span>.</li>
+      </ul>
+      <h2>Submucosal veins <small>p. 22</small></h2>
+      <ul>
+        <li>At the lower end, venous plexuses drain to both the <span class="k">systemic</span> and portal systems.</li>
+        <li>Raised portal pressure (chronic liver disease) dilates them into varices; rupture gives <span class="k">hematemesis</span>.</li>
+      </ul>
+      <h2>Clinical points <small>p. 23</small></h2>
+      <ul>
+        <li>Varices and <span class="k">reflux esophagitis</span> give dysphagia with chest pain.</li>
+        <li>Barrett: intestinal <span class="k">metaplasia</span>, lower esophageal epithelium becoming columnar with goblet cells.</li>
+        <li>GERD causes: poor <span class="k">LES tone</span>, raised intra-abdominal pressure, <span class="k">hiatal hernia</span>.</li>
+        <li>Myenteric plexus damage in the lower two-thirds causes <span class="k">achalasia</span>, an LES that fails to relax.</li>
+      </ul>
+<div class="aid">
+        <p>[USMLE] Barrett esophagus raises the risk of esophageal adenocarcinoma.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Patient with chronic alcoholism suddenly experiences hematemesis. Where is the most common location of this lesion? <span class="src">AC81</span>
+        <div class="opts"><span>A. Lower esophageal, submucosa</span><span>B. Upper esophageal, submucosa</span><span>C. Lower esophageal, lamina propria</span><span>D. Upper esophageal, lamina propria</span><span>E. Esophago-cardiac junction, mucosa</span></div></li>
+      <li>Where is the esophageal muscularis mucosae well developed? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Varices are dilated submucosal veins of the lower esophagus (p. 22). No answer key; answered from the slide.</p>
+    <p><b>2.</b> In the lower esophagus (p. 21).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 7 of 24</span><span><b>Pages 24–27</b> · p. 8</span></div>
+  <h1>General plan of the GI wall</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="06-histo-upper-and-lower-gi-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="06-histo-upper-and-lower-gi-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="06-histo-upper-and-lower-gi-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="06-histo-upper-and-lower-gi-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Mucosa and submucosa <small>p. 24–26</small></h2>
+      <ul>
+        <li>Mucosa: epithelial lining, a <span class="k">lamina propria</span> of loose vascular connective tissue with plasma cells, eosinophils and lymphocytes, and muscularis mucosae.</li>
+        <li>Submucosa: lymphoid tissue, <span class="k">sero-mucous</span> glands and the Meissner plexus.</li>
+      </ul>
+      <h2>Muscularis externa and outer coat <small>p. 24, 27</small></h2>
+      <ul>
+        <li>Inner circular layer narrows the lumen; outer longitudinal layer shortens the tube.</li>
+        <li>Sphincters belong to the inner layer; the Auerbach (myenteric) plexus lies between the two layers.</li>
+        <li>Adventitia: connective tissue, nerves and vessels; covered by <span class="k">mesothelium</span> inside the peritoneal cavity, it is serosa (visceral peritoneum).</li>
+      </ul>
+<div class="aid">
+        <p>x.) not the Auerbach (myenteric) plexus, which moves the muscularis; the Meissner plexus serves the glands.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>อะไรพบในsubmucosal layer of gi tract ได้ <span class="gloss">(What can be found in the submucosal layer of the GI tract?)</span> <span class="src">AC75</span>
+        <div class="opts"><span>A. Tubulo-acinar mucous gland</span><span>B. Plexus of Auerbach</span><span>C. Gastric gland</span></div></li>
+      <li>A 47-year-old woman has chronic postprandial abdominal discomfort and bloating, worse after large meals. Endoscopy shows normal mucosa. Biopsy of the upper duodenum reveals reduced ganglion cells near seromucous glands in the submucosa, with intact muscularis externa and preserved myenteric plexus. PAS staining shows decreased glandular content, and motility studies are normal. Which physiological deficit is most likely in this patient? <span class="src">AC80</span>
+        <div class="opts"><span>A. Loss of coordinated contraction between longitudinal and circular smooth muscle</span><span>B. Decreased secretion from submucosal glands with impaired local fluid regulation</span><span>C. Failure of slow-wave activity required to initiate peristalsis</span><span>D. Reduced mechanosensory afferent input from the gut wall to the CNS</span><span>E. Suppressed acid secretion from gastric fundic oxyntic glands</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Submucosa holds glands such as Brunner's tubulo-acinar mucous glands; Auerbach lies in the muscularis (p. 25, 63). Peer key A.</p>
+    <p><b>2. B</b> Ganglia beside submucosal glands are the Meissner plexus, which serves secretion (p. 25–26). Peer key 2 (B).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 8 of 24</span><span><b>Pages 28–31</b> · p. 9</span></div>
+  <h1>GERD, stomach regions and the gastric wall</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="06-histo-upper-and-lower-gi-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="06-histo-upper-and-lower-gi-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="06-histo-upper-and-lower-gi-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="06-histo-upper-and-lower-gi-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Reflux and its results <small>p. 28</small></h2>
+      <ul>
+        <li>Gastric juice reflux inflames or ulcerates the esophagus and causes <span class="k">dysphagia</span>.</li>
+        <li>Persistent reflux replaces lower squamous epithelium with <span class="k">columnar</span> epithelium (Barrett metaplasia), which can lead to stricture and adenoma.</li>
+        <li>Hiatus hernia: the diaphragm fails to close, so part of the stomach <span class="k">slides</span> into the thorax.</li>
+        <li>Myenteric plexus damage in the lower two-thirds gives achalasia.</li>
+      </ul>
+      <h2>Regions, folds and the junction <small>p. 29–30</small></h2>
+      <ul>
+        <li>Cardia, fundus, body and pyloric antrum.</li>
+        <li><span class="k">Rugae</span>: longitudinal folds of mucosa and submucosa; the surface opens into pits.</li>
+        <li>At the junction, esophageal non-keratinized squamous epithelium meets the <span class="k">cardiac glands</span> of the stomach.</li>
+      </ul>
+      <h2>Muscle coat <small>p. 31</small></h2>
+      <ul>
+        <li>Muscularis externa: outer longitudinal, middle circular, inner <span class="k">oblique</span> (more random than a true layer).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>The junction between stratified squamous epithelium (moist type) with simple columnar epithelium can be found in which of the following? <span class="src">AC77</span>
+        <div class="opts"><span>A. Esophagogastric junction</span><span>B. Junction between lower rectum and outer skin</span><span>C. Gastroduodenal junction</span><span>D. Junction between small and large intestine</span><span>E. Pharyngoesophageal junction</span></div></li>
+      <li>Which is INCORRECT about the distinctive mucosal features of each organ in the GI tract? <span class="src">AC75</span>
+        <div class="opts"><span>A. The esophagus has folds</span><span>B. The small intestine displays villi of segment-specific shape and length</span><span>C. The stomach has gastric glands with opening foveola</span><span>D. The large intestine has tubular glands with openings</span><span>E. The stomach has mucosal folds known as rugae</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> At the esophagogastric junction squamous epithelium meets the columnar cardiac mucosa (p. 23, 30). Peer key A.</p>
+    <p><b>2. A</b> Peer key A, but p. 17 shows esophageal longitudinal folds, and p. 29 says rugae fold mucosa and submucosa. Uncertain.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 9 of 24</span><span><b>Pages 32–35</b> · p. 10</span></div>
+  <h1>Fundic glands and their five cell types</h1>
+  <div class="slides">
+    <figure class="slide" data-page="32"><img src="06-histo-upper-and-lower-gi-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="06-histo-upper-and-lower-gi-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="06-histo-upper-and-lower-gi-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="06-histo-upper-and-lower-gi-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Fundic wall <small>p. 32</small></h2>
+      <ul>
+        <li>Surface <span class="k">pits</span> lead into gastric glands that fill the lamina propria; muscularis mucosae below.</li>
+      </ul>
+      <h2>The five <small>p. 33</small></h2>
+      <ul>
+        <li>Mucous cells: surface mucous and mucous neck cells.</li>
+        <li>Chief: base of the glands, basal RER, zymogen granules of <span class="k">pepsinogen</span>; acetylcholine receptors.</li>
+        <li>Parietal (oxyntic): H2, M3 and gastrin receptors; many mitochondria, <span class="k">tubulovesicles</span> and a canaliculus.</li>
+        <li>Stem cells make every gland cell; enteroendocrine (<span class="k">APUD</span>) cells, open or closed, run from stomach to colon.</li>
+      </ul>
+      <h2>Pit and upper gland <small>p. 34–35</small></h2>
+      <ul>
+        <li>Surface mucous cells line the pit; mucous neck cells and parietal cells sit in the <span class="k">neck region</span>.</li>
+        <li>p. 35 stains with iron hematoxylin and aniline blue (IHAB).</li>
+      </ul>
+<div class="aid">
+        <p>x.) not chief cells, basophilic from their RER at the base; parietal cells are eosinophilic, packed with mitochondria.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which cells contain numerous mitochondria ? <span class="src">AC70</span>
+        <div class="opts"><span>A. Chief cells of gastric gland</span><span>B. Parietal cells of gastric gland</span><span>C. Paneth’s cell of intestinal gland</span><span>D. Neuroendocrine cells of intestinal gland</span><span>E. M cells of follicle associated epithelium</span></div></li>
+      <li>Which part of the GI tract line with simple columnar epithelium without goblet cell ? <span class="src">AC71</span>
+        <div class="opts"><span>A. Oral cavity</span><span>B. Esophagus</span><span>C. Stomach</span><span>D. Small intestine</span><span>E. Large intestine</span></div></li>
+      <li>Which part of the gastrointestinal tract has epithelial cells capable of mucus secretion? <span class="src">AC78 · AC79</span>
+        <div class="opts"><span>A. Stomach</span><span>B. Colon</span><span>C. Duodenum</span><span>D. Ileum</span><span>E. Rectum</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Parietal cells are packed with mitochondria (p. 33, 38). Peer mark B.</p>
+    <p><b>2. C</b> The gastric surface is lined by surface mucous cells with no goblet cells (p. 34, 36). Peer mark C.</p>
+    <p><b>3. A</b> The whole gastric surface lining is mucous cells; intestinal linings mix in absorptive cells (p. 36, 50). Peer keys A.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 10 of 24</span><span><b>Pages 36–39</b> · p. 11</span></div>
+  <h1>Gland cell fine structure and products</h1>
+  <div class="slides">
+    <figure class="slide" data-page="36"><img src="06-histo-upper-and-lower-gi-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="06-histo-upper-and-lower-gi-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+    <figure class="slide" data-page="38"><img src="06-histo-upper-and-lower-gi-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="06-histo-upper-and-lower-gi-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>One gastric gland <small>p. 36</small></h2>
+      <ul>
+        <li>Base: chief cells and an <span class="k">endocrine</span> cell. Neck: a mucous neck cell (acid mucin) and two parietal cells.</li>
+        <li>Surface mucous cells make <span class="k">alkaline</span> mucin.</li>
+      </ul>
+      <h2>Chief and parietal <small>p. 37–38</small></h2>
+      <ul>
+        <li>Chief: mostly RER; absent from <span class="k">cardiac glands</span>, seldom in the pyloric antrum.</li>
+        <li>Parietal: <span class="k">H+,K+-ATPase</span> on the canaliculus, a rich tubulovesicular system, many mitochondria.</li>
+      </ul>
+      <h2>Secretions and disease <small>p. 39</small></h2>
+      <ul>
+        <li>Parietal cells make HCl (on acetylcholine, gastrin and histamine) and <span class="k">intrinsic factor</span>, which binds vitamin B12.</li>
+        <li>Autoantibodies to the pump and to that factor cause <span class="k">autoimmune gastritis</span>.</li>
+        <li>Lost parietal cells: achlorhydria and no B12 uptake by <span class="k">ileal enterocytes</span>, so pernicious (megaloblastic) anemia.</li>
+        <li>Mucous cells form a gel blanket that traps bicarbonate; pepsinogen becomes pepsin below <span class="k">pH 5</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which cell contains secretory canaliculi and tubulovesicular structures? <span class="src">AC79</span>
+        <div class="opts"><span>A. Parietal cell</span><span>B. Chief cell</span><span>C. Enterocyte</span><span>D. Paneth cell</span><span>E. Goblet cell</span></div></li>
+      <li>A woman presented with megaloblastic anemia from B12 deficiency. Lab investigation shows presence of autoantibody to a factor that help absorb this vitamin. Which cell is involved in synthesis of this factor? <span class="src">AC78</span>
+        <div class="opts"><span>A. Chief cell</span><span>B. ECL cell</span><span>C. G cell</span><span>D. Parietal cell</span><span>E. Goblet cell</span></div></li>
+      <li>Damage of which of the following cells is the direct cause of pernicious anemia? <span class="src">AC77</span>
+        <div class="opts"><span>A. Enterochromaffin-like cell</span><span>B. Chief cell</span><span>C. Parietal cell</span><span>D. Mucous cell</span><span>E. D cell</span></div></li>
+      <li>Which cells possess the Vitamin B12-intrinsic factor receptor ? <span class="src">AC70</span>
+        <div class="opts"><span>A. Enterocytes in ileum</span><span>B. Paneth cells in jejunum</span><span>C. Parietal cells in stomach</span><span>D. Chief cells in stomach</span><span>E. M cells in follicle associated epithelium</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> A canaliculus plus tubulovesicles marks the parietal cell (p. 33, 38). Peer key A.</p>
+    <p><b>2. D</b> Parietal cells make intrinsic factor (p. 39). Peer key D.</p>
+    <p><b>3. C</b> Losing parietal cells removes intrinsic factor, so B12 is not absorbed (p. 39). Answered from the slide; the peer key list is misnumbered.</p>
+    <p><b>4. A</b> B12 receptors sit on ileal enterocytes (p. 39, 56). Peer mark A.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 11 of 24</span><span><b>Pages 40–41</b> · p. 12</span></div>
+  <h1>Enteroendocrine cells</h1>
+  <div class="slides">
+    <figure class="slide" data-page="40"><img src="06-histo-upper-and-lower-gi-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="06-histo-upper-and-lower-gi-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two kinds <small>p. 40–41</small></h2>
+      <ul>
+        <li><span class="k">Closed</span> cells: small, resting on the basal lamina.</li>
+        <li>Open cells: a thin extension with microvilli reaching the lumen as a <span class="k">chemoreceptor</span>.</li>
+        <li>Identified by <span class="k">immunochemical staining</span> for more than 20 peptide hormones.</li>
+        <li>Products diffuse into the lamina propria or <span class="k">blood vessels</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What are enteroendocrine cells in stomach primarily responsible for? <span class="src">AC78</span>
+        <div class="opts"><span>A. Secreting digestive enzymes</span><span>B. Producing hormones that regulate digestive functions</span><span>C. Absorbing nutrients</span><span>D. Protecting the gastric mucosa</span></div></li>
+      <li>Which enteroendocrine type reaches the lumen? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> They secrete peptide hormones into the lamina propria and blood (p. 40). Peer key B.</p>
+    <p><b>2.</b> The open type, with apical microvilli as a chemoreceptor (p. 40).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 12 of 24</span><span><b>Pages 42–45</b> · p. 13</span></div>
+  <h1>Mucosal protection, blood supply and ulcers</h1>
+  <div class="slides">
+    <figure class="slide" data-page="42"><img src="06-histo-upper-and-lower-gi-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="06-histo-upper-and-lower-gi-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="06-histo-upper-and-lower-gi-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="06-histo-upper-and-lower-gi-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Protective gel <small>p. 42</small></h2>
+      <ul>
+        <li>Bicarbonate comes from <span class="k">surface mucous cells</span> and from parietal cells, via the capillaries, and neutralizes HCl in the blanket.</li>
+      </ul>
+      <h2>Microvasculature and pyloric glands <small>p. 43–44</small></h2>
+      <ul>
+        <li>Order: subserosal, intramuscular, submucosal plexuses, then a <span class="k">fenestrated</span> capillary bed around glands, draining to submucosal venules.</li>
+        <li>Pyloric region: deep pits over <span class="k">simple tubular</span> glands, branched at the end and lined by mucous cells.</li>
+      </ul>
+      <h2>Ulcers <small>p. 45</small></h2>
+      <ul>
+        <li>After severe trauma or illness, or long NSAID and steroid use: superficial erosions called <span class="k">stress</span> ulcers, found when they bleed.</li>
+        <li>When mucus, bicarbonate and microcirculation fail, acid, pepsin and <span class="k">Helicobacter pylori</span> cause peptic ulcer disease.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 38-year-old woman with autoimmune gastritis has gastric biopsies showing loss of surface mucous cells and thinning of the mucus layer. These cells normally secrete MUC5AC, a neutral, gel-forming mucin that protects the gastric epithelium from acid, while deeper glandular cells secrete MUC6, a more acidic mucin limited to gland necks. In a separate case, a patient with inflammatory bowel disease shows erosion of the inner colonic mucus layer, reducing host factors that normally prevent bacterial adhesion to the epithelium. Which statement best reflects a normal component of the gastrointestinal mucosal barrier? <span class="src">AC80</span>
+        <div class="opts"><span>A. Mucous neck cells secrete MUC6, forming the gastric mucous blanket</span><span>B. The inner colonic mucus layer mainly lubricates stool and has a little role in microbial exclusion</span><span>C. Goblet cells secrete hydrochloric acid to regulate pH at the epithelial surface</span><span>D. Surface mucous cells produce MUC5AC, which protects the gastric epithelium</span><span>E. Secretory IgA destroys bacteria in the mucus by direct enzymatic lysis</span></div></li>
+      <li>What is the histological similarity between the gastric wall of fundus and pylorus ? <span class="src">AC70 · AC71</span>
+        <div class="opts"><span>A. Type of gastric glands</span><span>B. Length of gastric pits</span><span>C. Site of flagellated bacteria</span><span>D. Number of mucous secreting cells</span><span>E. Presence of enteroendocrine cells</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Cells at Work! Code Black S1E10 “Stomach Ulcer, Friendship, and Loss” (stomach ulcer): the body develops a stomach ulcer, and red blood cells bring oxygen and nutrients to repair it while splashes of acid kill some of them.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Surface mucous cells make the protective blanket (p. 39, 42); the MUC names were not taught. Peer key 4 (D).</p>
+    <p><b>2. E</b> Enteroendocrine cells run from stomach to colon; glands and pit depth differ (p. 33, 44). No key; answered from the slide.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 13 of 24</span><span><b>Pages 46–49</b> · p. 14</span></div>
+  <h1>Lower tube: parts and functions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="46"><img src="06-histo-upper-and-lower-gi-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="06-histo-upper-and-lower-gi-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="06-histo-upper-and-lower-gi-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="06-histo-upper-and-lower-gi-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Divisions <small>p. 46</small></h2>
+      <ul>
+        <li>Small intestine: duodenum, jejunum, <span class="k">ileum</span>.</li>
+        <li>Large intestine: caecum and appendix, colon, rectum (upper and lower anal canal); then the anus.</li>
+      </ul>
+      <h2>What each part does <small>p. 47–48</small></h2>
+      <ul>
+        <li>Small intestine: continues digestion, absorbs protein, carbohydrate and lipid with pancreatic enzymes and <span class="k">emulsified bile</span>, and keeps a working relationship with <span class="k">GALT</span>.</li>
+        <li>Large intestine: absorbs <span class="k">water</span>, sodium, vitamins and minerals; goblet cells secrete mucin.</li>
+        <li>Muscularis: <span class="k">segmentation</span> and peristalsis in the small intestine.</li>
+      </ul>
+      <h2>Small versus large on the slide <small>p. 48–49</small></h2>
+      <ul>
+        <li>Small intestine: <span class="k">plicae circulares</span> with villi; colon: tubular glands and no villi.</li>
+        <li>p. 49: villi cover the small-intestine mucosa.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is not involved in absorptive function of gastrointestinal tract ? <span class="src">AC70</span>
+        <div class="opts"><span>A. Villi</span><span>B. Microvilli</span><span>C. Glycocalyx</span><span>D. Gastric gland</span><span>E. Enterocyte</span></div></li>
+      <li>Which part of the gut absorbs water, sodium, vitamins and minerals? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Gastric glands secrete for digestion; the others build or bear the absorptive surface (p. 47, 56). Peer note: digestive function.</p>
+    <p><b>2.</b> The large intestine (p. 47).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 14 of 24</span><span><b>Pages 50–53</b> · p. 15</span></div>
+  <h1>Six cell types of small-intestine glands</h1>
+  <div class="slides">
+    <figure class="slide" data-page="50"><img src="06-histo-upper-and-lower-gi-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="06-histo-upper-and-lower-gi-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="06-histo-upper-and-lower-gi-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="06-histo-upper-and-lower-gi-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The six <small>p. 50</small></h2>
+      <ul>
+        <li>Enterocytes: brush border with <span class="k">glycocalyx</span>; they secrete antimicrobial proteins (AMPs).</li>
+        <li>Goblet: mucus forming a <span class="k">double layer</span> gel blanket.</li>
+        <li>Paneth: base of the crypts, jejunum and mostly ileum; AMPs stay in the <span class="k">inner</span> mucus blanket, almost absent from the lumen.</li>
+        <li>Enteroendocrine: peptide hormones, unseen in H&amp;E; tuft cells (0.4%) rise in <span class="k">parasite</span> infection; stem cells at the crypt base.</li>
+      </ul>
+      <h2>Villus and crypt layout <small>p. 51–53</small></h2>
+      <ul>
+        <li>Epithelium covers villi around a lamina propria core and lines the <span class="k">crypts of Lieberkühn</span>.</li>
+        <li>The <span class="k">follicle-associated epithelium</span> covers lymphoid tissue; goblet and Paneth cells sit in the glands.</li>
+      </ul>
+<div class="aid">
+        <p>m.) Every Good Pupil Eats Tasty Snacks — Enterocytes, Goblet, Paneth, Enteroendocrine, Tuft, Stem (coined).</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which cell is responsible for producing an intestinal barrier to protect the intestinal epithelium from direct contact with gut microbiota? <span class="src">AC77</span>
+        <div class="opts"><span>A. Enterocyte</span><span>B. Goblet cell</span><span>C. M cell</span><span>D. Paneth cell</span><span>E. Plasma cell</span></div></li>
+      <li>Intestinal AMPs is located mostly at which layer of the intestine? <span class="src">AC81</span>
+        <div class="opts"><span>A. Outer intestinal blanket</span><span>B. Inner intestinal blanket</span><span>C. Outer gastric blanket</span><span>D. Inner gastric blanket</span><span>E. Attach on mucous cell</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Goblet mucin gel limits direct bacterial contact with enterocytes (p. 50, 56). Peer key B.</p>
+    <p><b>2. B</b> AMPs stay in the inner intestinal mucus blanket and are almost absent from the lumen (p. 50). No answer key; answered from the slide.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 15 of 24</span><span><b>Pages 54–57</b> · p. 16</span></div>
+  <h1>Gland base in EM and the absorptive surface</h1>
+  <div class="slides">
+    <figure class="slide" data-page="54"><img src="06-histo-upper-and-lower-gi-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+    <figure class="slide" data-page="55"><img src="06-histo-upper-and-lower-gi-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="06-histo-upper-and-lower-gi-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+    <figure class="slide" data-page="57"><img src="06-histo-upper-and-lower-gi-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cells by electron microscope <small>p. 54–56</small></h2>
+      <ul>
+        <li>A <span class="k">glycocalyx</span> coats the microvilli.</li>
+        <li>Enteroendocrine: serotonin and peptide granules such as <span class="k">cholecystokinin</span> at the base.</li>
+        <li>Paneth: non-dividing, at the very bottom of crypts; <span class="k">absent</span> in the large intestine.</li>
+        <li>Stem: narrow tall cells beside Paneth cells that self-renew and make <span class="k">progenitor</span> cells.</li>
+        <li>Enterocyte: microvilli raise the area <span class="k">30-fold</span> and anchor enzymes and intrinsic factor receptors.</li>
+        <li>Goblet: mucin gel limits bacterial contact with enterocytes.</li>
+      </ul>
+      <h2>Four area boosters <small>p. 57</small></h2>
+      <ul>
+        <li>Villi, crypts of Lieberkühn, microvilli and <span class="k">plicae circulares</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following structures contribute to increasing the surface area for absorption in the gastrointestinal tract? <span class="src">AC77</span>
+        <div class="opts"><span>A. Crypt of Lieberkühn</span><span>B. Microcirculation of villi</span><span>C. Central lacteal</span><span>D. Microfold cell</span><span>E. Brunner’s gland</span></div></li>
+      <li>Which gland cell is absent from the large intestine? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Crypts are on the slide's list of area boosters (p. 57). Peer key A or B.</p>
+    <p><b>2.</b> The Paneth cell (p. 55, 80).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 16 of 24</span><span><b>Pages 58–61</b> · p. 17</span></div>
+  <h1>Gastroduodenal junction</h1>
+  <div class="slides">
+    <figure class="slide" data-page="58"><img src="06-histo-upper-and-lower-gi-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+    <figure class="slide" data-page="59"><img src="06-histo-upper-and-lower-gi-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+    <figure class="slide" data-page="60"><img src="06-histo-upper-and-lower-gi-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+    <figure class="slide" data-page="61"><img src="06-histo-upper-and-lower-gi-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Pylorus to duodenum <small>p. 58–61</small></h2>
+      <ul>
+        <li>SEM shows the pylorus meeting the duodenum.</li>
+        <li>Pyloric side: deep pits over simple tubular glands lined by <span class="k">mucous-secreting</span> cells.</li>
+        <li>The sphincter separates acid-pepsin content from the <span class="k">alkaline</span> duodenum with pancreatic juice and bile.</li>
+        <li>Duodenal side: <span class="k">villi</span> and submucosal glands appear.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the histological similarity between duodenum and stomach ? <span class="src">AC74</span>
+        <div class="opts"><span>A. Absorptive</span><span>B. Epithelial lining</span><span>C. Cell in mucosal gland</span><span>D. Submucosal fold</span><span>E. Tubo alveolar mucosal gland in submucosa</span></div></li>
+      <li>What lies on each side of the pyloric sphincter? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Both fold their submucosa: rugae in the stomach, plicae circulares in the small intestine (p. 29, 57). Peer mark D.</p>
+    <p><b>2.</b> Acid-pepsin gastric content and the alkaline duodenum (p. 60).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 17 of 24</span><span><b>Pages 62–65</b> · p. 18</span></div>
+  <h1>Duodenum and jejunum</h1>
+  <div class="slides">
+    <figure class="slide" data-page="62"><img src="06-histo-upper-and-lower-gi-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure>
+    <figure class="slide" data-page="63"><img src="06-histo-upper-and-lower-gi-slides/063.jpg" alt=""><figcaption>p. 63</figcaption></figure>
+    <figure class="slide" data-page="64"><img src="06-histo-upper-and-lower-gi-slides/064.jpg" alt=""><figcaption>p. 64</figcaption></figure>
+    <figure class="slide" data-page="65"><img src="06-histo-upper-and-lower-gi-slides/065.jpg" alt=""><figcaption>p. 65</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Duodenal features <small>p. 62–63</small></h2>
+      <ul>
+        <li>Villi are <span class="k">leaflike</span>.</li>
+        <li><span class="k">Brunner's glands</span>: tubulo-acinar mucous glands in the submucosa, draining into crypts of Lieberkühn.</li>
+        <li>Their <span class="k">alkaline</span> secretion neutralizes acidic chyme.</li>
+      </ul>
+      <h2>Jejunal features <small>p. 64–65</small></h2>
+      <ul>
+        <li>Villi are <span class="k">finger-like</span>; plicae circulares are well developed.</li>
+        <li><span class="k">No glands</span> in the submucosa.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which is true about histology in the GI tract? <span class="src">AC78</span>
+        <div class="opts"><span>A. The adventitia is covered by mesothelium or serosa membrane</span><span>B. In the muscularis, Contraction of the outer longitudinal muscle causes shortening of the tract except for the esophagus</span><span>C. The submucosal gland called Brunner’s glands is found only in the duodenum</span><span>D. The submucosal fold contained in the stomach and small intestine are called villi</span></div></li>
+      <li>How do duodenal and jejunal villi differ in shape? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Brunner's glands are duodenal; the jejunum has none (p. 62, 64). Adventitia plus mesothelium is serosa. Peer key C.</p>
+    <p><b>2.</b> Leaflike in the duodenum, finger-like in the jejunum (p. 62, 64).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 18 of 24</span><span><b>Pages 66–69</b> · p. 19</span></div>
+  <h1>Ileum, the intestinal barrier and Peyer's patches</h1>
+  <div class="slides">
+    <figure class="slide" data-page="66"><img src="06-histo-upper-and-lower-gi-slides/066.jpg" alt=""><figcaption>p. 66</figcaption></figure>
+    <figure class="slide" data-page="67"><img src="06-histo-upper-and-lower-gi-slides/067.jpg" alt=""><figcaption>p. 67</figcaption></figure>
+    <figure class="slide" data-page="68"><img src="06-histo-upper-and-lower-gi-slides/068.jpg" alt=""><figcaption>p. 68</figcaption></figure>
+    <figure class="slide" data-page="69"><img src="06-histo-upper-and-lower-gi-slides/069.jpg" alt=""><figcaption>p. 69</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Ileal features <small>p. 66</small></h2>
+      <ul>
+        <li>Villi are shorter than in the jejunum.</li>
+        <li>Follicle-associated epithelium holds <span class="k">M cells</span> and enterocytes.</li>
+        <li>Peyer's patches: <span class="k">lymphoid aggregates</span> through lamina propria and submucosa, the <span class="k">cellular</span> immune surveillance system (p. 69).</li>
+      </ul>
+      <h2>Defences against the microbiota <small>p. 67–68</small></h2>
+      <ul>
+        <li>Microbiota: bacteria, archaea, viruses, fungi and parasites in the lumen and on the mucosa.</li>
+        <li>1 Tight junctions, <span class="k">impermeable</span> to most hydrophilic solutes without transporters; 2 lymphoid patches (FAE, follicles, inter-follicular area).</li>
+        <li>3 Polymeric IgA carried across enterocytes by <span class="k">transcytosis</span>; 4 AMPs from Paneth cells and enterocytes.</li>
+        <li>5 Tuft cells sense parasites; 6 <span class="k">peristalsis</span> stops colonization; 7 goblet mucus blocks contact.</li>
+        <li>A barrier defect lets antigens pass freely into the lamina propria.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In malabsorption disease, which of the following defects would disrupt the gastrointestinal barrier? <span class="src">AC81</span>
+        <div class="opts"><span>A. Intestinal tight junction of intestinal epithelium</span><span>B. Intestinal AMP</span><span>C. Intestinal mucus production</span><span>D. Intestinal motility</span></div></li>
+      <li>A 24-year-old immunocompromised male presents with chronic diarrhea and weight loss. Small intestinal biopsy reveals blunting of villi and reduced antimicrobial peptide activity. Immunostaining shows decreased numbers of cells at the base of crypts, and diminished transcytosis of IgA across enterocytes. Flow cytometry indicates defective M cell function in Peyer’s patches. Which of the following best explains the primary immunological defect contributing to this patient’s symptoms? <span class="src">AC80</span>
+        <div class="opts"><span>A. Loss of Brunner’s glands and bicarbonate secretion</span><span>B. Loss of tight junction integrity in jejunal enterocytes</span><span>C. Impaired antigen presentation by follicle-associated epithelium</span><span>D. Absence of intrinsic factor production in the stomach</span><span>E. Defective stem cell renewal at the base of crypts in the colon</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Cells at Work! S2E2 “Acquired Immunity / Peyer's Patch” (Peyer's patch): U-1146 tours the small intestine, which Campylobacter bacteria invade, taking an intestinal epithelial cell hostage.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The tight junction barrier is impermeable to most solutes; its defect lets antigens through (p. 68). No answer key; answered from the slide.</p>
+    <p><b>2. C</b> Follicle-associated epithelium carries the M cells that take up antigen; that fails here (p. 66–67). Peer key 3 (C).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 19 of 24</span><span><b>Pages 70–73</b> · p. 20</span></div>
+  <h1>M cells, IgA and Paneth granules</h1>
+  <div class="slides">
+    <figure class="slide" data-page="70"><img src="06-histo-upper-and-lower-gi-slides/070.jpg" alt=""><figcaption>p. 70</figcaption></figure>
+    <figure class="slide" data-page="71"><img src="06-histo-upper-and-lower-gi-slides/071.jpg" alt=""><figcaption>p. 71</figcaption></figure>
+    <figure class="slide" data-page="72"><img src="06-histo-upper-and-lower-gi-slides/072.jpg" alt=""><figcaption>p. 72</figcaption></figure>
+    <figure class="slide" data-page="73"><img src="06-histo-upper-and-lower-gi-slides/073.jpg" alt=""><figcaption>p. 73</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>IgA dimers, from plasma cell to lumen (p. 71)</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  P["Plasma cell<br/>lamina propria"] --> D["IgA dimer<br/>+ J chain"]
+  D --> R["Poly-Ig receptor<br/>basal enterocyte"]
+  R --> X["Transcytosis<br/>to apical side"]
+  X --> L["IgA–secretory component<br/>into lumen"]
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Antigen sampling <small>p. 70</small></h2>
+      <ul>
+        <li>An M cell holds B cells in an <span class="k">intercellular pocket</span>, with surface Ig receptors that bind antigens.</li>
+      </ul>
+      <h2>Secretory antibody <small>p. 71–72</small></h2>
+      <ul>
+        <li>Dimers bind the <span class="k">poly-Ig receptor</span> on the basal enterocyte and cross by <span class="k">transcytosis</span>.</li>
+        <li>They stop bacteria and toxins <span class="k">attaching</span> to epithelium; extra dimers reach the blood and return via <span class="k">bile</span>.</li>
+        <li>Most plasma cells sit in the <span class="k">lamina propria</span> of villi, with lymphocytes, eosinophils, mast cells and macrophages.</li>
+      </ul>
+      <h2>Three kinds <small>p. 73</small></h2>
+      <ul>
+        <li><span class="k">Defensins</span>: change membrane permeability or form ion channels.</li>
+        <li><span class="k">Lysozymes</span>: break down the bacterial peptidoglycan coat.</li>
+        <li><span class="k">TNF-α</span>: made in response to infection and tissue injury.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which cell uses transcytosis <span class="src">AC79</span>
+        <div class="opts"><span>A. Paneth cell</span><span>B. M Cell</span><span>C. Enterocyte</span><span>D. Goblet cell</span><span>E. Kupffer cell</span></div></li>
+      <li>Which cell acts as an immune surveillance of the intestine and secretes its cellular products by transcytosis? <span class="src">AC77</span>
+        <div class="opts"><span>A. M cell</span><span>B. Paneth cell</span><span>C. Enterocyte</span><span>D. Parietal cell</span><span>E. Plasma cell</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B, C</b> Enterocytes transcytose IgA (p. 71); M cells pass antigens across. Peer key B, C.</p>
+    <p><b>2. E</b> Plasma-cell IgA is molecular immune surveillance and crosses by transcytosis (p. 67, 71). Peer key E.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 20 of 24</span><span><b>Pages 74–77</b> · p. 21</span></div>
+  <h1>AMPs, the crypt base and small-intestine supply</h1>
+  <div class="slides">
+    <figure class="slide" data-page="74"><img src="06-histo-upper-and-lower-gi-slides/074.jpg" alt=""><figcaption>p. 74</figcaption></figure>
+    <figure class="slide" data-page="75"><img src="06-histo-upper-and-lower-gi-slides/075.jpg" alt=""><figcaption>p. 75</figcaption></figure>
+    <figure class="slide" data-page="76"><img src="06-histo-upper-and-lower-gi-slides/076.jpg" alt=""><figcaption>p. 76</figcaption></figure>
+    <figure class="slide" data-page="77"><img src="06-histo-upper-and-lower-gi-slides/077.jpg" alt=""><figcaption>p. 77</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Paneth products <small>p. 74–75</small></h2>
+      <ul>
+        <li>Paneth cells in jejunum and ileum regulate resident and pathogenic bacteria as <span class="k">adaptive antimicrobial immunity</span>.</li>
+        <li>Proteins from Paneth cells and enterocytes stay in the <span class="k">mucus blanket</span> from goblet cells; most kill by <span class="k">enzymatic</span> wall damage.</li>
+        <li>At the gland floor: Paneth, <span class="k">stem</span> and endocrine cells.</li>
+      </ul>
+      <h2>Vessels and nerves <small>p. 76</small></h2>
+      <ul>
+        <li>Vessels: capillary villus plexus, <span class="k">pericryptal</span> capillary plexus, submucosal venules.</li>
+        <li>Nerves: the <span class="k">submucosal plexus</span> of Meissner and the myenteric plexus of Auerbach; serosa outside.</li>
+      </ul>
+      <h2>Jobs and five defences <small>p. 77</small></h2>
+      <ul>
+        <li>Jobs: terminal digestion, <span class="k">nutrient absorption</span>, endocrine secretion.</li>
+        <li>Defences: goblet gel, tight junctions, Peyer's patches with M cells, <span class="k">polymeric IgA</span>, and Paneth AMPs.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which cells are involved in adaptive antimicrobial immunity ? <span class="src">AC74</span>
+        <div class="opts"><span>A. M cells</span><span>B. Eosinophils</span><span>C. Enterocytes</span><span>D. Plasma cells</span><span>E. Paneth cells</span></div></li>
+      <li>What is the histological similarity between paneth cell in the intestinal gland and chief cell in gastric gland ? <span class="src">AC71</span>
+        <div class="opts"><span>A. Location in the gland</span><span>B. Numerous red granule</span><span>C. Transparent cytoplasm</span><span>D. Large nucleus</span></div></li>
+      <li>Which of the following does not aid in absorption in the intestine? <span class="src">AC79</span>
+        <div class="opts"><span>A. Villi</span><span>B. Microvilli</span><span>C. Crypts of Lieberkühn</span><span>D. Plicae circulares</span><span>E. Pericryptal capillary plexus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> The slide calls Paneth AMPs adaptive antimicrobial immunity (p. 73–74). The peer mark D (plasma cells) conflicts.</p>
+    <p><b>2. A</b> Both sit at the base of their glands (p. 33, 55). Peer mark A.</p>
+    <p><b>3. E</b> The pericryptal plexus is a vessel bed (p. 76); the rest enlarge the surface (p. 57). Peer key E.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 21 of 24</span><span><b>Pages 78–81</b> · p. 22</span></div>
+  <h1>Large intestine</h1>
+  <div class="slides">
+    <figure class="slide" data-page="78"><img src="06-histo-upper-and-lower-gi-slides/078.jpg" alt=""><figcaption>p. 78</figcaption></figure>
+    <figure class="slide" data-page="79"><img src="06-histo-upper-and-lower-gi-slides/079.jpg" alt=""><figcaption>p. 79</figcaption></figure>
+    <figure class="slide" data-page="80"><img src="06-histo-upper-and-lower-gi-slides/080.jpg" alt=""><figcaption>p. 80</figcaption></figure>
+    <figure class="slide" data-page="81"><img src="06-histo-upper-and-lower-gi-slides/081.jpg" alt=""><figcaption>p. 81</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Parts and wall <small>p. 78–79</small></h2>
+      <ul>
+        <li>Caecum with appendix; colon (ascending, transverse, descending, sigmoid); rectum; anus covered by <span class="k">perianal skin</span>.</li>
+        <li>Outer longitudinal muscle gathers into three <span class="k">teniae coli</span>; with the thin circular layer they pull the colon into <span class="k">haustra</span>.</li>
+        <li>Straight tubular glands with abundant goblet cells; <span class="k">no villi</span>; plicae end at the ileocecal valve; many lymphatic nodules.</li>
+      </ul>
+      <h2>Colonic mucosa <small>p. 80–81</small></h2>
+      <ul>
+        <li>Absorptive cells with <span class="k">short</span> microvilli, predominant goblet cells, stem cells at the gland base, enteroendocrine cells.</li>
+        <li>Glands are <span class="k">longer</span> than in the small intestine; lymph nodules reach the submucosa; <span class="k">no Paneth cells</span>.</li>
+        <li>SEM: the ileocecal junction, and colon epithelium dipping into many crypts.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following structures is not found in a histological section of the large intestine? <span class="src">AC77</span>
+        <div class="opts"><span>A. Glycocalyx</span><span>B. Intestinal gland</span><span>C. Peyer’s patch</span><span>D. Goblet cells</span><span>E. Muscularis mucosae</span></div></li>
+      <li>Which of the following structures is not found in histologic section of the large intestine? <span class="src">AC76</span>
+        <div class="opts"><span>A. Microvilli</span><span>B. Crypt of Lieberkuhn</span><span>C. Goblet cell</span><span>D. Glycocalyx</span><span>E. Muscularis mucosae</span></div></li>
+      <li>อะไร only found in small intestine <span class="gloss">(What is found only in the small intestine?)</span> <span class="src">AC75</span>
+        <div class="opts"><span>A. Glycocalyx</span><span>B. Enteroendocrine cell</span><span>C. Goblet cell</span><span>D. Crypt of lieberkuhn</span><span>E. Tubular mucous gland</span></div></li>
+      <li>Histologic slides from two different regions of the lower gastrointestinal tract are examined. One sample shows finger-like mucosal projections with a central lymphatic channel and predominantly absorptive epithelium. The other shows straight, densely packed tubular glands without surface projections, rich in mucin-secreting cells. Which of the following histological features is present in both tissues? <span class="src">AC80</span>
+        <div class="opts"><span>A. Central lymphatic channel within mucosal villi</span><span>B. Surface mucin layer over projecting absorptive epithelium</span><span>C. Homogeneous goblet cell density throughout the mucosa</span><span>D. Subepithelial mucus glands below the muscularis mucosae</span><span>E. Basally located peptide-secreting cells with neuroendocrine function</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Peyer's patches are ileal (p. 66); the colon has glands, goblet cells and lymph nodules. Peer key A or C.</p>
+    <p><b>2. B</b> Peer key B, but p. 79–80 show colonic crypts and short microvilli. Treat with caution.</p>
+    <p><b>3. D</b> Peer key D, but the colon has crypts too (p. 79). Treat with caution.</p>
+    <p><b>4. E</b> Jejunum and colon both have crypts with enteroendocrine cells at the base (p. 75, 80). Peer key 5 (E).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 22 of 24</span><span><b>Pages 82–85</b> · p. 23</span></div>
+  <h1>Appendix and colon sections</h1>
+  <div class="slides">
+    <figure class="slide" data-page="82"><img src="06-histo-upper-and-lower-gi-slides/082.jpg" alt=""><figcaption>p. 82</figcaption></figure>
+    <figure class="slide" data-page="83"><img src="06-histo-upper-and-lower-gi-slides/083.jpg" alt=""><figcaption>p. 83</figcaption></figure>
+    <figure class="slide" data-page="84"><img src="06-histo-upper-and-lower-gi-slides/084.jpg" alt=""><figcaption>p. 84</figcaption></figure>
+    <figure class="slide" data-page="85"><img src="06-histo-upper-and-lower-gi-slides/085.jpg" alt=""><figcaption>p. 85</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Vermiform appendix <small>p. 82–83</small></h2>
+      <ul>
+        <li>Small; mucosa with many goblet cells and straight crypts; lamina propria rich in <span class="k">lymphoid nodules</span>.</li>
+        <li>Submucosa, muscularis externa, and <span class="k">serosa</span> (visceral peritoneum).</li>
+        <li>p. 83: a whole cross-section at low power.</li>
+      </ul>
+      <h2>Colonic mucosa and muscle <small>p. 84–85</small></h2>
+      <ul>
+        <li>Simple columnar epithelium lines straight <span class="k">intestinal glands</span> that open on the surface.</li>
+        <li>Muscularis mucosae, then submucosa; outside, the <span class="k">taenia coli</span> is the outer longitudinal layer.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following structures is unable to be identified in an H&amp;E-stained cross-section of the vermiform appendix? <span class="src">AC73 · AC77</span>
+        <div class="opts"><span>A. Goblet cells</span><span>B. Tubular intestinal gland</span><span>C. Adventitia</span><span>D. Diffuse lymphoid tissue in lamina propria</span><span>E. Germinal center of the secondary lymphoid nodule</span></div></li>
+      <li>What forms the taenia coli? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> The appendix has a serosa, not adventitia (p. 82); p. 16 lists it otherwise. Peer keys agree.</p>
+    <p><b>2.</b> The outer longitudinal layer of the muscularis externa (p. 79, 85).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 23 of 24</span><span><b>Pages 86–89</b> · p. 24</span></div>
+  <h1>Rectum, anal canal and anus</h1>
+  <div class="slides">
+    <figure class="slide" data-page="86"><img src="06-histo-upper-and-lower-gi-slides/086.jpg" alt=""><figcaption>p. 86</figcaption></figure>
+    <figure class="slide" data-page="87"><img src="06-histo-upper-and-lower-gi-slides/087.jpg" alt=""><figcaption>p. 87</figcaption></figure>
+    <figure class="slide" data-page="88"><img src="06-histo-upper-and-lower-gi-slides/088.jpg" alt=""><figcaption>p. 88</figcaption></figure>
+    <figure class="slide" data-page="89"><img src="06-histo-upper-and-lower-gi-slides/089.jpg" alt=""><figcaption>p. 89</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Anorectal region <small>p. 86–87</small></h2>
+      <ul>
+        <li>p. 86–87: low-power views of the rectum, anal canal and anus.</li>
+        <li>The rectum includes the <span class="k">upper</span> and lower anal canal.</li>
+      </ul>
+      <h2>Perianal skin <small>p. 88–89</small></h2>
+      <ul>
+        <li><span class="k">Keratinized</span> stratified squamous epithelium.</li>
+        <li>Hair follicles, <span class="k">apocrine sweat</span> and sebaceous glands lie in perianal skin, never inside the canal.</li>
+        <li>The <span class="k">internal sphincter</span> lies deep (× 25).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following has a transition between two types of epithelium? <span class="src">AC76</span>
+        <div class="opts"><span>A. Gastroduodenal junction</span><span>B. Duodenojejunal junction</span><span>C. Ileocecal junction</span><span>D. Rectoanal junction</span></div></li>
+      <li>Where are apocrine sweat and sebaceous glands found near the anus? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Columnar rectal mucosa meets the stratified squamous lining of the anus (p. 84, 89). Peer key D.</p>
+    <p><b>2.</b> In perianal skin, not in the anal canal (p. 88–89).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Topic 24 of 24</span><span><b>Pages 90–91</b> · p. 25</span></div>
+  <h1>Clinical lower GI</h1>
+  <div class="slides">
+    <figure class="slide" data-page="90"><img src="06-histo-upper-and-lower-gi-slides/090.jpg" alt=""><figcaption>p. 90</figcaption></figure>
+    <figure class="slide" data-page="91"><img src="06-histo-upper-and-lower-gi-slides/091.jpg" alt=""><figcaption>p. 91</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Malabsorption, IBD and hemorrhoids <small>p. 90</small></h2>
+      <ul>
+        <li>Malabsorption: pancreatic disease or <span class="k">defective bile</span>, brush-border enzyme faults, or faulty transport across enterocytes.</li>
+        <li>Ulcerative colitis affects the <span class="k">large-intestine mucosa</span>; <span class="k">Crohn's disease</span> can hit any segment.</li>
+        <li>Hemorrhoids: dilated veins joining the internal and external <span class="k">hemorrhoidal plexuses</span> bulge the lining.</li>
+      </ul>
+      <h2>Hirschsprung, polyps, diverticulosis <small>p. 91</small></h2>
+      <ul>
+        <li>Hirschsprung: no enteric ganglia in the distal colon; a <span class="k">RET</span> mutation (a receptor tyrosine kinase) stops neural crest migration.</li>
+        <li>Colorectal tumors start from a polyp with an <span class="k">APC</span> gene defect; familial polyposis and <span class="k">Peutz-Jeghers</span> give many polyps.</li>
+        <li>Mucosa and submucosa bulge out between the <span class="k">teniae coli</span>: diverticulosis.</li>
+      </ul>
+<div class="aid">
+        <p>x.) not achalasia, which loses myenteric ganglia at the LES; Hirschsprung loses them in the distal colon.</p>
+        <p>[USMLE] Hirschsprung: delayed meconium passage; rectal suction biopsy shows no ganglion cells.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Hirschsprung’s disease, where the intestine cannot contract properly, is caused by abnormality in which layer? <span class="src">AC70 · AC79</span>
+        <div class="opts"><span>A. Mucosa</span><span>B. Submucosa</span><span>C. Muscularis mucosae</span><span>D. Muscularis (externa)</span><span>E. Lamina propria</span></div></li>
+      <li>A 9-year-old boy is brought to the emergency department due to severe abdominal distension, chronic constipation since birth, and failure to thrive. A contrast enema reveals a narrowed distal colon segment with proximal dilatation. A rectal biopsy shows absence of ganglion cells in both the submucosal and myenteric plexuses. Immunohistochemical analysis indicates a mutation affecting a receptor tyrosine kinase. Based on the most likely diagnosis, which histological feature would be least helpful in confirming this disease? <span class="src">AC80</span>
+        <div class="opts"><span>A. Absence of enteric nervous system ganglia in the affected colon</span><span>B. Marked accumulation of fecal material proximal to the aganglionic segment</span><span>C. Thickened muscularis externa in the narrowed segment</span><span>D. Abundant goblet cells in the colonic mucosa</span><span>E. Mutation in RET gene affecting neural crest migration</span></div></li>
+      <li>Abnormality of which cells most commonly causes malabsorption? <span class="src">AC79</span>
+        <div class="opts"><span>A. M Cells</span><span>B. Enterocytes</span><span>C. Enteroendocrine cells</span><span>D. Paneth cells</span><span>E. Goblet cells</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S4E7 “The Uncertainty Principle” (Hirschsprung's disease): Wyatt is found to have Hirschsprung's disease, and Park questions it because usually only babies and young children get it.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> The missing Auerbach ganglia belong to the muscularis externa (p. 27, 91). Peer keys D.</p>
+    <p><b>2. D</b> Abundant goblet cells are normal colon, so they confirm nothing (p. 79). Peer key 4 (D).</p>
+    <p><b>3. B</b> Brush-border enzymes and transport belong to enterocytes (p. 90). Peer key B.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Summary 1 of 2</span><span><b>Pages 2–45</b> · p. 26</span></div>
+  <h1>Summary 1: mouth, esophagus and stomach</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Mouth <small>p. 3–15</small></h2>
+      <ul>
+        <li>Three oral mucosae: masticatory (keratinized), lining, and specialized on the <span class="k">dorsal</span> tongue.</li>
+        <li>Enamel from ameloblasts, lost after eruption; dentin from <span class="k">odontoblasts</span>.</li>
+        <li>Hairy leukoplakia: EBV in HIV; squamous cell carcinoma is the main oral cancer.</li>
+      </ul>
+      <h2>Esophagus <small>p. 16–28</small></h2>
+      <ul>
+        <li>Muscularis: striated above, mixed, smooth below; the upper sphincter is <span class="k">cricopharyngeal</span>.</li>
+        <li>Lower-end submucosal veins form <span class="k">varices</span>; Barrett is columnar metaplasia with goblet cells.</li>
+      </ul>
+      <h2>Gastric glands <small>p. 29–45</small></h2>
+      <ul>
+        <li>Parietal cells: HCl and <span class="k">intrinsic factor</span>; chief cells: pepsinogen.</li>
+        <li>Surface mucous cells and bicarbonate form the <span class="k">mucous blanket</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which cell makes intrinsic factor, and where is its receptor? <span class="src">Check</span></li>
+      <li>Think: Why does damage to the lower esophageal myenteric plexus cause dysphagia? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Parietal cells; the B12–intrinsic factor receptor is on ileal enterocytes (p. 39, 56).</p>
+    <p><b>2.</b> The LES fails to relax (achalasia), so food cannot pass into the stomach (p. 23, 28).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI histology · Summary 2 of 2</span><span><b>Pages 46–91</b> · p. 27</span></div>
+  <h1>Summary 2: intestines and their defences</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Small intestine <small>p. 46–77</small></h2>
+      <ul>
+        <li>Duodenum: leaflike villi and <span class="k">Brunner's glands</span>; jejunum: finger-like villi; ileum: Peyer's patches.</li>
+        <li>Six gland cells; <span class="k">Paneth</span> cells sit at the crypt base and are absent from the colon.</li>
+        <li>Barrier: goblet mucus, tight junctions, M cells, IgA by <span class="k">transcytosis</span>, AMPs.</li>
+      </ul>
+      <h2>Colon and clinic <small>p. 78–91</small></h2>
+      <ul>
+        <li>Straight crypts, many goblet cells, no villi, three <span class="k">teniae coli</span>.</li>
+        <li>Hirschsprung: no ganglia in the distal colon from a <span class="k">RET</span> mutation.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which structure is found only in the ileum? <span class="src">Check</span></li>
+      <li>Think: How does IgA get from a plasma cell into the lumen? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Peyer's patches (p. 66).</p>
+    <p><b>2.</b> IgA dimers bind the poly-Ig receptor on enterocytes and cross by transcytosis (p. 71).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

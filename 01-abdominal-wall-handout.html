@@ -1,0 +1,1346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Abdominal wall, inguinal canal and peritoneum · lecture handout</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.legend { margin-top: auto; font-size: .84em; color: var(--muted); border-top: .8pt solid var(--rule); padding-top: 1.5mm }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .75mm 1.5mm }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=4f1a5b16">
+<script src="study/study.js?v=4f1a5b16" defer></script>
+</head>
+<body data-subject="gi">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>3000268 Alimentary System I · GI Block</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Abdominal wall, inguinal canal and peritoneum</h1>
+  <p class="meta">Jiraroch Meevassana, M.D.</p>
+  <p class="meta">Source: 01 Abdominal Wall .pdf (77 pages; the slides print no numbers, so PDF page numbers are used)</p>
+  <p class="meta">24 topics · 31 past-paper items from AC68–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/gi-1-handouts/01-abdominal-wall-handout.html"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h2m2 0h2m1 0h1m1 0h3m1 0h1m3 0h2m3 0h7m-37 1h1m5 0h1m1 0h2m1 0h2m2 0h2m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h1m3 0h2m1 0h1m1 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h8m6 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m4 0h1m1 0h2m2 0h2m1 0h1m2 0h2m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m1 0h1m2 0h1m3 0h1m2 0h1m1 0h2m1 0h2m-29 1h1m2 0h6m1 0h3m2 0h2m1 0h1m4 0h2m1 0h1m2 0h1m2 0h1m1 0h3m-36 1h2m5 0h2m2 0h1m4 0h1m2 0h1m2 0h1m2 0h2m3 0h2m1 0h2m-35 1h1m2 0h4m2 0h1m1 0h1m4 0h1m2 0h1m2 0h3m1 0h3m1 0h1m1 0h1m2 0h1m-36 1h2m1 0h1m2 0h1m2 0h2m3 0h1m1 0h1m4 0h2m2 0h1m4 0h2m1 0h3m-37 1h1m1 0h1m1 0h6m2 0h2m5 0h2m1 0h3m3 0h1m1 0h2m4 0h1m-30 1h2m1 0h1m2 0h1m1 0h4m1 0h1m2 0h1m2 0h3m3 0h2m1 0h1m-35 1h2m2 0h2m1 0h2m5 0h1m1 0h1m1 0h3m2 0h6m2 0h3m1 0h1m-37 1h4m6 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m3 0h2m1 0h3m1 0h3m-36 1h1m5 0h2m1 0h2m1 0h1m2 0h3m1 0h2m2 0h3m4 0h1m3 0h1m-34 1h1m1 0h2m3 0h2m3 0h2m1 0h1m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1m2 0h1m-35 1h1m2 0h2m1 0h2m2 0h3m2 0h1m1 0h4m2 0h10m1 0h1m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h1m1 0h4m3 0h2m3 0h1m1 0h1m2 0h3m1 0h1m3 0h1m-35 1h1m1 0h3m5 0h2m1 0h1m1 0h1m5 0h1m2 0h1m1 0h6m-33 1h2m4 0h4m1 0h4m2 0h2m1 0h3m1 0h1m1 0h1m4 0h1m1 0h1m-35 1h1m1 0h1m1 0h3m1 0h1m4 0h1m1 0h4m3 0h2m3 0h3m1 0h1m1 0h1m1 0h2m-36 1h1m5 0h2m1 0h2m2 0h2m1 0h1m1 0h2m1 0h3m5 0h5m-35 1h1m2 0h2m1 0h2m1 0h1m1 0h4m1 0h5m3 0h1m1 0h3m1 0h2m3 0h2m-37 1h2m2 0h1m4 0h3m2 0h1m1 0h1m4 0h1m1 0h1m1 0h4m3 0h3m-35 1h2m4 0h2m1 0h3m4 0h1m1 0h5m2 0h3m1 0h1m1 0h2m1 0h3m-37 1h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h4m8 0h1m1 0h1m1 0h2m2 0h3m-35 1h1m1 0h1m1 0h4m1 0h1m1 0h3m5 0h2m1 0h14m-28 1h2m1 0h5m2 0h5m2 0h1m1 0h2m3 0h1m1 0h1m-35 1h7m1 0h1m4 0h1m1 0h2m2 0h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m1 0h1m2 0h3m2 0h3m4 0h1m1 0h1m1 0h2m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h3m8 0h1m1 0h7m2 0h2m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h4m1 0h1m1 0h1m1 0h2m1 0h3m3 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h3m2 0h2m3 0h1m1 0h4m1 0h1m4 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m3 0h1m1 0h3m1 0h1m2 0h2m7 0h5m-37 1h7m1 0h9m2 0h2m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m2 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1XiE_8BaZB8J7R1h4j9fPtBGT4YKh0kFP"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h4m4 0h1m1 0h2m2 0h1m3 0h1m3 0h7m-37 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h6m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h5m1 0h3m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h3m1 0h4m3 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m2 0h1m2 0h1m3 0h1m3 0h3m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m1 0h3m3 0h3m3 0h1m2 0h2m-29 1h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m-37 1h1m1 0h1m2 0h1m5 0h3m2 0h1m1 0h1m3 0h1m1 0h4m1 0h2m3 0h3m-37 1h2m1 0h4m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m1 0h2m1 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m1 0h2m9 0h2m4 0h2m-34 1h1m2 0h4m1 0h3m1 0h2m2 0h1m2 0h2m3 0h1m3 0h1m1 0h2m1 0h2m1 0h1m-37 1h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h4m1 0h2m1 0h3m2 0h5m1 0h1m1 0h2m-31 1h3m2 0h2m2 0h2m2 0h5m1 0h4m1 0h1m2 0h4m-37 1h2m2 0h1m4 0h1m1 0h4m2 0h1m1 0h2m2 0h2m2 0h7m1 0h2m-37 1h2m1 0h1m2 0h4m7 0h1m1 0h2m7 0h1m1 0h3m-33 1h1m2 0h3m1 0h2m2 0h2m1 0h1m5 0h1m3 0h1m1 0h4m1 0h1m3 0h2m-37 1h2m2 0h3m8 0h1m1 0h1m2 0h1m1 0h3m2 0h7m2 0h1m-37 1h1m2 0h2m4 0h1m1 0h4m3 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-34 1h2m4 0h1m3 0h1m4 0h1m4 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m4 0h2m3 0h1m1 0h1m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m4 0h1m-35 1h3m1 0h7m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m1 0h1m1 0h2m3 0h2m7 0h3m1 0h2m4 0h1m1 0h4m1 0h1m-35 1h7m1 0h3m3 0h4m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-34 1h1m3 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-37 1h2m1 0h1m2 0h2m5 0h1m2 0h1m1 0h8m1 0h3m1 0h1m2 0h1m1 0h1m-33 1h2m3 0h2m4 0h2m5 0h1m1 0h1m4 0h1m3 0h1m-34 1h7m1 0h1m2 0h1m2 0h1m4 0h2m2 0h2m3 0h5m1 0h2m-28 1h2m1 0h2m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m-33 1h7m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m6 0h1m1 0h3m2 0h1m2 0h2m2 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h2m4 0h1m1 0h3m3 0h1m1 0h6m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h3m8 0h1m1 0h1m3 0h2m2 0h1m1 0h1m-35 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h3m2 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m4 0h2m1 0h1m3 0h1m4 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h9m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1"/></svg><span>All GI I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC ที่ตรงกับเรื่องนั้นไม่เกิน 4 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้ ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ไม่ใช่แค่ถาม AI ความรู้นอกสไลด์มีแค่ในบรรทัด m.) x.) [USMLE] กับคำอธิบายเฉลย และสไลด์จริงอยู่หน้าเดียวกันให้เทียบได้เสมอ</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Abdominal pain and where it points</td><td>3–6</td><td>2</td></tr>
+    <tr><td>2</td><td>Bony and soft-tissue landmarks</td><td>7–9</td><td>3</td></tr>
+    <tr><td>3</td><td>Quadrants and nine regions</td><td>10–12</td><td>4</td></tr>
+    <tr><td>4</td><td>Layers of the abdominal wall</td><td>13–14</td><td>5</td></tr>
+    <tr><td>5</td><td>The three flat muscles</td><td>16–19</td><td>6</td></tr>
+    <tr><td>6</td><td>Rectus abdominis, pyramidalis and cremaster</td><td>20–21</td><td>7</td></tr>
+    <tr><td>7</td><td>Blood supply and the TRAM flap</td><td>22–24</td><td>8</td></tr>
+    <tr><td>8</td><td>Rectus sheath and the arcuate line</td><td>25–26</td><td>9</td></tr>
+    <tr><td>9</td><td>Hesselbach's triangle and hernia</td><td>27–30</td><td>10</td></tr>
+    <tr><td>10</td><td>Inguinal canal: the two rings</td><td>31–32</td><td>11</td></tr>
+    <tr><td>11</td><td>Inguinal canal: walls and contents</td><td>33–35</td><td>12</td></tr>
+    <tr><td>12</td><td>Posterior abdominal wall muscles</td><td>36–37</td><td>13</td></tr>
+    <tr><td>13</td><td>Abdominal cavity and peritoneum</td><td>39–42</td><td>14</td></tr>
+    <tr><td>14</td><td>Intraperitoneal and retroperitoneal organs</td><td>43–44</td><td>15</td></tr>
+    <tr><td>15</td><td>Peritoneal reflections: omentum and mesentery</td><td>45–48</td><td>16</td></tr>
+    <tr><td>16</td><td>Peritoneal ligaments</td><td>49–50</td><td>17</td></tr>
+    <tr><td>17</td><td>Peritoneal folds and recesses</td><td>51–52</td><td>18</td></tr>
+    <tr><td>18</td><td>Clinical correlation: landmarks in surgery</td><td>54–56</td><td>19</td></tr>
+    <tr><td>19</td><td>Inguinal hernia and hydrocele</td><td>57–59</td><td>20</td></tr>
+    <tr><td>20</td><td>Paracentesis, peritoneal lavage and the TRAM flap</td><td>60–62</td><td>21</td></tr>
+    <tr><td>21</td><td>The lecturer's quiz: sheath, vessels, cremaster</td><td>64–66</td><td>22</td></tr>
+    <tr><td>22</td><td>Abdominal and scrotal layers, hernia and nerve</td><td>67–69</td><td>23</td></tr>
+    <tr><td>23</td><td>Lab direction: incisions and the inguinal region</td><td>70–73</td><td>24</td></tr>
+    <tr><td>24</td><td>Lab direction: rectus sheath and the inner wall</td><td>74–76</td><td>25</td></tr>
+    <tr><td></td><td>Summary 1: surface, layers and muscles</td><td>6–37</td><td>26</td></tr>
+    <tr><td></td><td>Summary 2: peritoneum and clinical anatomy</td><td>39–69</td><td>27</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 1 of 24</span><span><b>Pages 3–6</b> · p. 2</span></div>
+  <h1>Abdominal pain and where it points</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="01-abdominal-wall-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="01-abdominal-wall-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="01-abdominal-wall-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="01-abdominal-wall-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Conditions by region <small>p. 3–4</small></h2>
+      <ul>
+        <li>The common problem the lecture opens with is abdominal pain.</li>
+        <li>Right upper quadrant: gallstones and <span class="k">cholecystitis</span>; epigastrium: ulcers and heartburn.</li>
+        <li>Right lower quadrant: <span class="k">appendicitis</span>; the groins add inguinal hernia.</li>
+      </ul>
+      <h2>Visceral landmarks <small>p. 6</small></h2>
+      <ul>
+        <li><span class="k">Murphy's point</span> marks the gallbladder at the right costal margin.</li>
+        <li><span class="k">McBurney's point</span> marks the appendix in the right lower quadrant.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which surface point marks the appendix? <span class="src">Check</span></li>
+      <li>Which surface point marks the gallbladder? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> McBurney's point, in the right lower quadrant (p. 6).</p>
+    <p><b>2.</b> Murphy's point, at the right costal margin (p. 6).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 2 of 24</span><span><b>Pages 7–9</b> · p. 3</span></div>
+  <h1>Bony and soft-tissue landmarks</h1>
+  <div class="slides">
+    <figure class="slide" data-page="7"><img src="01-abdominal-wall-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="01-abdominal-wall-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="01-abdominal-wall-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Bony landmarks <small>p. 8</small></h2>
+      <ul>
+        <li>Xiphoid process and <span class="k">infrasternal angle</span>; costal margin.</li>
+        <li>Iliac crest; pubic tubercle, crest and symphysis; <span class="k">anterior superior iliac spine</span>.</li>
+      </ul>
+      <h2>Soft-tissue landmarks <small>p. 9</small></h2>
+      <ul>
+        <li>Umbilicus and rectus abdominis.</li>
+        <li><span class="k">Linea alba</span>: the vertical midline.</li>
+        <li>Tendinous intersections (<span class="k">linea transversae</span>) cross the rectus.</li>
+        <li><span class="k">Linea semilunaris</span>: the lateral border of rectus abdominis.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which line marks the lateral border of rectus abdominis? <span class="src">Check</span>
+        <div class="opts"><span>A. Linea alba</span><span>B. Linea semilunaris</span><span>C. Linea transversae</span><span>D. Arcuate line</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Linea semilunaris is the lateral border; linea alba is the midline (p. 9).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 3 of 24</span><span><b>Pages 10–12</b> · p. 4</span></div>
+  <h1>Quadrants and nine regions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="01-abdominal-wall-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="01-abdominal-wall-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="01-abdominal-wall-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Four quadrants <small>p. 10</small></h2>
+      <ul>
+        <li>One horizontal plane, the <span class="k">transumbilical plane</span>, and one vertical, the median plane.</li>
+      </ul>
+      <h2>Nine regions <small>p. 11–12</small></h2>
+      <ul>
+        <li>Two horizontal planes: <span class="k">subcostal</span> and <span class="k">transtubercular</span>.</li>
+        <li>Two vertical planes: the midclavicular planes.</li>
+        <li>Top row: right hypochondrium, epigastric, left hypochondrium.</li>
+        <li>Middle row: right flank (lumbar), umbilical, left flank.</li>
+        <li>Bottom row: right groin (inguinal), pubic (hypogastric), left groin.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 20-year-old man was stabbed with a 4-inch-long knife right above the subcostal line. The wound was between the left and right midclavicular lines. Which organ would be injured? <span class="src">AC75</span>
+        <div class="opts"><span>A. Spleen</span><span>B. Stomach</span><span>C. Sigmoid colon</span><span>D. Duodenum</span><span>E. Diaphragm</span></div></li>
+      <li>A 20 year-old man was stabbed by 20 inch-long knife. Perpendicular to the abdomen, between subcostal and transtubercular plane, lateral to right midclavicular plane. Which structure is likely to be injured? <span class="src">AC74</span>
+        <div class="opts"><span>A. Colon</span><span>B. Spleen</span><span>C. Stomach</span><span>D. Diaphragm</span><span>E. Duodenum</span></div></li>
+      <li>โดนแทงที่สะดือ perpendicular to umbilicus ด้วยมีดยาว 4 นิ้ว อวัยวะใดน่าจะได้รับผลกระทบมากที่สุด <span class="gloss">(A 4-inch stab wound straight in at the umbilicus. Which organ is most likely hurt?)</span> <span class="src">AC76</span>
+        <div class="opts"><span>A. Small intestine</span><span>B. Spleen</span><span>C. Kidney</span><span>D. Colon</span><span>E. Stomach</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Just below the subcostal line between the midclavicular lines is the epigastric region, over the stomach (p. 11). Key B.</p>
+    <p><b>2. A</b> That is the right flank (lumbar region), where the ascending colon lies (p. 11). Peer key A.</p>
+    <p><b>3. A</b> The umbilical region overlies coils of small intestine. Peer key A.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 4 of 24</span><span><b>Pages 13–14</b> · p. 5</span></div>
+  <h1>Layers of the abdominal wall</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="01-abdominal-wall-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="01-abdominal-wall-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Outside in <small>p. 13–14</small></h2>
+      <ul>
+        <li>Skin, then subcutaneous tissue in two layers:</li>
+        <li>superficial fatty layer, <span class="k">Camper's fascia</span>; deep membranous layer, <span class="k">Scarpa's fascia</span>.</li>
+        <li>Muscular layer, then <span class="k">transversalis fascia</span>, extraperitoneal fat and peritoneum.</li>
+        <li>Muscles from outside in: external oblique, internal oblique, transversus abdominis.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>เจาะช่องท้อง ผ่านอะไรบ้าง <span class="gloss">(Which layers does a needle pass through to enter the abdominal cavity?)</span> <span class="src">AC75</span>
+        <div class="opts"><span>A. Skin, Camper, Scarpa, Muscle, Transversalis fascia, Parietal peritoneum</span><span>B. Skin, Scarpa, Camper, Muscle, Transversalis fascia, Parietal peritoneum</span><span>C. Skin, Camper, Scarpa, Muscle, Transversalis fascia, Visceral peritoneum</span><span>D. Skin, Scarpa, Camper, Transversalis fascia, Muscle, Parietal peritoneum</span><span>E. Skin, Scarpa, Camper, Transversalis fascia, Muscle, Visceral peritoneum</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Camper's is superficial to Scarpa's; muscle lies outside transversalis fascia; the needle stops at parietal peritoneum (p. 13). Official key A.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 5 of 24</span><span><b>Pages 16–19</b> · p. 6</span></div>
+  <h1>The three flat muscles</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="01-abdominal-wall-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="01-abdominal-wall-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="01-abdominal-wall-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="01-abdominal-wall-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>External oblique <small>p. 16</small></h2>
+      <ul>
+        <li>From the lower <span class="k">eight ribs</span> (5–12) to the anterior iliac crest, ASIS, pubic tubercle and linea alba.</li>
+        <li>Intercostal (T7–T11) and subcostal (T12) nerves.</li>
+      </ul>
+      <h2>Internal oblique <small>p. 17</small></h2>
+      <ul>
+        <li>From the lateral <span class="k">two thirds</span> of the inguinal ligament, iliac crest and thoracolumbar fascia.</li>
+        <li>To the lower costal cartilages, linea alba, pubic crest and pectineal line.</li>
+        <li>Adds the <span class="k">iliohypogastric</span> and ilioinguinal nerves (L1).</li>
+      </ul>
+      <h2>Transversus abdominis <small>p. 18–19</small></h2>
+      <ul>
+        <li>From the lateral <span class="k">one third</span> of the inguinal ligament, iliac crest, thoracolumbar fascia and lower six costal cartilages.</li>
+        <li>All three compress the abdomen; the obliques flex the trunk and act in forced expiration.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which muscle arises from the lower eight ribs? <span class="src">Check</span>
+        <div class="opts"><span>A. External oblique</span><span>B. Internal oblique</span><span>C. Transversus abdominis</span><span>D. Rectus abdominis</span></div></li>
+      <li>Which nerves, beyond T7–T12, supply internal oblique and transversus abdominis? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> External oblique arises from ribs 5–12 (p. 16).</p>
+    <p><b>2.</b> Iliohypogastric and ilioinguinal nerves, from L1 (p. 17–18).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 6 of 24</span><span><b>Pages 20–21</b> · p. 7</span></div>
+  <h1>Rectus abdominis, pyramidalis and cremaster</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="01-abdominal-wall-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="01-abdominal-wall-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Rectus abdominis <small>p. 20–21</small></h2>
+      <ul>
+        <li>From the pubic crest and symphysis to the <span class="k">xiphoid process</span> and costal cartilages 5–7.</li>
+        <li>Crossed by <span class="k">tendinous intersections</span>; depresses the ribs and flexes the trunk.</li>
+      </ul>
+      <h2>Pyramidalis <small>p. 20–21</small></h2>
+      <ul>
+        <li>From the pubic body to the linea alba, which it <span class="k">tenses</span>; subcostal nerve (T12).</li>
+        <li>Lies in front of the lower rectus, inside the anterior rectus sheath.</li>
+      </ul>
+      <h2>Cremaster <small>p. 20</small></h2>
+      <ul>
+        <li>From the middle of the inguinal ligament and the lower margin of <span class="k">internal oblique</span>.</li>
+        <li>Supplied by the <span class="k">genitofemoral nerve</span>; retracts the testis.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which muscle contributes to the formation of the cremaster muscle in males? <span class="src">AC79 · AC80 · AC81</span>
+        <div class="opts"><span>A. External oblique</span><span>B. Internal oblique</span><span>C. Transversus abdominis</span><span>D. Rectus abdominis</span><span>E. Pyramidalis</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Cremaster comes from the lower margin of internal oblique; its fascia matches internal oblique in the layer table (p. 20, 67). Peer keys B.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 7 of 24</span><span><b>Pages 22–24</b> · p. 8</span></div>
+  <h1>Blood supply and the TRAM flap</h1>
+  <div class="slides">
+    <figure class="slide" data-page="22"><img src="01-abdominal-wall-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="01-abdominal-wall-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="01-abdominal-wall-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Superficial arteries <small>p. 22</small></h2>
+      <ul>
+        <li>Superficial epigastric, superficial <span class="k">circumflex iliac</span> and superficial external pudendal arteries.</li>
+      </ul>
+      <h2>Deep vessels <small>p. 23</small></h2>
+      <ul>
+        <li><span class="k">Superior epigastric</span> vessels from above; <span class="k">inferior epigastric</span> vessels from below, behind rectus.</li>
+      </ul>
+      <h2>Transverse rectus abdominis myocutaneous flap <small>p. 24</small></h2>
+      <ul>
+        <li>Lower abdominal skin and rectus are moved up on their vessels to rebuild a <span class="k">breast</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>The primary blood supply to the lower portion of the abdominal wall comes from which artery? <span class="src">AC79 · AC80 · AC81</span>
+        <div class="opts"><span>A. Superior epigastric artery</span><span>B. Internal thoracic artery</span><span>C. Inferior epigastric artery</span><span>D. Intercostal arteries</span><span>E. Femoral artery</span></div></li>
+      <li>In a cesarean section with a horizontal laparotomy through transversus abdominis, which structure is at the highest risk of being cut? <span class="src">AC77</span>
+        <div class="opts"><span>A. Inferior epigastric artery and vein</span><span>B. Uterine ligaments</span><span>C. Rectus abdominis muscle</span><span>D. Iliopsoas muscle</span><span>E. Superior epigastric artery and vein</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Inferior epigastric vessels supply the lower wall; superior epigastric the upper (p. 23). Peer keys agree.</p>
+    <p><b>2. A</b> A low transverse cut crosses the inferior epigastric vessels running up behind rectus (p. 23). Peer key A.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 8 of 24</span><span><b>Pages 25–26</b> · p. 9</span></div>
+  <h1>Rectus sheath and the arcuate line</h1>
+  <div class="slides">
+    <figure class="slide" data-page="25"><img src="01-abdominal-wall-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="01-abdominal-wall-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Sheath <small>p. 25</small></h2>
+      <ul>
+        <li>Anterior and posterior rectus sheaths meet at the <span class="k">linea alba</span> medially and the linea semilunaris laterally.</li>
+        <li>The <span class="k">linea semicircularis</span> (arcuate line) is the lower edge of the posterior sheath.</li>
+      </ul>
+      <h2>Upper three quarters and lower quarter <small>p. 26</small></h2>
+      <ul>
+        <li>A: upper 3/4, where the aponeuroses pass both in front of and behind rectus.</li>
+        <li>B: lower 1/4, where all aponeuroses pass in front and only <span class="k">transversalis fascia</span> lies behind.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>The arcuate line marks the transition in the arrangement of which of the following? <span class="src">AC79 · AC80</span>
+        <div class="opts"><span>A. Blood vessels</span><span>B. Nerves</span><span>C. Muscle fibers</span><span>D. Fascia around the rectus abdominis</span><span>E. Lymphatic drainage</span></div></li>
+      <li>Which structure marks the limit of the posterior rectus sheath? <span class="src">AC71 · AC72</span>
+        <div class="opts"><span>A. Linea alba</span><span>B. Linea terminalis</span><span>C. Linea semilunaris</span><span>D. Linea transversae</span><span>E. Linea semicircularis</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Below the arcuate line the posterior sheath ends, so only fascia changes (p. 26). Peer keys D.</p>
+    <p><b>2. E</b> Linea semicircularis is the arcuate line, the lower limit of the posterior sheath (p. 25).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 9 of 24</span><span><b>Pages 27–30</b> · p. 10</span></div>
+  <h1>Hesselbach's triangle and hernia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="27"><img src="01-abdominal-wall-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="01-abdominal-wall-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="01-abdominal-wall-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="01-abdominal-wall-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Borders <small>p. 27</small></h2>
+      <ul>
+        <li>Medial: <span class="k">linea semilunaris</span>; lateral: <span class="k">inferior epigastric vessels</span>; base: inguinal ligament.</li>
+      </ul>
+      <h2>Groin bulges <small>p. 28–30</small></h2>
+      <ul>
+        <li>Indirect inguinal, direct inguinal and <span class="k">femoral</span> hernias all present in the groin.</li>
+      </ul>
+<div class="aid">
+        <p>[USMLE] A direct inguinal hernia pushes through weak transversalis fascia in Hesselbach's triangle, typically in an older man who strains.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is not a border of Hesselbach's triangle? <span class="src">AC78</span>
+        <div class="opts"><span>A. Lateral border of rectus sheath</span><span>B. Linea alba</span><span>C. Inferior epigastric vessels</span><span>D. Inguinal ligament</span><span>E. Linea semilunaris</span></div></li>
+      <li>Hesselbach's triangle is formed by which structures? <span class="src">AC74</span>
+        <div class="opts"><span>A. Inguinal ligament, lacunar ligament, linea semilunaris</span><span>B. Linea semilunaris, inguinal ligament, superior epigastric</span><span>C. Lacunar ligament, linea semicircularis, inguinal ligament</span><span>D. Inguinal ligament, inferior epigastric, linea semicircularis</span><span>E. Inguinal ligament, inferior epigastric, lateral border of rectus abdominis</span></div></li>
+      <li>A man lifting weights has a groin bulge that comes and goes; direct inguinal hernia is suspected. Which of the following is the pathophysiology of the disease? <span class="src">AC76</span>
+        <div class="opts"><span>A. Failure of closure of processus vaginalis</span><span>B. Weakness of transversalis fascia</span><span>C. Separation of abdominal muscle</span><span>D. Hernia enters the inguinal canal at deep inguinal ring</span></div></li>
+      <li>ผช. มีก้อน palpable mass จับแล้วยุบ lateral ต่อ rectus abdominis, medial to branch of external iliac vessels ใช้จุดไหนเป็นจุดตัดในการวินิจฉัย <span class="gloss">(A man has a reducible mass lateral to rectus and medial to a branch of the external iliac vessels. Which finding decides the diagnosis?)</span> <span class="src">AC78</span>
+        <div class="opts"><span>A. Middle of inguinal ligament</span><span>B. Superolateral of pubic tubercle</span><span>C. Space between inguinal ligament and Cooper ligament</span><span>D. Weakened of transversalis fascia</span><span>E. ASIS</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S6E19 “Sympathy for the Parents” (hernia): Alex's brother Aaron arrives with a large mass bulging from his abdomen.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> The midline linea alba is not a border; the triangle sits lateral to rectus (p. 27). Peer key B.</p>
+    <p><b>2. E</b> Base inguinal ligament, lateral inferior epigastric vessels, medial the rectus border (p. 27). Peer mark E.</p>
+    <p><b>3. B</b> Direct hernias push through weak transversalis fascia; a patent processus vaginalis gives indirect ones. Peer key B.</p>
+    <p><b>4. D</b> The mass sits in Hesselbach's triangle, so a direct hernia through weak transversalis fascia. Peer key D.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 10 of 24</span><span><b>Pages 31–32</b> · p. 11</span></div>
+  <h1>Inguinal canal: the two rings</h1>
+  <div class="slides">
+    <figure class="slide" data-page="31"><img src="01-abdominal-wall-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="01-abdominal-wall-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Deep inguinal ring <small>p. 31–32</small></h2>
+      <ul>
+        <li>An outpouching of <span class="k">transversalis fascia</span>, about <span class="k">1 cm</span> above the mid-inguinal point.</li>
+        <li>Lies lateral to the inferior epigastric vessels.</li>
+      </ul>
+      <h2>Superficial inguinal ring <small>p. 31–32</small></h2>
+      <ul>
+        <li>An opening in the <span class="k">external oblique aponeurosis</span> just lateral to the pubic tubercle.</li>
+        <li>The spermatic cord leaves the canal through it.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Deep inguinal ring landmark? <span class="src">AC75</span>
+        <div class="opts"><span>A. Superior epigastric artery</span><span>B. Inferior epigastric artery</span><span>C. Inguinal ring</span></div></li>
+      <li>Name the structure where transversalis fascia starts to invaginate into the inguinal canal. <span class="src">AC78</span>
+        <div class="opts"><span>A. Deep inguinal ring</span><span>B. Superficial inguinal ring</span><span>C. Ilioinguinal ligament</span><span>D. Anterior wall of inguinal canal</span><span>E. Intercrural fiber</span></div></li>
+      <li>Which structure forms the deep inguinal ring of the inguinal canal? <span class="src">AC68</span>
+        <div class="opts"><span>A. Transversalis fascia</span><span>B. Perineal fascia</span><span>C. Internal abdominal oblique fascia</span><span>D. External abdominal oblique fascia</span></div></li>
+      <li>Which of the following structures is used to differentiate between indirect and direct inguinal hernia? <span class="src">AC77</span>
+        <div class="opts"><span>A. Inf. epigastric vss.</span><span>B. Inferior epigastric artery and vein</span><span>C. Inguinal ligament</span><span>D. Inguinal canal</span><span>E. Femoral canal</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> The deep ring lies just lateral to the inferior epigastric vessels (p. 31). Official key B.</p>
+    <p><b>2. A</b> The deep ring is the outpouching of transversalis fascia (p. 31). Peer key A.</p>
+    <p><b>3. A</b> Transversalis fascia forms the deep ring; external oblique aponeurosis the superficial ring (p. 31). Answered from the slide.</p>
+    <p><b>4. A</b> A or B, both the inferior epigastric vessels: the deep ring lies lateral to them (p. 31). Peer key A, B.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 11 of 24</span><span><b>Pages 33–35</b> · p. 12</span></div>
+  <h1>Inguinal canal: walls and contents</h1>
+  <div class="slides">
+    <figure class="slide" data-page="33"><img src="01-abdominal-wall-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="01-abdominal-wall-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="01-abdominal-wall-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Boundaries <small>p. 33–34</small></h2>
+      <ul>
+        <li>Anterior: external oblique aponeurosis, plus internal oblique laterally.</li>
+        <li>Posterior: transversalis fascia, plus the <span class="k">conjoint tendon</span> medially.</li>
+        <li>Roof: arching fibres of internal oblique and transversus abdominis.</li>
+        <li>Floor: inguinal ligament, plus the <span class="k">lacunar ligament</span> medially.</li>
+      </ul>
+      <h2>Contents <small>p. 35</small></h2>
+      <ul>
+        <li>Spermatic cord in males, <span class="k">round ligament</span> of the uterus in females.</li>
+        <li>Cord: vas deferens, testicular artery, pampiniform plexus, autonomic nerves, lymphatics, cremasteric artery.</li>
+        <li>Also the ilioinguinal nerve (L1) and the <span class="k">genital branch</span> of the genitofemoral nerve.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which is not a derivative of the external abdominal oblique aponeurosis? <span class="src">AC70</span>
+        <div class="opts"><span>A. Falx inguinalis</span><span>B. Inguinal ligament</span><span>C. Lacunar ligament</span><span>D. Superficial inguinal ring</span><span>E. External spermatic fascia</span></div></li>
+      <li>Which nerve runs in the inguinal canal outside the spermatic cord? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The falx inguinalis (conjoint tendon) comes from internal oblique and transversus, not external oblique (p. 34). Peer note A.</p>
+    <p><b>2.</b> The ilioinguinal nerve (L1) (p. 35).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 12 of 24</span><span><b>Pages 36–37</b> · p. 13</span></div>
+  <h1>Posterior abdominal wall muscles</h1>
+  <div class="slides">
+    <figure class="slide" data-page="36"><img src="01-abdominal-wall-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="01-abdominal-wall-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Quadratus lumborum <small>p. 36–37</small></h2>
+      <ul>
+        <li>From the iliolumbar ligament and iliac crest to the <span class="k">12th rib</span> and L1–L3 transverse processes.</li>
+        <li>Subcostal nerve and L1–L3; depresses rib 12 and flexes the trunk laterally.</li>
+      </ul>
+      <h2>Psoas major and minor <small>p. 36–37</small></h2>
+      <ul>
+        <li>Psoas major: T12–L5 to the <span class="k">lesser trochanter</span>; L2–L3; flexes thigh and trunk.</li>
+        <li>Psoas minor: T12–L1 to the pectineal line; L1; aids trunk flexion.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient suspected of having appendicitis feels pain when the doctor passively extends the leg. Which muscle is most likely causing the pain? <span class="src">AC72 · AC77</span>
+        <div class="opts"><span>A. Iliopsoas</span><span>B. Quadratus lumborum</span><span>C. Iliacus</span><span>D. Psoas major</span><span>E. Rectus abdominis</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Extending the thigh stretches iliopsoas over an inflamed appendix: the psoas sign. Peer keys A.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 13 of 24</span><span><b>Pages 39–42</b> · p. 14</span></div>
+  <h1>Abdominal cavity and peritoneum</h1>
+  <div class="slides">
+    <figure class="slide" data-page="39"><img src="01-abdominal-wall-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="01-abdominal-wall-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="01-abdominal-wall-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="01-abdominal-wall-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Abdominal cavity <small>p. 39–40</small></h2>
+      <ul>
+        <li>Between the diaphragm and the <span class="k">pelvic inlet</span>, lined by peritoneum.</li>
+        <li>Holds most digestive organs, spleen, kidneys, adrenal glands and part of the uterus.</li>
+      </ul>
+      <h2>Definitions <small>p. 41</small></h2>
+      <ul>
+        <li>Peritoneum: the serous membrane, <span class="k">parietal</span> on the wall and visceral on most viscera.</li>
+        <li>Peritoneal cavity: the <span class="k">potential space</span> between the two layers.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the peritoneal cavity? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The potential space between parietal and visceral peritoneum (p. 41).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 14 of 24</span><span><b>Pages 43–44</b> · p. 15</span></div>
+  <h1>Intraperitoneal and retroperitoneal organs</h1>
+  <div class="slides">
+    <figure class="slide" data-page="43"><img src="01-abdominal-wall-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="01-abdominal-wall-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two arrangements <small>p. 43</small></h2>
+      <ul>
+        <li>Intraperitoneal: wrapped in visceral peritoneum and hung on a <span class="k">mesentery</span>.</li>
+        <li>Retroperitoneal: behind the peritoneum, covered on its <span class="k">front</span> only.</li>
+      </ul>
+      <h2>Sacs and sections <small>p. 44</small></h2>
+      <ul>
+        <li>The <span class="k">omental bursa</span> lies behind the stomach and opens to the greater sac at the omental foramen.</li>
+        <li>Anterior to the foramen run the hepatic artery proper, bile duct and <span class="k">portal vein</span>.</li>
+        <li>Pancreas, kidneys, aorta and IVC lie behind the peritoneum.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following organs is retroperitoneally located? <span class="src">AC72</span>
+        <div class="opts"><span>A. Spleen</span><span>B. Caecum</span><span>C. Pancreas</span><span>D. Vermiform appendix</span><span>E. First part of duodenum</span></div></li>
+      <li>Which of the following is NOT a retroperitoneal organ? <span class="src">AC73</span>
+        <div class="opts"><span>A. Kidney</span><span>B. Abdominal aorta</span><span>C. Suprarenal gland</span><span>D. Vermiform appendix</span><span>E. Body of the pancreas</span></div></li>
+      <li>อะไรไม่เป็น retroperitoneal organ <span class="gloss">(Which is not retroperitoneal?)</span> <span class="src">AC71</span>
+        <div class="opts"><span>A. Kidney</span><span>B. IVC</span><span>C. 2nd part of duodenum</span><span>D. Distal portal vein</span><span>E. Pancreas</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> The pancreas lies behind the peritoneum (p. 44); spleen, caecum and appendix hang on peritoneum. Peer mark C.</p>
+    <p><b>2. D</b> The appendix hangs on its mesoappendix, so it is intraperitoneal; the rest lie behind the peritoneum (p. 44). Peer mark D.</p>
+    <p><b>3. D</b> The portal vein runs in the lesser omentum, in front of the omental foramen (p. 44). Peer mark D, uncertain.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 15 of 24</span><span><b>Pages 45–48</b> · p. 16</span></div>
+  <h1>Peritoneal reflections: omentum and mesentery</h1>
+  <div class="slides">
+    <figure class="slide" data-page="45"><img src="01-abdominal-wall-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="01-abdominal-wall-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="01-abdominal-wall-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="01-abdominal-wall-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Reflections <small>p. 45</small></h2>
+      <ul>
+        <li>A fold that connects viscera to each other or to the <span class="k">abdominal wall</span>.</li>
+        <li>Four kinds: omentum, mesentery, peritoneal ligaments and peritoneal folds.</li>
+      </ul>
+      <h2>Omentum <small>p. 46</small></h2>
+      <ul>
+        <li>Lesser omentum: <span class="k">hepatoduodenal</span> and hepatogastric ligaments; greater omentum hangs from the stomach.</li>
+      </ul>
+      <h2>Mesentery <small>p. 47</small></h2>
+      <ul>
+        <li>Small bowel mesentery, transverse mesocolon and <span class="k">mesosigmoid</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following structures is directly attached to the liver? <span class="src">AC77</span>
+        <div class="opts"><span>A. Lesser omentum</span><span>B. Greater omentum</span><span>C. Median umbilical fold</span><span>D. Medial umbilical folds</span><span>E. Lateral umbilical folds</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The lesser omentum runs from the liver to stomach and duodenum (p. 46). Peer key A.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 16 of 24</span><span><b>Pages 49–50</b> · p. 17</span></div>
+  <h1>Peritoneal ligaments</h1>
+  <div class="slides">
+    <figure class="slide" data-page="49"><img src="01-abdominal-wall-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+    <figure class="slide" data-page="50"><img src="01-abdominal-wall-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Liver <small>p. 49</small></h2>
+      <ul>
+        <li>Coronary, triangular and <span class="k">falciform</span> ligaments.</li>
+        <li>The <span class="k">round ligament</span> runs in the free border of that ligament.</li>
+      </ul>
+      <h2>Stomach and spleen <small>p. 50</small></h2>
+      <ul>
+        <li>Stomach: hepatogastric, gastrosplenic, <span class="k">gastrocolic</span> and gastrophrenic ligaments.</li>
+        <li>Spleen: gastrosplenic and <span class="k">splenorenal</span> ligaments.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>อะไรยึดจากตับไป abdominal wall <span class="gloss">(What attaches the liver to the anterior abdominal wall?)</span> <span class="src">AC68</span>
+        <div class="opts"><span>A. Lesser omentum</span><span>B. Coronary ligament</span><span>C. Falciform ligament</span><span>D. Triangular ligament</span><span>E. Ligamentum teres hepatis</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> The falciform ligament joins the liver to the anterior abdominal wall (p. 49). Peer key C.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 17 of 24</span><span><b>Pages 51–52</b> · p. 18</span></div>
+  <h1>Peritoneal folds and recesses</h1>
+  <div class="slides">
+    <figure class="slide" data-page="51"><img src="01-abdominal-wall-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="01-abdominal-wall-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Folds of the inner wall <small>p. 51</small></h2>
+      <ul>
+        <li>Median: raised by the median umbilical ligament, the <span class="k">urachus</span> (obliterated allantois); a patent one leaks urine at the umbilicus.</li>
+        <li>Medial: over the obliterated <span class="k">umbilical arteries</span>.</li>
+        <li>Lateral: over the inferior epigastric vessels.</li>
+      </ul>
+      <h2>Recesses <small>p. 52</small></h2>
+      <ul>
+        <li>Paracolic gutters, subphrenic recesses and the <span class="k">hepatorenal recess</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which fold covers the inferior epigastric vessels? <span class="src">Check</span>
+        <div class="opts"><span>A. Median umbilical fold</span><span>B. Medial umbilical fold</span><span>C. Lateral umbilical fold</span><span>D. Falciform ligament</span></div></li>
+      <li>Which structure is not derived from peritoneum? <span class="src">AC72</span>
+        <div class="opts"><span>A. Greater omentum</span><span>B. Gastrocolic ligament</span><span>C. Gastrohepatic ligament</span><span>D. Hepatoduodenal ligament</span><span>E. Median umbilical ligament</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> The lateral umbilical folds cover the inferior epigastric vessels (p. 51).</p>
+    <p><b>2. E</b> The median umbilical ligament is the urachus; peritoneum only forms the fold over it (p. 51). Peer mark E.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 18 of 24</span><span><b>Pages 54–56</b> · p. 19</span></div>
+  <h1>Clinical correlation: landmarks in surgery</h1>
+  <div class="slides">
+    <figure class="slide" data-page="54"><img src="01-abdominal-wall-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+    <figure class="slide" data-page="55"><img src="01-abdominal-wall-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="01-abdominal-wall-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Incisions <small>p. 54–56</small></h2>
+      <ul>
+        <li>Appendectomy reaches the appendix under <span class="k">McBurney's point</span>.</li>
+        <li>Cholecystectomy reaches the gallbladder under <span class="k">Murphy's point</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which surface point guides the incision for appendectomy? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> McBurney's point (p. 54–55).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 19 of 24</span><span><b>Pages 57–59</b> · p. 20</span></div>
+  <h1>Inguinal hernia and hydrocele</h1>
+  <div class="slides">
+    <figure class="slide" data-page="57"><img src="01-abdominal-wall-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="01-abdominal-wall-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+    <figure class="slide" data-page="59"><img src="01-abdominal-wall-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Indirect and direct <small>p. 57–58</small></h2>
+      <ul>
+        <li>Indirect: enters the <span class="k">deep ring</span> lateral to the inferior epigastric vessels in a peritoneal sac.</li>
+        <li>Direct: bulges through the posterior wall <span class="k">medial</span> to the inferior epigastric vessels.</li>
+        <li>A femoral hernia bulges below the inguinal ligament.</li>
+      </ul>
+      <h2>Hydrocele <small>p. 59</small></h2>
+      <ul>
+        <li>Fluid around the testis, either <span class="k">communicating</span> with the abdomen or closed off from it.</li>
+      </ul>
+<div class="aid">
+        <p>[USMLE] An indirect inguinal hernia follows a patent processus vaginalis through the canal and can reach the scrotum; it is the commonest hernia in young men.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 58-year-old man has a bulge in his right groin that becomes more prominent when he coughs or strains. It is medial to the inferior epigastric vessels and does not extend into the scrotum. What is the most likely type of hernia? <span class="src">AC79 · AC80</span>
+        <div class="opts"><span>A. Direct inguinal hernia</span><span>B. Indirect inguinal hernia</span><span>C. Femoral hernia</span><span>D. Umbilical hernia</span><span>E. Obturator hernia</span></div></li>
+      <li>Which one of the following is correct regarding indirect hernia? <span class="src">AC77</span>
+        <div class="opts"><span>A. It has higher prevalence in females.</span><span>B. The herniation is inferior to the inguinal ligament.</span><span>C. The herniation is medial to inferior epigastric vessels.</span><span>D. The herniation is associated with patent processus vaginalis.</span><span>E. The herniation occurred in Hesselbach's triangle.</span></div></li>
+      <li>Which structure, when still patent, causes indirect hernia? <span class="src">AC71 · AC81</span>
+        <div class="opts"><span>A. Urachus</span><span>B. Ductus arteriosus</span><span>C. Processus vaginalis</span><span>D. Tunica albuginea</span></div></li>
+      <li>ชายอายุ 65 ปีมี mass ที่ left groin; CT พบว่าลำไส้ยื่นออกมา lateral ต่อ left inferior epigastric vessels เหนือ left inguinal ligament ข้อใดคือผลการวินิจฉัย <span class="gloss">(A 65-year-old man has bowel bulging lateral to the left inferior epigastric vessels, above the inguinal ligament. Diagnosis?)</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. Left femoral hernia</span><span>B. Left incisional hernia</span><span>C. Left para-umbilical hernia</span><span>D. Left indirect inguinal hernia</span><span>E. Left direct inguinal hernia</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S6E9 “Broken or Not” (strangulated hernia): Teddy comes in after hitting his head, and examination finds a strangulated hernia that needs immediate surgery.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Medial to the inferior epigastric vessels and not into the scrotum is direct (p. 57). Peer keys agree.</p>
+    <p><b>2. D</b> Indirect hernias follow a patent processus vaginalis through the deep ring, lateral to the vessels. Peer key D.</p>
+    <p><b>3. C</b> A patent processus vaginalis leaves a sac for an indirect hernia. No AC81 key; AC71 peer key agrees.</p>
+    <p><b>4. D</b> Lateral to the vessels and above the ligament is the deep ring: indirect (p. 57). Peer mark D.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 20 of 24</span><span><b>Pages 60–62</b> · p. 21</span></div>
+  <h1>Paracentesis, peritoneal lavage and the TRAM flap</h1>
+  <div class="slides">
+    <figure class="slide" data-page="60"><img src="01-abdominal-wall-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+    <figure class="slide" data-page="61"><img src="01-abdominal-wall-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure>
+    <figure class="slide" data-page="62"><img src="01-abdominal-wall-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Needles into the cavity <small>p. 60–61</small></h2>
+      <ul>
+        <li>Abdominal paracentesis withdraws <span class="k">ascitic fluid</span> through the lower wall.</li>
+        <li>Diagnostic peritoneal lavage washes the cavity and looks for <span class="k">blood</span>.</li>
+      </ul>
+      <h2>Flap <small>p. 62</small></h2>
+      <ul>
+        <li>The transverse rectus abdominis myocutaneous flap returns as a clinical use of the wall.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which procedure withdraws ascitic fluid? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Abdominal paracentesis (p. 60).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 21 of 24</span><span><b>Pages 64–66</b> · p. 22</span></div>
+  <h1>The lecturer's quiz: sheath, vessels, cremaster</h1>
+  <div class="slides">
+    <figure class="slide" data-page="64"><img src="01-abdominal-wall-slides/064.jpg" alt=""><figcaption>p. 64</figcaption></figure>
+    <figure class="slide" data-page="65"><img src="01-abdominal-wall-slides/065.jpg" alt=""><figcaption>p. 65</figcaption></figure>
+    <figure class="slide" data-page="66"><img src="01-abdominal-wall-slides/066.jpg" alt=""><figcaption>p. 66</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Arcuate line <small>p. 64</small></h2>
+      <ul>
+        <li>Marks the change in the <span class="k">fascial layers</span> around rectus abdominis.</li>
+      </ul>
+      <h2>Lower wall supply <small>p. 65</small></h2>
+      <ul>
+        <li>Comes mainly from the <span class="k">inferior epigastric</span> artery.</li>
+      </ul>
+      <h2>Cremaster <small>p. 66</small></h2>
+      <ul>
+        <li>Forms from <span class="k">internal oblique</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which artery supplies the upper abdominal wall? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The superior epigastric artery (p. 23, 65).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 22 of 24</span><span><b>Pages 67–69</b> · p. 23</span></div>
+  <h1>Abdominal and scrotal layers, hernia and nerve</h1>
+  <div class="slides">
+    <figure class="slide" data-page="67"><img src="01-abdominal-wall-slides/067.jpg" alt=""><figcaption>p. 67</figcaption></figure>
+    <figure class="slide" data-page="68"><img src="01-abdominal-wall-slides/068.jpg" alt=""><figcaption>p. 68</figcaption></figure>
+    <figure class="slide" data-page="69"><img src="01-abdominal-wall-slides/069.jpg" alt=""><figcaption>p. 69</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Layer for layer <small>p. 67</small></h2>
+      <ul>
+        <li>External oblique → external spermatic fascia; internal oblique → <span class="k">cremasteric</span> muscle and fascia.</li>
+        <li>Transversus → none; transversalis fascia → <span class="k">internal spermatic fascia</span>.</li>
+        <li>Subcutaneous tissue → dartos; peritoneum → <span class="k">tunica vaginalis</span>.</li>
+      </ul>
+      <h2>Groin nerve <small>p. 69</small></h2>
+      <ul>
+        <li>The <span class="k">ilioinguinal</span> nerve supplies the groin and upper medial thigh.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>The ilioinguinal nerve innervates which of the following? <span class="src">AC79 · AC80 · AC81</span>
+        <div class="opts"><span>A. Lower abdomen</span><span>B. Medial thigh and groin</span><span>C. Anterior thigh</span><span>D. Lateral leg</span><span>E. Posterior calf</span></div></li>
+      <li>ผ่าตัด hernia แล้ว loss sensory ด้าน anterior and lateral, which nerve is injured? <span class="gloss">(After hernia surgery, sensation is lost anteriorly and laterally. Which nerve is injured?)</span> <span class="src">AC76</span>
+        <div class="opts"><span>A. Iliohypogastric n.</span><span>B. Pudendal n.</span><span>C. Ilioinguinal n.</span><span>D. Lateral femoral cutaneous n.</span><span>E. Genitofemoral n.</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Ilioinguinal: groin and upper medial thigh (p. 69). Peer keys agree.</p>
+    <p><b>2. A</b> Peer key A: iliohypogastric covers the lateral gluteal skin and above the pubis; uncertain recall.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 23 of 24</span><span><b>Pages 70–73</b> · p. 24</span></div>
+  <h1>Lab direction: incisions and the inguinal region</h1>
+  <div class="slides">
+    <figure class="slide" data-page="70"><img src="01-abdominal-wall-slides/070.jpg" alt=""><figcaption>p. 70</figcaption></figure>
+    <figure class="slide" data-page="71"><img src="01-abdominal-wall-slides/071.jpg" alt=""><figcaption>p. 71</figcaption></figure>
+    <figure class="slide" data-page="72"><img src="01-abdominal-wall-slides/072.jpg" alt=""><figcaption>p. 72</figcaption></figure>
+    <figure class="slide" data-page="73"><img src="01-abdominal-wall-slides/073.jpg" alt=""><figcaption>p. 73</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Skin and first cuts <small>p. 70–71</small></h2>
+      <ul>
+        <li>Reflect skin to see <span class="k">Camper's</span> and Scarpa's fascia over external oblique.</li>
+        <li>Cut external oblique from the semilunar line to the superficial ring and turn it down.</li>
+      </ul>
+      <h2>Inguinal region <small>p. 72–73</small></h2>
+      <ul>
+        <li>Under it: the <span class="k">ilioinguinal</span> and iliohypogastric nerves on internal oblique, with cremaster on the cord.</li>
+        <li>Inferior epigastric vessels pass medial to the <span class="k">deep ring</span>, bordering Hesselbach's triangle.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In dissection, which vessels lie medial to the deep inguinal ring? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The inferior epigastric vessels (p. 73).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Topic 24 of 24</span><span><b>Pages 74–76</b> · p. 25</span></div>
+  <h1>Lab direction: rectus sheath and the inner wall</h1>
+  <div class="slides">
+    <figure class="slide" data-page="74"><img src="01-abdominal-wall-slides/074.jpg" alt=""><figcaption>p. 74</figcaption></figure>
+    <figure class="slide" data-page="75"><img src="01-abdominal-wall-slides/075.jpg" alt=""><figcaption>p. 75</figcaption></figure>
+    <figure class="slide" data-page="76"><img src="01-abdominal-wall-slides/076.jpg" alt=""><figcaption>p. 76</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Opening the sheath <small>p. 74–75</small></h2>
+      <ul>
+        <li>Three cuts open the <span class="k">anterior</span> sheath; reflect rectus to see the posterior sheath.</li>
+        <li>Below the arcuate line, inferior epigastric vessels lie on <span class="k">transversalis fascia</span>.</li>
+      </ul>
+      <h2>Inner surface <small>p. 76</small></h2>
+      <ul>
+        <li>From inside: falciform ligament above the umbilicus; <span class="k">median</span>, medial and lateral umbilical folds below.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which fold, seen from inside, lies in the midline below the umbilicus? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The median umbilical fold, over the urachus (p. 51, 76).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Summary 1 of 2</span><span><b>Pages 6–37</b> · p. 26</span></div>
+  <h1>Summary 1: surface, layers and muscles</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Surface <small>p. 6–12</small></h2>
+      <ul>
+        <li>Nine regions from subcostal and <span class="k">transtubercular</span> planes plus midclavicular lines.</li>
+        <li>Linea alba in the midline; linea semilunaris at the rectus border.</li>
+      </ul>
+      <h2>Layers and muscles <small>p. 13–26</small></h2>
+      <ul>
+        <li>Skin, Camper's, Scarpa's, three flat muscles, <span class="k">transversalis fascia</span>, extraperitoneal fat, peritoneum.</li>
+        <li>Below the <span class="k">arcuate line</span> the posterior rectus sheath is gone.</li>
+      </ul>
+      <h2>Inguinal canal <small>p. 27–35</small></h2>
+      <ul>
+        <li>Deep ring lateral to the inferior epigastric vessels; superficial ring in external oblique.</li>
+        <li>Hesselbach's triangle: rectus border, inferior epigastric vessels, inguinal ligament.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which layer lies directly deep to transversus abdominis? <span class="src">Check</span></li>
+      <li>Think: Why does a direct hernia rarely reach the scrotum? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Transversalis fascia (p. 13).</p>
+    <p><b>2.</b> It pushes through the posterior wall medial to the deep ring, outside the processus vaginalis path (p. 57).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Abdominal wall · Summary 2 of 2</span><span><b>Pages 39–69</b> · p. 27</span></div>
+  <h1>Summary 2: peritoneum and clinical anatomy</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Peritoneum <small>p. 39–52</small></h2>
+      <ul>
+        <li>Parietal and visceral layers around a <span class="k">potential space</span>.</li>
+        <li>Reflections: omentum, mesentery, ligaments, folds.</li>
+        <li>Median, medial and lateral umbilical folds: urachus, umbilical arteries, inferior epigastric vessels.</li>
+      </ul>
+      <h2>Clinical <small>p. 54–69</small></h2>
+      <ul>
+        <li>Indirect hernia: lateral, through the deep ring; direct: medial, in <span class="k">Hesselbach's triangle</span>.</li>
+        <li>Cremaster from internal oblique; ilioinguinal nerve to groin and medial thigh.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which fold covers the obliterated umbilical arteries? <span class="src">Check</span></li>
+      <li>Think: Why can a patent processus vaginalis cause both an indirect hernia and a hydrocele? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The medial umbilical folds (p. 51).</p>
+    <p><b>2.</b> The open channel lets bowel or fluid pass down beside the testis (p. 57, 59).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

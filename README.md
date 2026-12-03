@@ -1,20 +1,24 @@
 # GI I handouts
 
-3000268 Alimentary System I (GI block). Follow-along lecture handouts for GoodNotes, 17 lectures.
+3000268 Alimentary System I (GI block). Follow-along lecture handouts for GoodNotes, 19 lectures.
 
-Each handout shows the lecture's own pages whole, with tape-ready bullets, AC-based learning items with an upside-down
-answer key, and Netflix-based learning episode lines. The QR codes on each cover open the page here and the Google Drive folder.
+Each handout shows the lecture's own pages whole, with tape-ready bullets, AC-based learning items with an answer key,
+and Netflix-based learning episode lines. The QR codes on each cover open the page here and the Google Drive folder.
 
-- **Interactive handouts:** the links in the table below.
+- **Interactive handouts:** the links in the table below. The same A4 pages as the PDF, with the tape targets, flowchart
+  boxes and answers hidden. Tap one to reveal it, or tap an option to check it. **Reveal next** (or Space) steps through
+  them in order. What you reveal is saved in your browser; **Reset progress** hides everything again.
 - **PDFs for GoodNotes:** [Google Drive folder](https://drive.google.com/drive/folders/1XiE_8BaZB8J7R1h4j9fPtBGT4YKh0kFP).
 
 | # | Lecture | Lecturer | Topics |
 | --- | --- | --- | --- |
+| 01 | [Abdominal wall, inguinal canal and peritoneum](https://kaopunnawit.github.io/gi-1-handouts/01-abdominal-wall-handout.html) | Jiraroch Meevassana, M.D. | 24 |
 | 02 | [Upper GI tract, pancreas and spleen](https://kaopunnawit.github.io/gi-1-handouts/02-upper-gi-tract-and-pancreas-handout.html) | นพ. พรเทพ อังศุวัชรากร | 17 |
 | 03 | [Lower GI tract](https://kaopunnawit.github.io/gi-1-handouts/03-lower-gi-tract-handout.html) | นพ. พรเทพ อังศุวัชรากร | 14 |
 | 04a | [Superior and Inferior Mesenteric Arteries & ANS of the Abdomen](https://kaopunnawit.github.io/gi-1-handouts/04a-superior-and-inferior-mesenteric-handout.html) | Prof. Vilai Chentanez | 14 |
 | 04b | [Superior & Inferior Mesenteric Arteries & Autonomic Nerves of the Abdomen](https://kaopunnawit.github.io/gi-1-handouts/04b-superior-and-inferior-mesenteric-sheet-handout.html) | Prof. Wilai Chinthanes (ศ. พญ.วิไล ชินธเนศ), Dept. of Anatomy, Faculty of Medicine, Chulalongkorn University | 9 |
 | 05 | [Anatomy of the liver, biliary tract and portal venous system](https://kaopunnawit.github.io/gi-1-handouts/05-liver-biliary-and-portal-system-handout.html) | Tanat Tabtieang, MD | 16 |
+| 06 | [Histology of the gastrointestinal tract](https://kaopunnawit.github.io/gi-1-handouts/06-histo-upper-and-lower-gi-handout.html) | Vinida Bundit, MD, PhD (UCSF) | 24 |
 | 07 | [Histology and Cell Biology of Accessory Digestive Glands](https://kaopunnawit.github.io/gi-1-handouts/07-histology-of-gi-glands-handout.html) | Asst. Prof. Amornpun Sereemaspun, M.D., Ph.D. | 12 |
 | 08-1 | [Radiologic anatomy of the GI tract and hepatobiliary system](https://kaopunnawit.github.io/gi-1-handouts/08-1-radiologic-anatomy-of-gi-tract-handout.html) | Tanat Tabtieang, MD, Dip Thai Board (Diagnostic Radiology), MSc (HPE) | 19 |
 | 08-2 | [Topographic Anatomy of the Abdomen](https://kaopunnawit.github.io/gi-1-handouts/08-2-topographic-anatomy-abdomen-handout.html) | Tanat Tabtieang, MD, Dip Thai Board (Diagnostic Radiology) | 6 |
@@ -31,6 +35,36 @@ answer key, and Netflix-based learning episode lines. The QR codes on each cover
 ## Topics
 
 Search this page for a disease, drug, hormone or structure to find its lecture.
+
+
+### 01 · Abdominal wall, inguinal canal and peritoneum
+
+- Abdominal pain and where it points
+- Bony and soft-tissue landmarks
+- Quadrants and nine regions
+- Layers of the abdominal wall
+- The three flat muscles
+- Rectus abdominis, pyramidalis and cremaster
+- Blood supply and the TRAM flap
+- Rectus sheath and the arcuate line
+- Hesselbach's triangle and hernia
+- Inguinal canal: the two rings
+- Inguinal canal: walls and contents
+- Posterior abdominal wall muscles
+- Abdominal cavity and peritoneum
+- Intraperitoneal and retroperitoneal organs
+- Peritoneal reflections: omentum and mesentery
+- Peritoneal ligaments
+- Peritoneal folds and recesses
+- Clinical correlation: landmarks in surgery
+- Inguinal hernia and hydrocele
+- Paracentesis, peritoneal lavage and the TRAM flap
+- The lecturer's quiz: sheath, vessels, cremaster
+- Abdominal and scrotal layers, hernia and nerve
+- Lab direction: incisions and the inguinal region
+- Lab direction: rectus sheath and the inner wall
+- Summary 1: surface, layers and muscles
+- Summary 2: peritoneum and clinical anatomy
 
 
 ### 02 · Upper GI tract, pancreas and spleen
@@ -131,6 +165,36 @@ Search this page for a disease, drug, hormone or structure to find its lecture.
 - Portosystemic anastomoses: paraumbilical and retroperitoneal
 - Summary 1: liver
 - Summary 2: biliary tract and portal system
+
+
+### 06 · Histology of the gastrointestinal tract
+
+- GI tract map, tongue features and oral mucosae
+- Lip, teeth and the developing tooth
+- Tooth layers, papillae and the tongue in section
+- Taste buds, palate and oral lesions
+- Comparing the walls; the esophagus
+- Esophageal mucosa, varices and Barrett
+- General plan of the GI wall
+- GERD, stomach regions and the gastric wall
+- Fundic glands and their five cell types
+- Gland cell fine structure and products
+- Enteroendocrine cells
+- Mucosal protection, blood supply and ulcers
+- Lower tube: parts and functions
+- Six cell types of small-intestine glands
+- Gland base in EM and the absorptive surface
+- Gastroduodenal junction
+- Duodenum and jejunum
+- Ileum, the intestinal barrier and Peyer's patches
+- M cells, IgA and Paneth granules
+- AMPs, the crypt base and small-intestine supply
+- Large intestine
+- Appendix and colon sections
+- Rectum, anal canal and anus
+- Clinical lower GI
+- Summary 1: mouth, esophagus and stomach
+- Summary 2: intestines and their defences
 
 
 ### 07 · Histology and Cell Biology of Accessory Digestive Glands
