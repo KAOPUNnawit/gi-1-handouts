@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Digestion and absorption of food · lecture handout</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.legend { margin-top: auto; font-size: .84em; color: var(--muted); border-top: .8pt solid var(--rule); padding-top: 1.5mm }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm; color: var(--ink) }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+</style>
+</head>
+<body data-subject="gi">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>3000268 Alimentary System I · GI Block</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Digestion and absorption of food</h1>
+  <p class="meta">การดูดซึมอาหาร · ศ.พญ.ดวงพร วีระวัฒกานนท์ (Prof. Duangporn Werawatganon, MD) · Department of Physiology, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 14 GI Digestion &amp; Absorption.pdf (59 pages; the slides print no numbers, so PDF page numbers are used)</p>
+  <p class="meta">15 topics · 33 past-paper items from AC68–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/gi-1-handouts/14-gi-digestion-and-absorption-handout.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h4m1 0h2m2 0h2m3 0h1m2 0h2m3 0h1m3 0h7m-41 1h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m1 0h2m2 0h2m1 0h2m1 0h2m1 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m2 0h1m1 0h3m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m3 0h4m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m4 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m1 0h1m2 0h2m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m3 0h1m1 0h2m3 0h2m1 0h1m2 0h1m1 0h2m3 0h1m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-30 1h1m1 0h1m1 0h1m2 0h2m4 0h5m2 0h1m-32 1h1m2 0h7m4 0h2m1 0h1m4 0h1m3 0h1m1 0h2m3 0h1m2 0h1m1 0h3m-40 1h1m6 0h2m3 0h2m1 0h1m2 0h1m2 0h2m2 0h2m1 0h3m3 0h2m2 0h1m-37 1h1m1 0h2m1 0h2m2 0h1m1 0h4m2 0h4m3 0h4m7 0h1m-38 1h2m2 0h1m2 0h2m3 0h2m1 0h3m1 0h1m1 0h3m1 0h1m2 0h4m1 0h1m2 0h1m1 0h2m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h3m2 0h2m1 0h1m4 0h2m3 0h1m1 0h2m4 0h1m-41 1h1m3 0h2m6 0h1m4 0h3m1 0h1m2 0h1m3 0h1m1 0h3m1 0h4m1 0h2m-41 1h1m1 0h9m1 0h1m3 0h2m8 0h1m1 0h1m2 0h1m1 0h3m4 0h1m-40 1h1m1 0h3m1 0h4m1 0h4m2 0h2m4 0h1m2 0h1m2 0h1m1 0h2m1 0h6m-40 1h1m4 0h1m2 0h6m1 0h1m2 0h2m1 0h4m2 0h1m1 0h1m1 0h2m-31 1h3m1 0h3m2 0h2m2 0h1m1 0h3m1 0h1m2 0h3m1 0h5m2 0h1m-35 1h1m1 0h1m1 0h2m1 0h2m1 0h1m2 0h1m3 0h6m2 0h5m1 0h1m1 0h2m3 0h1m-41 1h1m1 0h3m2 0h1m1 0h1m5 0h1m1 0h4m1 0h1m3 0h2m3 0h3m2 0h1m1 0h1m1 0h1m-38 1h4m1 0h2m4 0h1m6 0h2m2 0h4m1 0h2m1 0h3m2 0h1m-39 1h3m1 0h1m2 0h3m2 0h4m2 0h4m1 0h5m3 0h2m2 0h4m-39 1h1m1 0h1m2 0h3m3 0h1m1 0h3m1 0h1m4 0h2m1 0h1m1 0h1m1 0h2m3 0h3m1 0h1m-38 1h1m1 0h3m2 0h1m1 0h1m2 0h1m1 0h3m4 0h1m6 0h1m5 0h1m3 0h1m-39 1h2m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m8 0h1m2 0h1m3 0h5m1 0h1m2 0h1m-37 1h2m2 0h1m4 0h1m3 0h2m2 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h3m1 0h3m-41 1h1m4 0h2m3 0h3m1 0h3m1 0h4m3 0h4m1 0h3m2 0h3m2 0h1m-40 1h1m1 0h1m4 0h2m1 0h1m4 0h1m3 0h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h2m2 0h3m-38 1h1m1 0h1m1 0h1m1 0h2m2 0h2m2 0h1m2 0h1m2 0h4m1 0h2m2 0h2m2 0h1m1 0h1m2 0h1m-41 1h1m1 0h1m1 0h2m7 0h6m2 0h3m2 0h1m1 0h1m1 0h1m5 0h3m-39 1h2m4 0h4m1 0h1m2 0h1m1 0h2m1 0h1m4 0h1m1 0h2m1 0h1m1 0h3m6 0h1m-41 1h3m1 0h2m4 0h2m1 0h3m2 0h3m2 0h1m1 0h2m4 0h1m2 0h2m1 0h4m-41 1h5m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h2m2 0h4m2 0h7m1 0h1m-33 1h1m1 0h2m2 0h3m1 0h2m1 0h3m3 0h1m1 0h2m1 0h1m3 0h3m-39 1h7m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m3 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m-40 1h1m5 0h1m1 0h1m3 0h2m1 0h1m1 0h1m2 0h5m1 0h1m1 0h1m1 0h3m3 0h2m-38 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m1 0h2m1 0h7m1 0h7m1 0h2m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m5 0h3m1 0h4m1 0h1m2 0h1m3 0h1m-40 1h1m1 0h3m1 0h1m3 0h1m8 0h2m4 0h1m1 0h3m2 0h2m1 0h4m1 0h1m-41 1h1m5 0h1m2 0h1m9 0h1m3 0h2m2 0h1m3 0h1m1 0h1m2 0h3m1 0h1m-41 1h7m1 0h2m1 0h1m1 0h4m3 0h1m1 0h2m1 0h1m2 0h1m3 0h1m3 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1XiE_8BaZB8J7R1h4j9fPtBGT4YKh0kFP"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h4m4 0h1m1 0h2m2 0h1m3 0h1m3 0h7m-37 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h6m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h5m1 0h3m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h3m1 0h4m3 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m2 0h1m2 0h1m3 0h1m3 0h3m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m1 0h3m3 0h3m3 0h1m2 0h2m-29 1h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m-37 1h1m1 0h1m2 0h1m5 0h3m2 0h1m1 0h1m3 0h1m1 0h4m1 0h2m3 0h3m-37 1h2m1 0h4m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m1 0h2m1 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m1 0h2m9 0h2m4 0h2m-34 1h1m2 0h4m1 0h3m1 0h2m2 0h1m2 0h2m3 0h1m3 0h1m1 0h2m1 0h2m1 0h1m-37 1h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h4m1 0h2m1 0h3m2 0h5m1 0h1m1 0h2m-31 1h3m2 0h2m2 0h2m2 0h5m1 0h4m1 0h1m2 0h4m-37 1h2m2 0h1m4 0h1m1 0h4m2 0h1m1 0h2m2 0h2m2 0h7m1 0h2m-37 1h2m1 0h1m2 0h4m7 0h1m1 0h2m7 0h1m1 0h3m-33 1h1m2 0h3m1 0h2m2 0h2m1 0h1m5 0h1m3 0h1m1 0h4m1 0h1m3 0h2m-37 1h2m2 0h3m8 0h1m1 0h1m2 0h1m1 0h3m2 0h7m2 0h1m-37 1h1m2 0h2m4 0h1m1 0h4m3 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-34 1h2m4 0h1m3 0h1m4 0h1m4 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m4 0h2m3 0h1m1 0h1m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m4 0h1m-35 1h3m1 0h7m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m1 0h1m1 0h2m3 0h2m7 0h3m1 0h2m4 0h1m1 0h4m1 0h1m-35 1h7m1 0h3m3 0h4m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-34 1h1m3 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-37 1h2m1 0h1m2 0h2m5 0h1m2 0h1m1 0h8m1 0h3m1 0h1m2 0h1m1 0h1m-33 1h2m3 0h2m4 0h2m5 0h1m1 0h1m4 0h1m3 0h1m-34 1h7m1 0h1m2 0h1m2 0h1m4 0h2m2 0h2m3 0h5m1 0h2m-28 1h2m1 0h2m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m-33 1h7m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m6 0h1m1 0h3m2 0h1m2 0h2m2 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h2m4 0h1m1 0h3m3 0h1m1 0h6m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h3m8 0h1m1 0h1m3 0h2m2 0h1m1 0h1m-35 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h3m2 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m4 0h2m1 0h1m3 0h1m4 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h9m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1"/></svg><span>All GI I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about"><b>How to use this handout:</b> Built for GoodNotes during first-contact lectures. Every page shows the lecturer's own slides whole at the top as your primary source, paired with concise tape-ready bullets, optional AI diagrams, a 5 mm dotted notes margin, tagged past-paper questions, an upside-down answer key, and matching medical drama episodes.</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Absorptive surface and carbohydrate digestion</td><td>2–5</td><td>2</td></tr>
+    <tr><td>2</td><td>Sugar absorption rates and the brush-border carriers</td><td>6–9</td><td>3</td></tr>
+    <tr><td>3</td><td>GLUT2 and the SGLT1 mechanism</td><td>10–13</td><td>4</td></tr>
+    <tr><td>4</td><td>Fructose and other monosaccharides</td><td>14–15</td><td>5</td></tr>
+    <tr><td>5</td><td>Protein digestion</td><td>16–19</td><td>6</td></tr>
+    <tr><td>6</td><td>Amino acid and peptide transport</td><td>20–23</td><td>7</td></tr>
+    <tr><td>7</td><td>Fat absorption, dietary fibre and fat-soluble vitamins</td><td>24–27</td><td>8</td></tr>
+    <tr><td>8</td><td>Vitamins A and D</td><td>28–31</td><td>9</td></tr>
+    <tr><td>9</td><td>Vitamin D actions, vitamins E and K</td><td>32–34</td><td>10</td></tr>
+    <tr><td>10</td><td>Bile acid absorption and water-soluble vitamins</td><td>35–38</td><td>11</td></tr>
+    <tr><td>11</td><td>Vitamin B12</td><td>39–42</td><td>12</td></tr>
+    <tr><td>12</td><td>Minerals, calcium and body iron</td><td>43–46</td><td>13</td></tr>
+    <tr><td>13</td><td>Iron uptake and daily fluid balance</td><td>47–50</td><td>14</td></tr>
+    <tr><td>14</td><td>Sodium, potassium, chloride and bicarbonate</td><td>51–54</td><td>15</td></tr>
+    <tr><td>15</td><td>Lactose intolerance and fat malabsorption</td><td>55–58</td><td>16</td></tr>
+    <tr><td></td><td>Summary 1: carbohydrate, protein and fat</td><td>2–27</td><td>17</td></tr>
+    <tr><td></td><td>Summary 2: vitamins, minerals, water and malabsorption</td><td>28–58</td><td>18</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Digestion and absorption · Topic 1 of 15</span><span><b>Pages 2–5</b> · p. 2</span></div>
+  <h1>Absorptive surface and carbohydrate digestion</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="14-gi-digestion-and-absorption-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+    <figure class="slide" data-page="3"><img src="14-gi-digestion-and-absorption-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="14-gi-digestion-and-absorption-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="14-gi-digestion-and-absorption-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Villi and reserve <small>p. 2–3</small></h2>
+      <ul>
+        <li>Each villus holds a capillary bed draining to the hepatic portal vein and a central <span class="k">lacteal</span>; its cells carry microvilli.</li>
+        <li>Capacity exceeds intake: carbohydrate and protein uptake holds even after <span class="k">60–70%</span> of the small intestine is removed.</li>
+      </ul>
+      <h2>What we eat <small>p. 4</small></h2>
+      <ul>
+        <li>Starch <span class="k">60%</span>, sucrose 30%, lactose 10%, with a little glycogen, glucose and fructose.</li>
+      </ul>
+      <h2>Enzymes <small>p. 5</small></h2>
+      <ul>
+        <li>⟨Amylase⟩ (saliva, pancreas) cuts <span class="k">α-1,4 glycosidic</span> bonds → maltose, maltotriose and <span class="k">limit dextrin</span>.</li>
+        <li>Brush-border ⟨maltase⟩, ⟨α-dextrinase⟩ (printed "dextranase") and ⟨sucrase⟩ split disaccharides into monosaccharides.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which bond does amylase cut, and what three products result? <span class="src">Check</span></li>
+      <li>Why does losing 60–70% of the small intestine not reduce carbohydrate absorption? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> α-1,4 glycosidic bonds, giving maltose, maltotriose and limit dextrin (p. 5).</p>
+    <p><b>2.</b> The intestine's absorptive capacity normally exceeds what is eaten (p. 3).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Digestion and absorption · Topic 2 of 15</span><span><b>Pages 6–9</b> · p. 3</span></div>
+  <h1>Sugar absorption rates and the brush-border carriers</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="14-gi-digestion-and-absorption-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="14-gi-digestion-and-absorption-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="14-gi-digestion-and-absorption-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="14-gi-digestion-and-absorption-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Rates <small>p. 6</small></h2>
+      <ul>
+        <li>Glucose and galactose are fastest because their uptake uses <span class="k">energy</span>.</li>
+        <li>Fructose comes next by <span class="k">facilitated diffusion</span>; other sugars are slowest, by simple diffusion.</li>
+        <li>Absorbed sugars enter villus capillaries → portal vein.</li>
+      </ul>
+      <h2>Three named transporters <small>p. 7–9</small></h2>
+      <ul>
+        <li>SGLT1 (brush border): one glucose or galactose with <span class="k">2 Na<sup>+</sup></span>; it binds other sugars but never fructose.</li>
+        <li>GLUT5 (brush border, mostly mid small intestine): binds <span class="k">fructose only</span> and moves it down its gradient.</li>
+        <li>GLUT2 is the third, on the basolateral side.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>(ชื่อยา) ช่วยโรค diabetes mellitus โดยการ inhibit active transport of glucose and galactose but does not affect transport of fructose. what is inhibit? <span class="gloss">(A drug, name not recalled, helps diabetes by blocking active transport of glucose and galactose but not fructose. What does it inhibit?)</span> <span class="src">AC75</span>
+        <div class="opts"><span>A. GLUT1</span><span>B. GLUT2</span><span>C. GLUT4</span><span>D. GLUT5</span><span>E. SGLT1</span></div></li>
+      <li>Which of following factor is responsible to the faster absorption of glucose compared to other monosaccharides? <span class="src">AC73</span>
+        <div class="opts"><span>A. GLUT 4</span><span>B. GLUT 5</span><span>C. Simple diffusion</span><span>D. Facilitated diffusion</span><span>E. Secondary active transport</span></div></li>
+      <li>Which of the following statements is correct regarding monosaccharide absorption in the small intestine? <span class="src">AC80</span>
+        <div class="opts"><span>A. Glucose is absorbed via GLUT5 on the apical membrane of enterocytes.</span><span>B. Galactose is absorbed via facilitated diffusion independent of sodium.</span><span>C. Fructose is absorbed by SGLT1 along with sodium ions.</span><span>D. Glucose and galactose share the same sodium-dependent transporter on the apical membrane.</span><span>E. Fructose is actively transported using energy from ATP hydrolysis.</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> SGLT1 carries glucose and galactose with Na<sup>+</sup> but never fructose (p. 8); GLUT5 is the fructose carrier.</p>
+    <p><b>2. E</b> Glucose rides SGLT1 by energy-using (secondary active) uptake, the fastest route (p. 6, 8); facilitated diffusion is fructose's slower route. No key found.</p>
+    <p><b>3. D</b> SGLT1 takes both glucose and galactose with Na<sup>+</sup> (p. 8); fructose uses GLUT5, a facilitated carrier, not ATP.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Digestion and absorption · Topic 3 of 15</span><span><b>Pages 10–13</b> · p. 4</span></div>
+  <h1>GLUT2 and the SGLT1 mechanism</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="14-gi-digestion-and-absorption-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="14-gi-digestion-and-absorption-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="14-gi-digestion-and-absorption-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="14-gi-digestion-and-absorption-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The exit carrier <small>p. 10</small></h2>
+      <ul>
+        <li>On the basolateral membrane; carries glucose, galactose and fructose out down their gradients, into the <span class="k">intercellular space</span>.</li>
+      </ul>
+      <h2>How the brush-border carrier works <small>p. 11–12</small></h2>
+      <ul>
+        <li>Binds Na<sup>+</sup> and glucose at <span class="k">2:1</span>.</li>
+        <li>Binding in its phospholipid part triggers a <span class="k">conformational change</span> of the mobile protein, which flips inward and releases both.</li>
+      </ul>
+      <h2>Whole cell <small>p. 13</small></h2>
+      <ul>
+        <li>Apical entry is <span class="k">secondary active</span>, driven by the Na<sup>+</sup> gradient.</li>
+        <li>Basolateral ⟨Na<sup>+</sup>/K<sup>+</sup>-ATPase⟩ keeps cell Na<sup>+</sup> low; sugars leave by facilitated diffusion.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ข้อใดถูกเกี่ยวกับ absorption of carbohydrate <span class="gloss">(Which is correct about carbohydrate absorption?)</span> <span class="src">AC68 · AC78</span>
+        <div class="opts"><span>A. GLUT2-facilitated-glucose</span><span>B. SGLT1-facilitated-glucose</span><span>C. SGLT1-active transport-fructose</span><span>D. GLUT5-facilitated-glucose</span><span>E. GLUT5-active transport-fructose</span></div></li>
+      <li>Which absorption channel is most prevalent in the small intestine? <span class="src">AC79</span>
+        <div class="opts"><span>A. Active transport</span><span>B. Facilitated diffusion</span><span>C. Passive diffusion</span><span>D. Endocytosis</span><span>E. Exocytosis</span></div></li>
+      <li>การดูดซึม sugar ในข้อใดต้องอาศัยโซเดียมในการขนส่งที่เยื่อบุผนัง intestine <span class="gloss">(Which sugar needs sodium to cross the intestinal lining?)</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. Lactose</span><span>B. Maltose</span><span>C. Mannose</span><span>D. Galactose</span><span>E. Arabinose</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> GLUT2 carries glucose by facilitated diffusion (p. 10, 13); SGLT1 is secondary active and GLUT5 carries only fructose. AC68 offered the same pairs.</p>
+    <p><b>2. A</b> Na<sup>+</sup>-coupled active uptake carries glucose and galactose (p. 13) and amino acids (p. 22). AC79 recalled it twice, once as "most substances".</p>
+    <p><b>3. D</b> SGLT1 carries galactose with Na<sup>+</sup> (p. 8); lactose and maltose must be split first, and mannose diffuses (p. 15).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Digestion and absorption · Topic 4 of 15</span><span><b>Pages 14–15</b> · p. 5</span></div>
+  <h1>Fructose and other monosaccharides</h1>
+  <div class="slides">
+    <figure class="slide" data-page="14"><img src="14-gi-digestion-and-absorption-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="14-gi-digestion-and-absorption-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Fructose route <small>p. 14</small></h2>
+      <ul>
+        <li>Facilitated diffusion, <span class="k">Na<sup>+</sup>-independent</span>, separate from glucose and galactose uptake.</li>
+        <li>Needs a carrier on both sides: <span class="k">GLUT5</span> on the brush border, GLUT2 on the basolateral side.</li>
+      </ul>
+      <h2>Mannose and xylose <small>p. 15</small></h2>
+      <ul>
+        <li>Cross the enterocyte by <span class="k">simple diffusion</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Absorption of which of the following nutrients does not utilize the secondary active transport? <span class="src">AC76</span>
+        <div class="opts"><span>A. Glucose</span><span>B. Fructose</span><span>C. Galactose</span><span>D. Amino acid</span><span>E. Dipeptides</span></div></li>
+      <li>Which carrier takes fructose out of the enterocyte into the blood? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Fructose crosses by Na<sup>+</sup>-independent facilitated diffusion (p. 14); glucose, galactose, amino acids and dipeptides ride with Na<sup>+</sup> (p. 13, 22).</p>
+    <p><b>2.</b> GLUT2, on the basolateral membrane (p. 14).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Digestion and absorption · Topic 5 of 15</span><span><b>Pages 16–19</b> · p. 6</span></div>
+  <h1>Protein digestion</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="14-gi-digestion-and-absorption-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="14-gi-digestion-and-absorption-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="14-gi-digestion-and-absorption-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="14-gi-digestion-and-absorption-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Sources and sites <small>p. 16</small></h2>
+      <ul>
+        <li>Dietary meat, plus mucus, digestive juices and shed epithelial cells.</li>
+        <li>The stomach digests <span class="k">10–20%</span>; the small intestine completes it.</li>
+        <li>Absorbed as amino acids, dipeptides and <span class="k">tripeptides</span>.</li>
+      </ul>
+      <h2>Pepsin <small>p. 17</small></h2>
+      <ul>
+        <li>⟨Pepsinogen⟩ from chief cells is activated by acid; it works best at pH <span class="k">1–3</span>.</li>
+        <li>Denatured above pH 5, so it stops in the duodenum once HCO<sub>3</sub><sup>−</sup> arrives.</li>
+      </ul>
+      <h2>Two cutting styles <small>p. 18</small></h2>
+      <ul>
+        <li>⟨Endopeptidases⟩ cut internal bonds → proteoses and peptones: ⟨trypsin⟩, ⟨chymotrypsin⟩, ⟨elastase⟩.</li>
+        <li>⟨Exopeptidases⟩ cut terminal bonds to free amino acids: <span class="k">⟨carboxypeptidase⟩</span>, ⟨aminopeptidase⟩, ⟨dipeptidase⟩.</li>
+      </ul>
+      <h2>Amino acid uptake <small>p. 19</small></h2>
+      <ul>
+        <li>Mainly duodenum and jejunum; uptake outpaces digestion, so no free amino acids linger.</li>
+        <li><span class="k">L-isomers</span> are absorbed faster than D-isomers.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following enzymes cleaves single amino acid at the terminal of the proteins? <span class="src">AC76</span>
+        <div class="opts"><span>A. Carboxypeptidase</span><span>B. Chymotrypsin</span><span>C. Elastase</span><span>D. Trypsin</span><span>E. Pepsin</span></div></li>
+      <li>Why does pepsin stop working in the duodenum? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Carboxypeptidase is an exopeptidase that frees C-terminal amino acids (p. 18); trypsin, chymotrypsin and elastase cut internal bonds.</p>
+    <p><b>2.</b> Pancreatic HCO<sub>3</sub><sup>−</sup> lifts the pH above 5, which denatures pepsin (p. 17).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Digestion and absorption · Topic 6 of 15</span><span><b>Pages 20–23</b> · p. 7</span></div>
+  <h1>Amino acid and peptide transport</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="14-gi-digestion-and-absorption-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="14-gi-digestion-and-absorption-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="14-gi-digestion-and-absorption-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="14-gi-digestion-and-absorption-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Carrier systems <small>p. 20–21</small></h2>
+      <ul>
+        <li>Brush border: <span class="k">7</span> systems; basolateral side: 5.</li>
+        <li>Some need Na<sup>+</sup>, others are Na<sup>+</sup>-independent.</li>
+      </ul>
+      <h2>Inside the enterocyte <small>p. 22</small></h2>
+      <ul>
+        <li>Amino acids, dipeptides and tripeptides enter by <span class="k">secondary active</span> transport with Na<sup>+</sup>.</li>
+        <li>Cytoplasmic <span class="k">⟨peptidases⟩</span> split small peptides; amino acids leave on basolateral carriers.</li>
+      </ul>
+      <h2>Fate in the liver <small>p. 23</small></h2>
+      <ul>
+        <li>Used for enzymes, exported plasma proteins (<span class="k">albumin</span>, globulin), tissue repair and hormones.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which is correct about Absorption of protein? <span class="src">AC78</span>
+        <div class="opts"><span>A. Free amino acid uses H+ cotransportation</span><span>B. Absorb free amino acid via secondary active transport with protein transporter</span><span>C. Absorb oligopeptides via Na+ -dependent</span><span>D. Adult can absorb protein with more than 3 amino acids</span><span>E. Newborns can absorb protein by facilitated diffusion</span></div></li>
+      <li>How many amino acid carrier systems sit on the brush border, and how many on the basolateral side? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Free amino acids use Na<sup>+</sup>-coupled secondary active carriers (p. 22); peptides longer than three residues are not absorbed. Peer key; C is debatable.</p>
+    <p><b>2.</b> Seven on the brush border, five on the basolateral side (p. 20).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Digestion and absorption · Topic 7 of 15</span><span><b>Pages 24–27</b> · p. 8</span></div>
+  <h1>Fat absorption, dietary fibre and fat-soluble vitamins</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="14-gi-digestion-and-absorption-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="14-gi-digestion-and-absorption-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="14-gi-digestion-and-absorption-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="14-gi-digestion-and-absorption-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Fat <small>p. 24–25</small></h2>
+      <ul>
+        <li>Bile salts <span class="k">emulsify</span> fat droplets so lipase can digest them.</li>
+        <li>Fatty acids, monoglycerides, cholesterol, phospholipids and fat-soluble vitamins reach the brush border in <span class="k">micelles</span>.</li>
+        <li>Inside the cell they are packed into <span class="k">chylomicrons</span>, which leave through the lacteals (lymph).</li>
+      </ul>
+      <h2>Fibre <small>p. 26</small></h2>
+      <ul>
+        <li>Plant polysaccharides: cellulose, hemicellulose, <span class="k">lignin</span>, pectin.</li>
+        <li>Colonic bacteria digest some; the rest leaves in stool.</li>
+      </ul>
+      <h2>Fat-soluble vitamins <small>p. 27</small></h2>
+      <ul>
+        <li>Vitamins <span class="k">A, D, E, K</span> follow the same path in and out; a little diffuses straight into blood.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which is the correct sequence of fat digestion? <span class="src">AC71 · AC81</span>
+        <div class="opts"><span>A. Emulsify, Solubilize, Micelle Formation</span><span>B. Micelle Formation, Emulsify, Solubilize</span><span>C. Emulsify, Micelle Formation, Solubilize</span></div></li>
+      <li>สารอาหารต่อไปนี้ถูกดูดซึมเข้าสู่เส้นเลือดฝอยบริเวณลำไส้ ยกเว้นข้อใด <span class="gloss">(All of these are absorbed into intestinal capillaries except which?)</span> <span class="src">AC71</span>
+        <div class="opts"><span>A. sodium</span><span>B. glucose</span><span>C. micelle</span><span>D. amino acid</span><span>E. vitamin B12</span></div></li>
+      <li>What is the primary function of a bile? <span class="src">AC78</span>
+        <div class="opts"><span>A. Emulsify fat</span><span>B. Regulate triglyceride synthesis in enterocytes</span><span>C. Increase GI motility</span><span>D. Activate intestinal enzyme</span><span>E. Neutralize acid from stomach</span></div></li>
+      <li>คุณยายอายุ 60 has a history of lymphoma presented with diarrhea. ตรวจเจอ obstructed intestinal lacteal. Which nutrient absorption is affected in this patient? <span class="gloss">(A 60-year-old woman with lymphoma has diarrhea and an obstructed intestinal lacteal.)</span> <span class="src">AC74</span>
+        <div class="opts"><span>A. lactose</span><span>B. glucose</span><span>C. vit C</span><span>D. vit K</span><span>E. amino acid</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Bile salts emulsify, then solubilise the products into micelles (p. 24–25). AC71 asked the order with chylomicron formation last; AC81 has no key.</p>
+    <p><b>2. C</b> Fat leaves as chylomicrons in lacteals, not capillaries (p. 25); sodium, glucose, amino acids and B<sub>12</sub> enter blood.</p>
+    <p><b>3. A</b> Bile salts emulsify fat for lipase (p. 24–25); neutralising acid is pancreatic HCO<sub>3</sub><sup>−</sup>'s job.</p>
+    <p><b>4. D</b> Vitamin K leaves in chylomicrons through the lacteals (p. 27); lactose, glucose, vitamin C and amino acids enter capillaries.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Digestion and absorption · Topic 8 of 15</span><span><b>Pages 28–31</b> · p. 9</span></div>
+  <h1>Vitamins A and D</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="14-gi-digestion-and-absorption-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="14-gi-digestion-and-absorption-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="14-gi-digestion-and-absorption-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="14-gi-digestion-and-absorption-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Retinoids <small>p. 28–29</small></h2>
+      <ul>
+        <li>From milk, butter, organ meat, yellow-green vegetables and fruit such as papaya and pumpkin.</li>
+        <li>Stored in the liver as <span class="k">retinyl ester</span> in lipocytes; also kidney and adrenal.</li>
+        <li>Excess → hepatotoxicity, hair loss and red rash.</li>
+        <li>The retina turns retinol into <span class="k">rhodopsin</span>; deficiency → night blindness.</li>
+      </ul>
+      <h2>Calciferols <small>p. 30–31</small></h2>
+      <ul>
+        <li>D<sub>2</sub> (ergocalciferol) from milk and egg yolk; D<sub>3</sub> (cholecalciferol) made in <span class="k">skin</span> by sunlight.</li>
+        <li>Liver <span class="k">⟨25-hydroxylase⟩</span> → 25(OH)D<sub>3</sub>; kidney ⟨1-hydroxylase⟩ → 1,25(OH)<sub>2</sub>D<sub>3</sub>, the active form.</li>
+        <li>Deficiency → bone loss (the slide says osteoporosis).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>สารอะไรที่เข้าไปพร้อมกับ micelle และมีผลต่อ metabolic ต่อกระดูก <span class="gloss">(Which substance is absorbed with micelles and affects bone metabolism?)</span> <span class="src">AC71</span>
+        <div class="opts"><span>A. iron</span><span>B. retinol</span><span>C. calcium</span><span>D. phosphate</span><span>E. cholecalciferol</span></div></li>
+      <li>Which organ makes the final, active form of vitamin D? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Cholecalciferol is fat-soluble, so it rides micelles (p. 27), and it governs calcium and phosphate (p. 30). Retinol rides micelles but serves vision.</p>
+    <p><b>2.</b> The kidney, by 1-hydroxylation (p. 31).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Digestion and absorption · Topic 9 of 15</span><span><b>Pages 32–34</b> · p. 10</span></div>
+  <h1>Vitamin D actions, vitamins E and K</h1>
+  <div class="slides">
+    <figure class="slide" data-page="32"><img src="14-gi-digestion-and-absorption-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="14-gi-digestion-and-absorption-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="14-gi-digestion-and-absorption-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>1,25(OH)<sub>2</sub>D<sub>3</sub> <small>p. 32</small></h2>
+      <ul>
+        <li>↑ Calcium and phosphate absorption from the <span class="k">small intestine</span>.</li>
+        <li>With PTH, moves calcium out of bone; ↑ renal calcium reabsorption → plasma Ca<sup>2+</sup> ↑.</li>
+      </ul>
+      <h2>Tocopherols <small>p. 33</small></h2>
+      <ul>
+        <li>Tocopherol and tocotrienol, from seeds and green vegetables; an <span class="k">antioxidant</span> against free radicals.</li>
+        <li>Deficiency → ataxia, <span class="k">peripheral neuropathy</span>, weakness, visual field defects.</li>
+      </ul>
+      <h2>Quinones <small>p. 34</small></h2>
+      <ul>
+        <li>K1 (phylloquinone) from greens; K2 (menaquinone) from <span class="k">colonic bacteria</span>; K3 (menadione) synthetic and water-soluble.</li>
+        <li>Liver cofactor for factors <span class="k">II, VII, IX, X</span>; deficiency → coagulopathy.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>(จำรายละเอียดไม่ได้) ข้อไหนเกี่ยวกับ fatty stool น้อยสุด <span class="gloss">(Details not recalled. Which is least related to fatty stool?)</span> <span class="src">AC75</span>
+        <div class="opts"><span>A. Tocopherol</span><span>B. Pyridoxine</span><span>C. Phylloquinone</span><span>D. Transcobalamin</span><span>E. Cholecalciferol</span></div></li>
+      <li>A 60-year-old man presents to the physician for pale, foul-smelling stools. He has a history of alcoholism, though he has not had a drink in a few months. He also has a history of recurrent pancreatitis. Each episode was treated conservatively. He is scheduled for an abdominal computed tomography (CT), which shows inflammation and calcium deposits in the pancreas, suggesting chronic pancreatitis. He is started on enzyme replacement therapy for pancreatic insufficiency. The patient least likely develops which of the following diseases? <span class="src">AC73 · AC76</span>
+        <div class="opts"><span>A. Coagulopathy</span><span>B. Neuropathy</span><span>C. Scurvy</span><span>D. Osteomalacia</span><span>E. Night blindness</span></div></li>
+      <li>Which clotting factors need vitamin K? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S2E22 “Forever” (pellagra and vitamin K deficiency caused by celiac disease): Kara Mason has a seizure in the bathtub while her newborn nearly drowns, and her husband, home sick from work, finds them.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Pyridoxine (B6) is water-soluble (p. 37); tocopherol, phylloquinone and cholecalciferol are fat-soluble (p. 27).</p>
+    <p><b>2. C</b> Lost lipase spoils fat absorption, so A, D, E and K fall (p. 27, 33–34); vitamin C is water-soluble. AC73 asked it of abetalipoproteinemia.</p>
+    <p><b>3.</b> Factors II, VII, IX and X (p. 34).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Digestion and absorption · Topic 10 of 15</span><span><b>Pages 35–38</b> · p. 11</span></div>
+  <h1>Bile acid absorption and water-soluble vitamins</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="14-gi-digestion-and-absorption-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="14-gi-digestion-and-absorption-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="14-gi-digestion-and-absorption-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+    <figure class="slide" data-page="38"><img src="14-gi-digestion-and-absorption-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Terminal ileum <small>p. 35–36</small></h2>
+      <ul>
+        <li><span class="k">95%</span> of bile acids are reabsorbed here.</li>
+        <li>The carrier takes 1 bile acid with <span class="k">1 Na<sup>+</sup></span> (secondary active); unconjugated bile acids also diffuse.</li>
+        <li>A cytoplasmic binding protein carries them to the basolateral side; a bile acid–anion exchanger releases them to portal blood (enterohepatic recirculation).</li>
+      </ul>
+      <h2>B group and C <small>p. 37–38</small></h2>
+      <ul>
+        <li>Coenzymes the body <span class="k">cannot make</span>: thiamin, riboflavin, niacin, folate, biotin, B6, B<sub>12</sub>, vitamin C.</li>
+        <li>Normally absorbed by carriers, energy or specific receptors; at supplement doses by <span class="k">diffusion</span> through cells or tight junctions.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 45-year-old woman comes to see the doctor with steatorrhea. She had a car injury last month and underwent extensive terminal ileum resection at that time. Which of the following is least likely to be found? <span class="src">AC70 · AC79</span>
+        <div class="opts"><span>A. Beriberi</span><span>B. Coagulopathy</span><span>C. Night blindness</span><span>D. Megaloblastic anemia</span><span>E. Osteoporosis</span></div></li>
+      <li>60-year-old man มีประวัติเป็น Crohn's ileitis and colitis status post 150 cm terminal ileal resection มาหาหมอเพื่อ evaluation for chronic diarrhea สาเหตุที่เค้าเป็นงี้เพราะอะไร <span class="gloss">(A 60-year-old man had 150 cm of terminal ileum removed for Crohn's disease and now has chronic diarrhea. Why?)</span> <span class="src">AC73</span>
+        <div class="opts"><span>A. Lactose intolerance</span><span>B. Protein malabsorption</span><span>C. Colic inflammation</span><span>D. Vitamin b12 deficiency</span><span>E. Depletion of bile acid pool</span></div></li>
+      <li>A 25-year-old man with history of Crohn's disease underwent extensive ileal resection for ileal stricture. The absorption of which of the following substances will mostly be affected after surgery. <span class="src">AC74</span>
+        <div class="opts"><span>A. iron</span><span>B. glucose</span><span>C. ascorbic acid</span><span>D. cholecalciferol</span><span>E. medium-chain fatty acid</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S3E1 “Meaning” (scurvy): back at work after his gunshot wounds, House takes two cases at once, one of them Caren Krause, whose diagnosis is scurvy.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Thiamine is absorbed higher up; ileal loss costs bile acids and B<sub>12</sub> (p. 35, 41). Recall note: AC70's key says E, but its own reasoning supports A.</p>
+    <p><b>2. E</b> Without the ileum, 95% of bile acids are not reclaimed, so the pool runs down (p. 35) and fat reaches the colon.</p>
+    <p><b>3. D</b> Lost bile acids mean no micelles for fat-soluble cholecalciferol (p. 27, 35); iron and glucose are taken up higher.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Digestion and absorption · Topic 11 of 15</span><span><b>Pages 39–42</b> · p. 12</span></div>
+  <h1>Vitamin B<sub>12</sub></h1>
+  <div class="slides">
+    <figure class="slide" data-page="39"><img src="14-gi-digestion-and-absorption-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="14-gi-digestion-and-absorption-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="14-gi-digestion-and-absorption-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="14-gi-digestion-and-absorption-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Structure and forms <small>p. 39–40</small></h2>
+      <ul>
+        <li>Cobalamin: a <span class="k">corrin ring</span> around cobalt.</li>
+        <li>Hydroxy-, adenosyl- and methylcobalamin occur in plasma and tissues; <span class="k">cyanocobalamin</span> is synthetic, for treatment.</li>
+      </ul>
+      <h2>Route and role <small>p. 41–42</small></h2>
+      <ul>
+        <li>Stomach: binds R protein; duodenum: ⟨trypsin⟩ frees it to bind IF; terminal ileum: IF–B<sub>12</sub> is taken up; blood: <span class="k">transcobalamin II</span>.</li>
+        <li>A coenzyme for <span class="k">DNA synthesis</span>; deficiency → megaloblastic anemia and abnormal fatty acid synthesis.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 52-year-old man presents to his physician for a routine check-up. He reports increasing fatigue and has a smooth, sore tongue. He is a strict vegan and has had bariatric surgery 3 years ago. Physical examination is notable for decreased vibration sensation and proprioception. Laboratory studies demonstrate a macrocytic anemia with reticulocytopenia. Peripheral blood smear demonstrates hypersegmented neutrophils. The condition in this patient is likely results from the deficiency of a certain substance that is produced from which cell? <span class="src">AC76</span>
+        <div class="opts"><span>A. Enterochromaffin-like cells</span><span>B. Chief cells</span><span>C. Oxyntic cells</span><span>D. Mucous columnar cells</span><span>E. G cells</span></div></li>
+      <li>อะไรไม่เกี่ยวกับการดูดซึม vitB12? <span class="gloss">(Which is not involved in vitamin B12 absorption?)</span> <span class="src">AC71 · AC72 · AC73</span>
+        <div class="opts"><span>A. Bile salt</span><span>B. R-Protein</span><span>C. Parietal cell</span><span>D. Terminal ileum</span><span>E. Transcobalamin II</span></div></li>
+      <li>A patient undergoes a surgery that removes a portion of his stomach. During his follow-up, he develops megaloblastic anemia. Deficit of which of the following substances is underlying his condition? <span class="src">AC80 · AC81</span>
+        <div class="opts"><span>A. Iron</span><span>B. Folic acid</span><span>C. IF</span><span>D. Vit B12</span><span>E. Transcobalamin II</span></div></li>
+      <li>ชายอายุ 60 มีประวัติการดื่มแอลกอฮอล์มาโรงพยาบาลด้วย vit b12 def ผลตรวจเจอ pancreatic exocrine def. What is pathophysiology of vitamin b12 def? <span class="gloss">(A 60-year-old drinker has B12 deficiency and pancreatic exocrine insufficiency.)</span> <span class="src">AC72 · AC74</span>
+        <div class="opts"><span>A. anti-intrinsic factor antibody</span><span>B. binding of vitamin b12 with fat</span><span>C. parietal cell atrophy by alcohol</span><span>D. reduced pancreatic enzyme</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S3E14 “Insensitive” (vitamin B12 deficiency due to tapeworm): Hannah, a girl with CIPA who cannot feel pain, is in a car accident, then develops high fevers and repeated seizures and deteriorates fast.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Oxyntic (parietal) cells make IF (p. 41); surgery removed them and the diet lacks B<sub>12</sub>.</p>
+    <p><b>2. A</b> Bile salts serve fat; the other four all handle B<sub>12</sub> (p. 41).</p>
+    <p><b>3. D</b> No parietal cells, no IF, so B<sub>12</sub> goes unabsorbed (p. 41). AC81 asked what to supplement: cobalamin.</p>
+    <p><b>4. D</b> Pancreatic trypsin frees B<sub>12</sub> from R protein to bind IF (p. 41). AC72 asked the cell: pancreatic acinar.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Digestion and absorption · Topic 12 of 15</span><span><b>Pages 43–46</b> · p. 13</span></div>
+  <h1>Minerals, calcium and body iron</h1>
+  <div class="slides">
+    <figure class="slide" data-page="43"><img src="14-gi-digestion-and-absorption-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="14-gi-digestion-and-absorption-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="14-gi-digestion-and-absorption-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="14-gi-digestion-and-absorption-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two modes <small>p. 43</small></h2>
+      <ul>
+        <li>Low concentration: facilitated or active transport; high concentration: <span class="k">simple diffusion</span>.</li>
+        <li>Inside the cell a ligand binds the mineral and hands it to the blood.</li>
+      </ul>
+      <h2>Calcium <small>p. 44–45</small></h2>
+      <ul>
+        <li>Need about <span class="k">1</span> g per day; absorbed along the whole small intestine.</li>
+        <li>High dietary calcium diffuses; low dietary calcium needs active, <span class="k">vitamin D</span>-dependent uptake.</li>
+        <li>Calbindin carries it across the cell and ⟨Ca<sup>2+</sup>-ATPase⟩ pumps it out.</li>
+      </ul>
+      <h2>Iron stores <small>p. 46</small></h2>
+      <ul>
+        <li>About 4 g: 65% hemoglobin, 5% myoglobin, 1% enzymes; the rest stored as <span class="k">ferritin</span> and hemosiderin in the liver.</li>
+        <li>Absorbed in the <span class="k">duodenum</span> and upper jejunum.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which statement is correct about calcium absorption? <span class="src">AC68 · AC78</span>
+        <div class="opts"><span>A. Binding of calcium to calbindin stimulate uptake of calcium from intestinal lumen</span><span>B. Vitamin D stimulate paracellular transport of calcium</span><span>C. Normally, calcium is not absorbed at duodenum</span><span>D. 5,25-dihydroxycholecalciferol is the active form of vitamin D</span><span>E. Calcium absorps most at distal colon</span></div></li>
+      <li>In what two forms does the liver store iron? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Calbindin carries calcium through the cell, drawing more in (p. 45); vitamin D acts on that transcellular path, and the active form is 1,25(OH)<sub>2</sub>D<sub>3</sub> (p. 31).</p>
+    <p><b>2.</b> Ferritin and hemosiderin (p. 46).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Digestion and absorption · Topic 13 of 15</span><span><b>Pages 47–50</b> · p. 14</span></div>
+  <h1>Iron uptake and daily fluid balance</h1>
+  <div class="slides">
+    <figure class="slide" data-page="47"><img src="14-gi-digestion-and-absorption-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="14-gi-digestion-and-absorption-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="14-gi-digestion-and-absorption-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+    <figure class="slide" data-page="50"><img src="14-gi-digestion-and-absorption-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Iron through the enterocyte <small>p. 47</small></h2>
+      <ul>
+        <li>Iron enters at the brush border as <span class="k">Fe<sup>2+</sup></span> (ferrous) on a carrier.</li>
+        <li>In the cell it binds mobilferrin, is stored as ferritin, or leaves for the blood on <span class="k">transferrin</span>.</li>
+      </ul>
+      <h2>Routes for water and ions <small>p. 48</small></h2>
+      <ul>
+        <li>Transcellular, or <span class="k">paracellular</span> through tight junctions.</li>
+        <li>Effective pore: upper small intestine 0.8 nm, distal 0.4 nm, colon <span class="k">0.23</span> nm.</li>
+      </ul>
+      <h2>Daily balance <small>p. 49–50</small></h2>
+      <ul>
+        <li>Input 9 L: 2 L eaten plus 7 L of secretions (saliva 1.5, stomach 2.5, bile 0.5, pancreas 1.5, intestine 1.0).</li>
+        <li>Reabsorbed 8.8 L: <span class="k">jejunum</span> 5.5, ileum 2.0, colon 1.3; about 200 mL reaches the stool, so over 98% is absorbed.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which choice is correct about vitamins? <span class="src">AC70 · AC80</span>
+        <div class="opts"><span>A. Vit D help night blindness</span><span>B. Vit E deficiency causes coagulopathy</span><span>C. Vit B12 is absorbed well in fat</span><span>D. Ferric iron must be reduced to ferrous iron to be absorbed by enteric duodenum</span><span>E. Terminal ileum resection cause pernicious anemia</span></div></li>
+      <li>Which of the following factor increase absorption of iron in small intestine <span class="src">AC78 · AC79</span>
+        <div class="opts"><span>A. Alkaline pH</span><span>B. Presence of Phytate</span><span>C. High calcium intake</span><span>D. Excess water intake</span><span>E. Increase gastric acidity</span></div></li>
+      <li>เครื่องดื่มในข้อใดช่วยในการดูดซึมเหล็ก <span class="gloss">(Which drink helps iron absorption? A iced black coffee, B milk, C tea, D water, E lime juice)</span> <span class="src">AC71</span>
+        <div class="opts"><span>A. โอเลี้ยง</span><span>B. นม</span><span>C. ชา</span><span>D. น้ำเปล่า</span><span>E. น้ำมะนาว</span></div></li>
+      <li>การดูดซึมของเหลวและแร่ธาตุเกิดมากที่สุดบริเวณใดในระบบทางเดินอาหาร <span class="gloss">(Where in the gut are fluid and minerals absorbed most?)</span> <span class="src">AC70</span>
+        <div class="opts"><span>A. Ileum</span><span>B. Colon</span><span>C. Jejunum</span><span>D. Stomach</span><span>E. Duodenum</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S3E23 “The Jerk” (hemochromatosis): Nate, an obnoxious 16-year-old chess prodigy with intense head pain and behavioural problems, offends every member of the team during his treatment.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Iron enters as Fe<sup>2+</sup> (p. 47); night blindness is vitamin A, coagulopathy vitamin K, and ileal resection causes B<sub>12</sub> (not pernicious) anemia.</p>
+    <p><b>2. E</b> Acid keeps iron reduced to absorbable Fe<sup>2+</sup> (textbook; Fe<sup>2+</sup> entry, p. 47); alkali, phytate and calcium cut uptake.</p>
+    <p><b>3. E</b> Vitamin C and acid in lime juice keep iron as Fe<sup>2+</sup> (textbook); tea, milk and coffee reduce uptake.</p>
+    <p><b>4. C</b> The jejunum reabsorbs 5.5 of the 8.8 L (p. 50). Recall note: the AC70 key says E, but the lecture supports C.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Digestion and absorption · Topic 14 of 15</span><span><b>Pages 51–54</b> · p. 15</span></div>
+  <h1>Sodium, potassium, chloride and bicarbonate</h1>
+  <div class="slides">
+    <figure class="slide" data-page="51"><img src="14-gi-digestion-and-absorption-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="14-gi-digestion-and-absorption-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="14-gi-digestion-and-absorption-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="14-gi-digestion-and-absorption-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Ways in and out <small>p. 51</small></h2>
+      <ul>
+        <li>Enters by Na<sup>+</sup> channels, cotransport with glucose or amino acids, Na<sup>+</sup>–Cl<sup>−</sup> cotransport and <span class="k">Na<sup>+</sup>–H<sup>+</sup> exchange</span>.</li>
+        <li>Leaves basolaterally on <span class="k">⟨Na<sup>+</sup>/K<sup>+</sup>-ATPase⟩</span>.</li>
+      </ul>
+      <h2>K<sup>+</sup> <small>p. 52</small></h2>
+      <ul>
+        <li>Absorbed through <span class="k">tight junctions</span>, following osmotic water flow.</li>
+        <li>The colon absorbs or <span class="k">secretes</span> it, depending on luminal concentration.</li>
+      </ul>
+      <h2>Cl<sup>−</sup> and HCO<sub>3</sub><sup>−</sup> <small>p. 53–54</small></h2>
+      <ul>
+        <li>Chloride enters by Na<sup>+</sup>–Cl<sup>−</sup> cotransport or an apical <span class="k">exchanger</span> that swaps it for bicarbonate.</li>
+        <li>Brunner's glands secrete bicarbonate into the duodenum; the jejunum absorbs it as $\ce{H+ + HCO3- -> H2CO3 -> CO2 + H2O}$.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Stool concentration of which electrolyte significantly increases in patients with cholera-induced diarrhea? <span class="src">AC77</span>
+        <div class="opts"><span>A. Na+</span><span>B. HCO3-</span><span>C. K+</span><span>D. Cl-</span><span>E. Ca2+</span></div></li>
+      <li>Name the four ways Na+ enters an enterocyte. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Cholera toxin raises cAMP and opens CFTR Cl<sup>−</sup> channels, flooding the lumen with chloride (not in the handout). Peer key D.</p>
+    <p><b>2.</b> Na<sup>+</sup> channels, cotransport with glucose or amino acids, Na<sup>+</sup>–Cl<sup>−</sup> cotransport, Na<sup>+</sup>–H<sup>+</sup> exchange (p. 51).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Digestion and absorption · Topic 15 of 15</span><span><b>Pages 55–58</b> · p. 16</span></div>
+  <h1>Lactose intolerance and fat malabsorption</h1>
+  <div class="slides">
+    <figure class="slide" data-page="55"><img src="14-gi-digestion-and-absorption-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="14-gi-digestion-and-absorption-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+    <figure class="slide" data-page="57"><img src="14-gi-digestion-and-absorption-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="14-gi-digestion-and-absorption-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Milk sugar <small>p. 55</small></h2>
+      <ul>
+        <li>Brush-border <span class="k">⟨lactase⟩</span> deficiency leaves lactose undigested.</li>
+        <li>Colonic bacteria turn it into <span class="k">lactic acid</span> and CO<sub>2</sub> → distension, pain and diarrhea.</li>
+      </ul>
+      <h2>Steatorrhea <small>p. 56–58</small></h2>
+      <ul>
+        <li>Stool fat above <span class="k">7</span> g per day.</li>
+        <li>Pancreatitis or cystic fibrosis → too little ⟨lipase⟩.</li>
+        <li>Gastrin excess → low pH inactivates pancreatic lipase.</li>
+        <li>Ileal resection or bacterial overgrowth → bile acids lost, no <span class="k">micelles</span>.</li>
+        <li>Tropical sprue → fewer enterocytes; no apoprotein B → no <span class="k">chylomicrons</span>.</li>
+        <li>Brush-border enzymes digest sugars and peptides, so their loss does not cause it.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Fat malabsorption cannot be caused from which reason? <span class="src">AC81</span>
+        <div class="opts"><span>A. Impaired brush border enzyme</span><span>B. Decrease of pancreatic lipase secretion</span><span>C. Apolipoprotein B defect</span><span>D. Ileum resection</span><span>E. Elevated gastrin</span></div></li>
+      <li>ภาวะใดไม่ทำให้เกิด steatorrhea <span class="gloss">(Which condition does not cause steatorrhea?)</span> <span class="src">AC70</span>
+        <div class="opts"><span>A. Tropical sprue</span><span>B. Acute pancreatitis</span><span>C. Terminal ileal resection</span><span>D. Zollinger Ellison Syndrome</span><span>E. Failure to synthesize apoprotein B</span></div></li>
+      <li>ผู้ป่วยเด็ก 10 เดือนมาพบแพทย์ด้วยอาการท้องเสีย ถ่ายเหม็นเปรี้ยว แม่สังเกตว่ารอบรูทวารแดง หมอวินิจฉัยว่าเป็น lactase deficiency สาเหตุเกิดจากอะไร <span class="gloss">(A 10-month-old has sour-smelling diarrhea and a red perianal rash, diagnosed as lactase deficiency. What is the cause?)</span> <span class="src">AC70 · AC78</span>
+        <div class="opts"><span>A. deficiency of pancreatic enzyme</span><span>B. lack of galactokinase</span><span>C. loss of SGLT1 function</span><span>D. lack of brush border enzyme</span><span>E. galactose-6-phosphate urinyltransferase deficiency</span></div></li>
+      <li>In patients with lactase deficiency, what is the mechanism of diarrhea? <span class="src">AC81</span>
+        <div class="opts"><span>A. Osmotic diarrhea</span><span>B. Inflammation of small bowel</span><span>C. cAMP and Ca++</span><span>D. cGMP and Cl-</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Brush-border enzymes digest sugars and peptides; the others block lipase, micelles or chylomicrons (p. 56–57). The lecturer's own question (p. 58) gives the same answer.</p>
+    <p><b>2. B</b> AC70's key: steatorrhea follows chronic pancreatitis, which destroys exocrine tissue; the lecture lists pancreatitis generally (p. 56).</p>
+    <p><b>3. D</b> Lactase is a brush-border enzyme (p. 55); pancreatic enzymes and SGLT1 are intact. AC78 asked the same: inability to digest lactose.</p>
+    <p><b>4. A</b> Undigested lactose holds water in the lumen and is fermented (p. 55); cAMP or cGMP diarrhea is secretory. AC81 has no key.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Digestion and absorption · Summary 1 of 2</span><span><b>Pages 2–27</b> · p. 17</span></div>
+  <h1>Summary 1: carbohydrate, protein and fat</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Carbohydrate <small>p. 4–15</small></h2>
+      <ul>
+        <li>⟨Amylase⟩ cuts α-1,4 bonds; brush-border enzymes finish to monosaccharides.</li>
+        <li>SGLT1: glucose or galactose with 2 Na<sup>+</sup>, <span class="k">secondary active</span>, fastest.</li>
+        <li>GLUT5: fructose by facilitated diffusion; <span class="k">GLUT2</span>: basolateral exit for all three.</li>
+      </ul>
+      <h2>Protein <small>p. 16–23</small></h2>
+      <ul>
+        <li>⟨Pepsin⟩ digests 10–20% at pH 1–3; ⟨endopeptidases⟩ cut inside, ⟨exopeptidases⟩ at the ends.</li>
+        <li>Absorbed as amino acids, dipeptides and tripeptides with Na<sup>+</sup>; <span class="k">L-isomers</span> fastest.</li>
+      </ul>
+      <h2>Fat <small>p. 24–27</small></h2>
+      <ul>
+        <li>Emulsify → micelles → <span class="k">chylomicrons</span> → lacteals.</li>
+        <li>Vitamins A, D, E and K travel the same route.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: A drug blocks glucose and galactose uptake but spares fructose. Which carrier does it block? <span class="src">Check</span></li>
+      <li>Think: Why does a lacteal obstruction cause fat-soluble vitamin deficiency but not hypoglycemia? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> SGLT1 (p. 8).</p>
+    <p><b>2.</b> Fat and its vitamins leave in chylomicrons through lacteals; glucose enters capillaries to the portal vein (p. 6, 25, 27).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Digestion and absorption · Summary 2 of 2</span><span><b>Pages 28–58</b> · p. 18</span></div>
+  <h1>Summary 2: vitamins, minerals, water and malabsorption</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Vitamins <small>p. 28–42</small></h2>
+      <ul>
+        <li>A → rhodopsin (night blindness); D → liver and kidney hydroxylation; E → antioxidant (neuropathy); K → factors II, VII, IX, X.</li>
+        <li>Terminal ileum reclaims <span class="k">95%</span> of bile acids (Na<sup>+</sup>-coupled) and takes up IF–B<sub>12</sub>.</li>
+        <li>B<sub>12</sub> needs R protein, ⟨trypsin⟩, IF and <span class="k">transcobalamin II</span>.</li>
+      </ul>
+      <h2>Minerals and water <small>p. 43–54</small></h2>
+      <ul>
+        <li>Calcium: vitamin D and calbindin; iron: duodenum, Fe<sup>2+</sup>, stored as <span class="k">ferritin</span>.</li>
+        <li>9 L in, 200 mL out; the jejunum absorbs most.</li>
+      </ul>
+      <h2>Malabsorption <small>p. 55–58</small></h2>
+      <ul>
+        <li>Lactase deficiency → fermented lactose → osmotic diarrhea.</li>
+        <li>Steatorrhea (over 7 g fat per day): pancreas, gastrin, bile acids, sprue or <span class="k">apoprotein B</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Name one deficiency sign for each fat-soluble vitamin. <span class="src">Check</span></li>
+      <li>Think: Why does terminal ileal resection cause both steatorrhea and megaloblastic anemia? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> A night blindness, D bone loss, E neuropathy, K coagulopathy (p. 29–34).</p>
+    <p><b>2.</b> The terminal ileum reclaims bile acids, needed for micelles, and absorbs IF–B<sub>12</sub> (p. 35, 41).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

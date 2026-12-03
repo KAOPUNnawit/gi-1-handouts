@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Topographic anatomy of the abdomen · lecture handout</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.legend { margin-top: auto; font-size: .84em; color: var(--muted); border-top: .8pt solid var(--rule); padding-top: 1.5mm }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+</style>
+</head>
+<body data-subject="gi">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3000268 Alimentary System I</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Topographic Anatomy of the Abdomen</h1>
+  <p class="meta">Tanat Tabtieang, MD, Dip Thai Board (Diagnostic Radiology) · Department of Anatomy, Faculty of Medicine, Chulalongkorn University · September 2023</p>
+  <p class="meta">Source: 08.2 Topographic Anatomy Abdomen.pdf (22 pages · pages 1 and 22 skipped; PDF page numbers used because slides print no numbers)</p>
+  <p class="meta">6 topics · 12 past-paper items from AC61–AC80 · 1 summary page</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/gi-1-handouts/08-2-topographic-anatomy-abdomen-handout.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m4 0h4m3 0h2m1 0h3m3 0h1m1 0h3m2 0h7m-41 1h1m5 0h1m2 0h1m2 0h1m3 0h2m2 0h1m2 0h1m3 0h1m1 0h2m1 0h1m1 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m4 0h1m4 0h2m2 0h4m2 0h1m2 0h2m3 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h2m1 0h1m3 0h5m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m3 0h1m3 0h4m5 0h2m2 0h4m3 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h2m2 0h1m2 0h2m2 0h4m4 0h3m1 0h1m2 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-32 1h1m1 0h1m2 0h1m1 0h2m2 0h4m5 0h2m1 0h1m-33 1h1m2 0h1m1 0h2m1 0h1m2 0h2m2 0h1m5 0h3m1 0h4m2 0h1m1 0h1m1 0h1m-35 1h2m1 0h2m2 0h1m2 0h5m2 0h1m1 0h1m3 0h2m2 0h1m3 0h3m2 0h4m-41 1h2m1 0h1m1 0h2m2 0h2m1 0h3m2 0h1m1 0h2m4 0h1m2 0h1m1 0h2m1 0h2m1 0h4m-36 1h1m3 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1m1 0h2m4 0h2m1 0h1m1 0h2m-38 1h5m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h4m1 0h1m2 0h2m1 0h4m2 0h1m1 0h2m-38 1h3m2 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h2m1 0h3m3 0h3m4 0h1m-39 1h3m1 0h4m1 0h2m1 0h2m3 0h3m1 0h1m1 0h1m3 0h2m3 0h1m1 0h1m2 0h1m1 0h2m-41 1h1m1 0h1m1 0h2m2 0h1m1 0h2m2 0h4m2 0h4m1 0h2m1 0h2m1 0h2m1 0h1m5 0h1m-41 1h4m2 0h2m1 0h1m1 0h3m2 0h2m2 0h3m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m-33 1h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m5 0h2m1 0h4m-41 1h1m3 0h1m1 0h1m3 0h2m4 0h2m2 0h1m1 0h1m1 0h2m4 0h1m5 0h1m2 0h2m-40 1h2m1 0h2m1 0h5m1 0h3m3 0h3m3 0h1m3 0h1m2 0h1m1 0h2m1 0h1m1 0h1m-34 1h1m2 0h4m3 0h2m1 0h2m1 0h2m2 0h6m2 0h2m2 0h2m-40 1h1m1 0h1m5 0h1m3 0h1m2 0h3m2 0h1m1 0h1m5 0h2m3 0h3m2 0h3m-41 1h3m2 0h3m3 0h6m2 0h1m1 0h2m7 0h2m2 0h1m1 0h1m2 0h1m-38 1h3m3 0h2m3 0h1m2 0h1m1 0h2m1 0h1m1 0h6m1 0h3m2 0h1m2 0h1m-39 1h7m1 0h1m1 0h4m3 0h1m1 0h1m1 0h1m1 0h3m3 0h1m2 0h3m2 0h1m-30 1h4m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m3 0h1m1 0h1m-40 1h2m1 0h1m2 0h4m1 0h1m2 0h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m2 0h2m2 0h2m-39 1h4m1 0h5m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h2m1 0h1m3 0h2m-41 1h3m3 0h1m2 0h3m5 0h1m3 0h1m2 0h1m3 0h2m2 0h2m5 0h2m-40 1h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m5 0h2m1 0h1m1 0h1m2 0h1m6 0h2m3 0h2m-41 1h1m3 0h3m3 0h1m1 0h5m1 0h1m4 0h2m5 0h1m1 0h1m2 0h1m1 0h1m1 0h2m-37 1h1m2 0h2m2 0h1m2 0h5m2 0h1m2 0h1m1 0h5m1 0h2m2 0h1m-37 1h1m2 0h5m1 0h1m1 0h1m2 0h2m5 0h1m2 0h3m1 0h1m3 0h5m1 0h2m-32 1h1m1 0h1m3 0h1m2 0h1m2 0h1m3 0h2m2 0h1m1 0h3m3 0h2m1 0h2m-41 1h7m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m2 0h2m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m-39 1h1m5 0h1m1 0h2m1 0h1m3 0h2m1 0h2m5 0h1m1 0h3m1 0h2m3 0h1m1 0h3m-41 1h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m3 0h6m2 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m4 0h4m1 0h2m2 0h1m-41 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h1m1 0h2m2 0h1m1 0h1m4 0h1m7 0h2m1 0h2m-41 1h1m5 0h1m3 0h2m2 0h2m2 0h1m2 0h2m2 0h2m1 0h3m1 0h1m1 0h2m3 0h1m-40 1h7m1 0h1m1 0h1m2 0h4m2 0h4m4 0h3m1 0h3m1 0h2m2 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1XiE_8BaZB8J7R1h4j9fPtBGT4YKh0kFP"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h4m4 0h1m1 0h2m2 0h1m3 0h1m3 0h7m-37 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h6m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h5m1 0h3m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h3m1 0h4m3 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m2 0h1m2 0h1m3 0h1m3 0h3m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m1 0h3m3 0h3m3 0h1m2 0h2m-29 1h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m-37 1h1m1 0h1m2 0h1m5 0h3m2 0h1m1 0h1m3 0h1m1 0h4m1 0h2m3 0h3m-37 1h2m1 0h4m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m1 0h2m1 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m1 0h2m9 0h2m4 0h2m-34 1h1m2 0h4m1 0h3m1 0h2m2 0h1m2 0h2m3 0h1m3 0h1m1 0h2m1 0h2m1 0h1m-37 1h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h4m1 0h2m1 0h3m2 0h5m1 0h1m1 0h2m-31 1h3m2 0h2m2 0h2m2 0h5m1 0h4m1 0h1m2 0h4m-37 1h2m2 0h1m4 0h1m1 0h4m2 0h1m1 0h2m2 0h2m2 0h7m1 0h2m-37 1h2m1 0h1m2 0h4m7 0h1m1 0h2m7 0h1m1 0h3m-33 1h1m2 0h3m1 0h2m2 0h2m1 0h1m5 0h1m3 0h1m1 0h4m1 0h1m3 0h2m-37 1h2m2 0h3m8 0h1m1 0h1m2 0h1m1 0h3m2 0h7m2 0h1m-37 1h1m2 0h2m4 0h1m1 0h4m3 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-34 1h2m4 0h1m3 0h1m4 0h1m4 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m4 0h2m3 0h1m1 0h1m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m4 0h1m-35 1h3m1 0h7m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m1 0h1m1 0h2m3 0h2m7 0h3m1 0h2m4 0h1m1 0h4m1 0h1m-35 1h7m1 0h3m3 0h4m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-34 1h1m3 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-37 1h2m1 0h1m2 0h2m5 0h1m2 0h1m1 0h8m1 0h3m1 0h1m2 0h1m1 0h1m-33 1h2m3 0h2m4 0h2m5 0h1m1 0h1m4 0h1m3 0h1m-34 1h7m1 0h1m2 0h1m2 0h1m4 0h2m2 0h2m3 0h5m1 0h2m-28 1h2m1 0h2m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m-33 1h7m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m6 0h1m1 0h3m2 0h1m2 0h2m2 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h2m4 0h1m1 0h3m3 0h1m1 0h6m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h3m8 0h1m1 0h1m3 0h2m2 0h1m1 0h1m-35 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h3m2 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m4 0h2m1 0h1m3 0h1m4 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h9m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1"/></svg><span>All GI I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about"><b>How to use this handout:</b> Built for GoodNotes during first-contact lectures. Every page shows the lecturer's own slides whole at the top as your primary source, paired with concise tape-ready bullets, optional AI diagrams, a 5 mm dotted notes margin, tagged past-paper questions, an upside-down answer key, and matching medical drama episodes.</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Upper abdomen axial sections: T10–T12</td><td>2–5</td><td>2</td></tr>
+    <tr><td>2</td><td>Mid-abdomen axial sections: L1–L2/3</td><td>6–9</td><td>3</td></tr>
+    <tr><td>3</td><td>Lower abdomen axial sections: L3–L5</td><td>10–13</td><td>4</td></tr>
+    <tr><td>4</td><td>Coronal reformatted CT of the abdomen</td><td>14–16</td><td>5</td></tr>
+    <tr><td>5</td><td>Transverse ultrasonography: liver and celiac trunk</td><td>17–19</td><td>6</td></tr>
+    <tr><td>6</td><td>Ultrasonography: pancreas and sagittal great vessels</td><td>20–21</td><td>7</td></tr>
+    <tr><td></td><td>Summary</td><td>2–21</td><td>8</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Topographic anatomy of the abdomen · Topic 1 of 6</span><span><b>Pages 2–5</b> · p. 2</span></div>
+  <h1>Upper abdomen axial sections: T10–T12</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="08-2-topographic-anatomy-abdomen-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+    <figure class="slide" data-page="3"><img src="08-2-topographic-anatomy-abdomen-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="08-2-topographic-anatomy-abdomen-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="08-2-topographic-anatomy-abdomen-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Thoracoabdominal junction: T10 <small>p. 2–3</small></h2>
+      <ul>
+        <li>Paired specimens and <span class="k">portovenous phase</span> MDCT show xiphoid, costal cartilage, heart apex, and lower lung lobes flanking liver and gastric fundus.</li>
+        <li>Right, middle, and left <span class="k">hepatic veins</span> drain into the <span class="k">inferior vena cava</span> (IVC) directly posterior to the liver.</li>
+        <li>Esophagus meets the <span class="k">esophagogastric junction</span> anterior to aorta and right diaphragmatic crus; caudate lobe and spleen appear inferiorly.</li>
+      </ul>
+      <h2>Portal triad and gastric bed: T11 <small>p. 4</small></h2>
+      <ul>
+        <li>Portal v (left portal v), hepatic a, and bile duct enter anterior to caudate lobe and IVC; <span class="k">right adrenal gland</span> sits posterior to IVC.</li>
+        <li>Cardia and <span class="k">body of stomach</span> sit anteriorly in the midline epigastrium between left hepatic lobe and spleen, ahead of splenic flexure.</li>
+      </ul>
+      <h2>Upper retroperitoneum and aorta: T12 <small>p. 5</small></h2>
+      <ul>
+        <li><span class="k">Celiac trunk</span> arises anteriorly from aorta behind pancreatic body and splenic vein; gallbladder borders CBD, hepatic a proper, portal v, and 1st duodenum.</li>
+        <li>Both adrenal glands and upper poles of <span class="k">both kidneys</span> appear retroperitoneally alongside T12, with rectus abdominis m anteriorly.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ผู้ป่วยชายอายุ 23 ปี ถูกแทงบริเวณ right upper abdomen เมื่อทำการ ultrasound ฉุกเฉินพบว่ามีเลือดออกภายใน ศัลยแพทย์ได้ทำ Pringle maneuver แล้วแต่เลือดยังไม่หยุดไหล และพบเลือดออกด้านหลังตับแบบ non-pulsetile bleeding หลอดเลือดใดน่าจะเป็นหลอดเลือดที่ได้รับความเสียหาย <span class="gloss">(RUQ stab wound; bleeding persists after Pringle maneuver with non-pulsatile hemorrhage posterior to the liver. Which vessel is injured?)</span> <span class="src">AC76</span>
+        <div class="opts"><span>A. Common hepatic artery</span><span>B. Cystic artery</span><span>C. Abdominal aorta</span><span>D. Inferior vena cava</span><span>E. Splenic artery</span></div></li>
+      <li>A 20-year-old man was stabbed with a 4-inch-long knife ring above the subcostal line. The wound was between the left and right mid-clavicular line. Which organ would be injured? <span class="src">AC75</span>
+        <div class="opts"><span>A. Spleen</span><span>B. Stomach</span><span>C. Sigmoid Colon</span><span>D. Duodenum</span><span>E. Diaphragm</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> The IVC runs directly posterior to the liver (T10–T12), causing non-pulsatile venous bleeding unaffected by portal triad clamping; arteries are pulsatile.</p>
+    <p><b>2. B</b> Body of stomach sits anteriorly in the midline epigastrium (T11–T12); spleen is lateral and diaphragm is higher. Recall note: "ring" means "right".</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Topographic anatomy of the abdomen · Topic 2 of 6</span><span><b>Pages 6–9</b> · p. 3</span></div>
+  <h1>Mid-abdomen axial sections: L1–L2/3</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="08-2-topographic-anatomy-abdomen-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="08-2-topographic-anatomy-abdomen-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="08-2-topographic-anatomy-abdomen-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="08-2-topographic-anatomy-abdomen-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Transpyloric landmarks: L1–L1/2 <small>p. 6–7</small></h2>
+      <ul>
+        <li><span class="k">Origin of superior mesenteric a</span> (SMA) emerges anteriorly from abdominal aorta at L1.</li>
+        <li><span class="k">Portal venous confluence</span> forms where superior mesenteric v (SMV) joins splenic v behind the pancreas.</li>
+        <li>Pylorus meets 1st duodenum beside gallbladder, CBD, and <span class="k">head of pancreas</span>; hepatic flexure and inferior splenic tip appear at L1/2, with linea alba anteriorly.</li>
+      </ul>
+      <h2>Duodenum, flank colon, and posterior wall: L2–L2/3 <small>p. 8–9</small></h2>
+      <ul>
+        <li><span class="k">2nd part of duodenum</span> descends lateral to IVC, continuing into 3rd–4th part at L2; greater omentum, transverse colon, jejunum, and mesentery (SMA/SMV) lie anteriorly.</li>
+        <li><span class="k">Ascending colon</span> borders the right kidney in the right paracolic flank<br>* whereas <span class="k">descending colon</span> sits directly anterior-lateral to the left kidney.</li>
+        <li>Psoas major m (L2) and <span class="k">quadratus lumborum m</span> (L2/3) flank the lumbar spine posterior to both kidneys.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Abdominal CT found air density around left kidney, air from intestinal perforation come from which part of the colon? <span class="src">AC78</span>
+        <div class="opts"><span>A. Transverse colon</span><span>B. Descending colon</span><span>C. Ascending colon</span><span>D. Sigmoid colon</span><span>E. Cecum</span></div></li>
+      <li>A 67-year-old man undergoes a colonoscopy with intraluminal polypectomy of a lesion identified 10 cm proximal to the ileocecal valve. 4 hours later, he develops worsening right-sided abdominal pain. A contrast-enhanced abdominal CT scan demonstrates subtle pneumoretroperitoneum in the right paracolic gutter. Which of the following segments is most likely injured in this patient? <span class="src">AC80</span>
+        <div class="opts"><span>A. Descending colon</span><span>B. Cecum</span><span>C. Ascending colon</span><span>D. Transverse colon</span><span>E. Sigmoid colon</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> On L1–L2/3 axial CT, descending colon sits directly anterior-lateral to the left kidney retroperitoneally; ascending colon borders the right kidney.</p>
+    <p><b>2. C</b> Ascending colon is retroperitoneal along the right flank and paracolic gutter (L1/2–L2/3); cecum and transverse colon are intraperitoneal.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Topographic anatomy of the abdomen · Topic 3 of 6</span><span><b>Pages 10–13</b> · p. 4</span></div>
+  <h1>Lower abdomen axial sections: L3–L5</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="08-2-topographic-anatomy-abdomen-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="08-2-topographic-anatomy-abdomen-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="08-2-topographic-anatomy-abdomen-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="08-2-topographic-anatomy-abdomen-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Midline crossing and anterior landmark: L3–L3/4 <small>p. 10–11</small></h2>
+      <ul>
+        <li><span class="k">3rd part of duodenum</span> crosses L3 between aorta/IVC posteriorly and <span class="k">SMA and SMV</span> anteriorly.</li>
+        <li>Lower pole of right kidney persists at L3<br>* whereas the left kidney has already ended superiorly.</li>
+        <li><span class="k">Umbilicus</span> marks the L3/4 anterior midline directly over <span class="k">small intestine</span> (jejunum, ileum) and mesentery.</li>
+      </ul>
+      <h2>Terminal aorta and right iliac fossa: L4/5–L5 <small>p. 12–13</small></h2>
+      <ul>
+        <li><span class="k">Aortic bifurcation</span> at L4/5 forms right and left <span class="k">common iliac arteries</span> beside the right-sided IVC; inferior mesenteric vessels run toward the left-sided descending colon.</li>
+        <li><span class="k">Cecum and appendix</span> occupy the right iliac fossa (L4/5–L5) directly anterior to <span class="k">psoas major m</span>, iliacus m, and ilium.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which part of duodenum crosses the vertebral body and abdominal aorta but underneath the superior mesenteric vessel ? <span class="src">AC68</span>
+        <div class="opts"><span>A. First part</span><span>B. Second part</span><span>C. Third part</span><span>D. Forth part</span></div></li>
+      <li>Which of the following structure can cause 3rd part duodenal obstruction? <span class="src">AC61–69</span>
+        <div class="opts"><span>A. Celiac axis</span><span>B. Left renal artery</span><span>C. Gastroduodenal artery</span><span>D. Inferior mesenteric artery</span><span>E. Superior mesenteric artery</span></div></li>
+      <li>โดนแทงที่สะดือ perpendicular to umbilicus ด้วยมีดยาว 4 นิ้ว อวัยวะใดน่าจะได้รับผลกระทบมากที่สุด <span class="gloss">(Stabbed perpendicular to the umbilicus with a 4-inch knife; which organ is most likely injured?)</span> <span class="src">AC76</span>
+        <div class="opts"><span>A. Small intestine</span><span>B. Spleen</span><span>C. Kidney</span><span>D. Colon</span><span>E. Stomach</span></div></li>
+      <li>A patient suspected of having appendicitis is asked to lie down and extend their leg, and when the doctor passively extends their leg, the patient experiences pain. Which muscle is most likely causing the pain? <span class="src">AC72 · AC77</span>
+        <div class="opts"><span>A. Iliopsoas</span><span>B. Quadratus lumborum</span><span>C. Iliacus</span><span>D. Psoas major</span><span>E. Rectus abdominis</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> At L3, the 3rd part of duodenum crosses anterior to vertebra and aorta directly posterior to SMA and SMV.</p>
+    <p><b>2. E</b> The SMA descends directly anterior to the 3rd part of duodenum over the aorta at L3, compressing it when their angle narrows.</p>
+    <p><b>3. A</b> At L3/4, jejunal and ileal loops lie directly deep to the umbilicus; colon frames the periphery and stomach/spleen sit higher.</p>
+    <p><b>4. A (or D)</b> At L5, appendix lies anterior to psoas major and iliacus (iliopsoas); AC72 key says A, AC77 notes A or D.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Topographic anatomy of the abdomen · Topic 4 of 6</span><span><b>Pages 14–16</b> · p. 5</span></div>
+  <h1>Coronal reformatted CT of the abdomen</h1>
+  <div class="slides">
+    <figure class="slide" data-page="14"><img src="08-2-topographic-anatomy-abdomen-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="08-2-topographic-anatomy-abdomen-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="08-2-topographic-anatomy-abdomen-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Anterior plane: viscera and SMA <small>p. 14</small></h2>
+      <ul>
+        <li><span class="k">Multiplanar</span> post-contrast CT displays craniocaudal and right–left anatomy in one coronal view.</li>
+        <li>Both hepatic lobes lie under heart apex over gallbladder, 1st duodenum, and hepatic flexure; gastric fundus and splenic flexure sit in the left upper quadrant.</li>
+        <li>Head and body of pancreas frame the aorta and descending <span class="k">superior mesenteric artery</span>; jejunum (left upper) and ileum (right lower) sit above <span class="k">sigmoid colon</span> (left lower quadrant) and bladder.</li>
+      </ul>
+      <h2>Mid plane: great vessels and renal vein <small>p. 15</small></h2>
+      <ul>
+        <li>IVC ascends right of aorta from <span class="k">confluence of common iliac v</span> and receives the horizontal <span class="k">left renal vein</span>.</li>
+        <li>2nd duodenum hugs pancreatic head to the <span class="k">duodenojejunal junction</span>; ascending and descending colon flank psoas major, iliacus, and ilium.</li>
+      </ul>
+      <h2>Posterior coronal plane <small>p. 16</small></h2>
+      <ul>
+        <li>Bilateral <span class="k">adrenal glands</span> cap both kidneys beneath right hepatic lobe, gastric fundus, and spleen.</li>
+        <li>Psoas major muscles flank the <span class="k">thecal sac</span>; distal pelvic colon meets the <span class="k">rectum</span> between the gluteus maximus muscles.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the significant advantage of CT compared to other imaging modality <span class="src">AC78</span>
+        <div class="opts"><span>A. Multiplanar</span><span>B. Portable</span><span>C. Low radiation</span><span>D. Can be used with contrast media</span><span>E. Low cost</span></div></li>
+      <li>A 78-year-old woman presented with pain at the left lower quadrant. Diagnosed as colonic diverticulosis. Which part is the most likely <span class="src">AC70 · AC74</span>
+        <div class="opts"><span>A. Rectum</span><span>B. Sigmoid colon</span><span>C. Transverse colon</span><span>D. Ascending colon</span><span>E. Hepatic flexure</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Volumetric MDCT reformats axial data into coronal and sagittal planes (multiplanar); CT uses ionizing radiation and is not portable.</p>
+    <p><b>2. B</b> Coronal CT locates the sigmoid colon in the left lower quadrant above the rectum; AC70 asked the same LLQ localization for a cancer mass.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Topographic anatomy of the abdomen · Topic 5 of 6</span><span><b>Pages 17–19</b> · p. 6</span></div>
+  <h1>Transverse ultrasonography: liver and celiac trunk</h1>
+  <div class="slides">
+    <figure class="slide" data-page="17"><img src="08-2-topographic-anatomy-abdomen-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="08-2-topographic-anatomy-abdomen-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="08-2-topographic-anatomy-abdomen-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Hepatic veins and IVC <small>p. 17</small></h2>
+      <ul>
+        <li>High subcostal transverse scan angled superiorly displays three radiating <span class="k">anechoic</span> (black) venous channels converging into the IVC.</li>
+        <li>Right, <span class="k">middle</span>, and left hepatic veins divide the parenchyma between right and left lobes as they enter the posterior IVC.</li>
+      </ul>
+      <h2>Left lobe and posterior portal landmarks <small>p. 18</small></h2>
+      <ul>
+        <li>Bright <span class="k">fissure for ligamentum venosum</span> separates the left lobe anteriorly from the <span class="k">caudate lobe</span>, which sits directly anterior to the IVC.</li>
+        <li>Abdominal aorta lies to the left of the IVC, while the <span class="k">left portal vein</span> enters the parenchyma anteriorly.</li>
+      </ul>
+      <h2>Upper aortic bifurcation <small>p. 19</small></h2>
+      <ul>
+        <li>Epigastric transverse scan inferior to the dome shows the abdominal aorta giving off its upper anterior branch.</li>
+        <li>That trunk divides into the <span class="k">hepatic artery</span> (coursing right toward portal vein and IVC) and <span class="k">splenic artery</span> (coursing left behind pancreas).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ถ้าใช้การตรวจแบบ ultrasound ดู blood vessels จะพบว่ามี echogenicity แบบใด <span class="gloss">(What echogenicity do blood vessels show on ultrasound?)</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. Hyperechoic</span><span>B. Anechoic</span><span>C. Hypoechoic</span><span>D. Hyperechoic with dirty shadow</span><span>E. Hyperechoic with posterior shadowing</span></div></li>
+      <li>On transverse epigastric ultrasonography, which echogenic landmark separates the left lobe of the liver anteriorly from the caudate lobe directly anterior to the IVC? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Blood-filled vessels transmit sound without internal echoes and appear anechoic (black); stones produce hyperechoic foci with posterior shadowing.</p>
+    <p><b>2.</b> Fissure for ligamentum venosum, forming a bright echogenic line between the left lobe and caudate lobe anterior to the IVC.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Topographic anatomy of the abdomen · Topic 6 of 6</span><span><b>Pages 20–21</b> · p. 7</span></div>
+  <h1>Ultrasonography: pancreas and sagittal great vessels</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="08-2-topographic-anatomy-abdomen-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="08-2-topographic-anatomy-abdomen-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Transverse scan of pancreatic bed <small>p. 20</small></h2>
+      <ul>
+        <li>The liver provides an anterior acoustic window over the head, body, and posterior <span class="k">uncinate process</span>.</li>
+        <li><span class="k">Splenic vein</span> runs transversely behind the pancreatic body into the <span class="k">portal confluence</span>, medial to pancreatic head and common bile duct.</li>
+        <li><span class="k">Superior mesenteric artery</span> (SMA) sits posterior to that transverse vein and directly anterior to this posterior pancreatic hook and aorta, with IVC to the right.</li>
+      </ul>
+      <h2>Sagittal scan of midline vessels <small>p. 21</small></h2>
+      <ul>
+        <li>Longitudinal midline probe displays the <span class="k">abdominal aorta</span> coursing parallel to the spine behind liver and gland.</li>
+        <li>Two anterior branches arise sequentially: <span class="k">celiac trunk</span> superiorly and SMA inferiorly (running parallel and anterior to the main trunk).</li>
+        <li><span class="k">Superior mesenteric vein</span> and the transverse retro-pancreatic vein sit anterior to SMA, while portal vein and hepatic vein appear within the liver superiorly.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 64-year-old man with 3 months of weight loss, epigastric pain, and postprandial fullness is found on contrast CT to have a mass in the uncinate process of the pancreas, compressing a structure anterior to it. Which structure is most likely being compressed? <span class="src">AC80</span>
+        <div class="opts"><span>A. Main pancreatic duct</span><span>B. Superior mesenteric artery (SMA)</span><span>C. Splenic artery</span><span>D. Inferior vena cava (IVC)</span><span>E. Common hepatic artery</span></div></li>
+      <li>On a midline sagittal ultrasound section of the upper abdomen, which two major arteries arise sequentially from the anterior wall of the abdominal aorta, and which veins lie anterior to the lower branch behind the pancreas? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> The uncinate process hooks posterior to the SMA and anterior to aorta/IVC, so a mass there compresses the SMA anteriorly; IVC lies posteriorly.</p>
+    <p><b>2.</b> Celiac trunk (superior) followed by superior mesenteric artery (inferior), with splenic vein and superior mesenteric vein lying anteriorly behind the pancreas.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Topographic anatomy of the abdomen · Summary</span><span><b>Pages 2–21</b> · p. 8</span></div>
+  <h1>Summary</h1>
+  <figure class="diagram">
+    <figcaption><b>Craniocaudal axial landmarks from T10 to L5</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  T10["T10 (p. 2–3)<br/>Hepatic vv → IVC<br/>EGJ · Caudate lobe"] --> T11["T11 (p. 4)<br/>Portal triad<br/>R adrenal · Stomach"]
+  T11 --> T12["T12 (p. 5)<br/>Celiac trunk<br/>Gallbladder · Kidneys"]
+  T12 --> L1["L1–L2/3 (p. 6–9)<br/>SMA origin · Portal confl.<br/>Pylorus · 2nd duodenum"]
+  L1 --> L3["L3–L3/4 (p. 10–11)<br/>3rd duodenum under SMA<br/>Umbilicus · Small bowel"]
+  L3 --> L5["L4/5–L5 (p. 12–13)<br/>Aortic bifurcation<br/>Cecum · Appendix"]
+  class L1,L3,L5 dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Upper and mid axial levels <small>p. 2–9</small></h2>
+      <ul>
+        <li>T10–T12: three <span class="k">hepatic veins</span> drain into posterior IVC; portal triad enters at T11; <span class="k">celiac trunk</span> arises at T12 as adrenals and kidneys appear.</li>
+        <li>L1–L2/3: <span class="k">SMA origin</span> and <span class="k">portal venous confluence</span> (SMV + splenic v) sit behind pancreas; ascending and descending colon border right and left kidneys.</li>
+      </ul>
+      <h2>Lower axial levels <small>p. 10–13</small></h2>
+      <ul>
+        <li>L3–L3/4: <span class="k">3rd part of duodenum</span> crosses between aorta/IVC and SMA/SMV; <span class="k">umbilicus</span> overlies jejunum and ileum; right kidney extends lower than left.</li>
+        <li>L4/5–L5: <span class="k">aortic bifurcation</span> forms common iliac arteries; cecum and appendix lie anterior to psoas major and iliacus in the right iliac fossa.</li>
+      </ul>
+      <h2>Coronal CT and ultrasonography <small>p. 14–21</small></h2>
+      <ul>
+        <li>Coronal CT sweeps anterior (liver, SMA, small bowel, sigmoid) → mid (IVC, <span class="k">left renal vein</span>, iliac v confluence) → posterior (adrenals, kidneys, psoas, rectum).</li>
+        <li>Transverse US landmarks: three anechoic liver outflow veins into IVC; <span class="k">fissure for ligamentum venosum</span> before caudate lobe; upper aortic fork into hepatic and splenic arteries.</li>
+        <li>Pancreatic US layers anterior-to-posterior: liver → pancreas → splenic v/confluence → SMA → <span class="k">uncinate process</span> → aorta and IVC; sagittal US pairs the upper and lower aortic branches.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: At which vertebral levels do the celiac trunk, SMA origin, 3rd part of duodenum, umbilicus, and aortic bifurcation appear on axial CT? <span class="src">Check</span></li>
+      <li>Think: A CT slice at L3 shows the right kidney lower pole without the left kidney, plus a duodenal loop sandwiched between two midline vessels. Which duodenal part and which two vessels are these? <span class="src">Check</span></li>
+      <li>Think: How do you distinguish the transverse US plane of the celiac trunk from the transverse US plane of the pancreatic body and uncinate process? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Celiac trunk T12; SMA origin L1; 3rd part of duodenum L3; umbilicus L3/4; aortic bifurcation L4/5.</p>
+    <p><b>2.</b> 3rd part of duodenum between abdominal aorta posteriorly and SMA anteriorly; the right kidney extends lower than the left.</p>
+    <p><b>3.</b> Celiac plane shows aorta forking into hepatic and splenic arteries; pancreatic plane shows transverse splenic vein/confluence and round SMA anterior to uncinate process.</p>
+  </div></div>
+</section>
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

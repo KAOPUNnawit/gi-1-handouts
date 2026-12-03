@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Physiology of GI motility · lecture handout</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.legend { margin-top: auto; font-size: .84em; color: var(--muted); border-top: .8pt solid var(--rule); padding-top: 1.5mm }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm; color: var(--ink) }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+</style>
+</head>
+<body data-subject="gi">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>3000268 Alimentary System I · GI Block</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Physiology of GI motility</h1>
+  <p class="meta">Pakkapon Rattanachaisit, MD · Department of Physiology, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 11 GI motility.pdf (68 pages; the slides print no numbers, so PDF page numbers are used)</p>
+  <p class="meta">16 topics · 34 past-paper items from AC68–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/gi-1-handouts/11-gi-motility-handout.html"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m2 0h1m1 0h1m1 0h1m3 0h1m1 0h4m2 0h2m1 0h1m1 0h7m-37 1h1m5 0h1m1 0h1m1 0h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m4 0h3m2 0h2m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m5 0h5m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h1m3 0h3m3 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h1m2 0h1m4 0h1m2 0h1m3 0h1m1 0h1m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m4 0h3m1 0h2m1 0h1m3 0h1m1 0h3m-29 1h1m5 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m2 0h5m1 0h3m2 0h3m-35 1h2m2 0h1m1 0h2m5 0h1m1 0h3m4 0h2m1 0h2m3 0h2m1 0h2m-36 1h1m1 0h1m1 0h3m1 0h2m2 0h5m2 0h1m4 0h4m3 0h1m3 0h2m-37 1h1m4 0h1m1 0h1m1 0h1m9 0h2m5 0h1m1 0h2m1 0h2m3 0h1m-37 1h4m2 0h1m5 0h1m1 0h2m4 0h1m1 0h3m2 0h2m1 0h2m4 0h1m-37 1h1m2 0h2m2 0h1m2 0h4m1 0h2m1 0h2m3 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m-33 1h1m1 0h2m3 0h3m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m2 0h1m-37 1h2m1 0h1m1 0h1m3 0h3m8 0h1m1 0h1m3 0h2m1 0h1m1 0h1m1 0h3m-36 1h3m3 0h1m1 0h6m1 0h1m2 0h3m1 0h1m2 0h2m1 0h3m1 0h1m1 0h2m-34 1h3m4 0h1m1 0h2m3 0h2m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1m3 0h1m-36 1h1m2 0h2m1 0h5m5 0h4m3 0h1m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1m-37 1h1m4 0h1m4 0h3m2 0h2m1 0h1m7 0h1m2 0h4m3 0h1m-36 1h1m1 0h6m3 0h1m3 0h2m4 0h1m2 0h2m2 0h2m1 0h3m-35 1h3m1 0h1m6 0h2m1 0h2m1 0h3m1 0h3m3 0h1m4 0h1m1 0h1m-35 1h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m2 0h3m2 0h3m4 0h7m2 0h1m-36 1h1m1 0h2m2 0h1m4 0h9m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h1m-33 1h1m2 0h1m1 0h5m4 0h1m1 0h2m6 0h2m1 0h2m3 0h2m-37 1h1m1 0h2m1 0h1m1 0h2m4 0h2m3 0h1m1 0h2m1 0h1m3 0h2m4 0h2m-35 1h1m1 0h1m2 0h3m2 0h7m1 0h2m1 0h1m4 0h2m1 0h1m1 0h1m3 0h2m-37 1h1m6 0h1m4 0h3m1 0h1m2 0h1m3 0h1m2 0h1m2 0h1m3 0h3m-36 1h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h4m2 0h9m-29 1h3m1 0h1m1 0h3m1 0h4m1 0h1m1 0h1m1 0h2m3 0h1m2 0h1m-36 1h7m2 0h1m4 0h6m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m2 0h1m1 0h3m2 0h1m2 0h2m2 0h1m3 0h2m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m4 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h9m1 0h3m-37 1h1m1 0h3m1 0h1m2 0h3m1 0h1m3 0h1m2 0h4m1 0h2m1 0h3m2 0h2m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h3m2 0h1m4 0h1m1 0h4m1 0h1m4 0h3m-37 1h1m5 0h1m3 0h1m1 0h5m1 0h1m3 0h1m5 0h1m3 0h2m2 0h1m-37 1h7m1 0h2m6 0h1m2 0h2m1 0h3m3 0h1m1 0h2m1 0h1m2 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1XiE_8BaZB8J7R1h4j9fPtBGT4YKh0kFP"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h4m4 0h1m1 0h2m2 0h1m3 0h1m3 0h7m-37 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h6m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h5m1 0h3m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h3m1 0h4m3 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m2 0h1m2 0h1m3 0h1m3 0h3m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m1 0h3m3 0h3m3 0h1m2 0h2m-29 1h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m-37 1h1m1 0h1m2 0h1m5 0h3m2 0h1m1 0h1m3 0h1m1 0h4m1 0h2m3 0h3m-37 1h2m1 0h4m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m1 0h2m1 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m1 0h2m9 0h2m4 0h2m-34 1h1m2 0h4m1 0h3m1 0h2m2 0h1m2 0h2m3 0h1m3 0h1m1 0h2m1 0h2m1 0h1m-37 1h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h4m1 0h2m1 0h3m2 0h5m1 0h1m1 0h2m-31 1h3m2 0h2m2 0h2m2 0h5m1 0h4m1 0h1m2 0h4m-37 1h2m2 0h1m4 0h1m1 0h4m2 0h1m1 0h2m2 0h2m2 0h7m1 0h2m-37 1h2m1 0h1m2 0h4m7 0h1m1 0h2m7 0h1m1 0h3m-33 1h1m2 0h3m1 0h2m2 0h2m1 0h1m5 0h1m3 0h1m1 0h4m1 0h1m3 0h2m-37 1h2m2 0h3m8 0h1m1 0h1m2 0h1m1 0h3m2 0h7m2 0h1m-37 1h1m2 0h2m4 0h1m1 0h4m3 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-34 1h2m4 0h1m3 0h1m4 0h1m4 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m4 0h2m3 0h1m1 0h1m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m4 0h1m-35 1h3m1 0h7m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m1 0h1m1 0h2m3 0h2m7 0h3m1 0h2m4 0h1m1 0h4m1 0h1m-35 1h7m1 0h3m3 0h4m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-34 1h1m3 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-37 1h2m1 0h1m2 0h2m5 0h1m2 0h1m1 0h8m1 0h3m1 0h1m2 0h1m1 0h1m-33 1h2m3 0h2m4 0h2m5 0h1m1 0h1m4 0h1m3 0h1m-34 1h7m1 0h1m2 0h1m2 0h1m4 0h2m2 0h2m3 0h5m1 0h2m-28 1h2m1 0h2m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m-33 1h7m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m6 0h1m1 0h3m2 0h1m2 0h2m2 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h2m4 0h1m1 0h3m3 0h1m1 0h6m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h3m8 0h1m1 0h1m3 0h2m2 0h1m1 0h1m-35 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h3m2 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m4 0h2m1 0h1m3 0h1m4 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h9m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1"/></svg><span>All GI I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about"><b>How to use this handout:</b> Built for GoodNotes during first-contact lectures. Every page shows the lecturer's own slides whole at the top as your primary source, paired with concise tape-ready bullets, optional AI diagrams, a 5 mm dotted notes margin, tagged past-paper questions, an upside-down answer key, and matching medical drama episodes.</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>The GI wall and its muscle</td><td>4–7</td><td>2</td></tr>
+    <tr><td>2</td><td>The enteric nervous system and its transmitters</td><td>8–11</td><td>3</td></tr>
+    <tr><td>3</td><td>Slow waves and spike potentials</td><td>12–15</td><td>4</td></tr>
+    <tr><td>4</td><td>Contraction, its regulators and its patterns</td><td>16–19</td><td>5</td></tr>
+    <tr><td>5</td><td>The peristaltic reflex and extrinsic nerves</td><td>20–23</td><td>6</td></tr>
+    <tr><td>6</td><td>Three levels of GI reflex</td><td>24–25</td><td>7</td></tr>
+    <tr><td>7</td><td>Chewing and swallowing</td><td>27–30</td><td>8</td></tr>
+    <tr><td>8</td><td>Esophageal sphincters and manometry</td><td>32–35</td><td>9</td></tr>
+    <tr><td>9</td><td>Peristalsis, GERD and achalasia</td><td>36–38</td><td>10</td></tr>
+    <tr><td>10</td><td>The stomach as reservoir and mixer</td><td>40–43</td><td>11</td></tr>
+    <tr><td>11</td><td>Gastric emptying, gastroparesis and the MMC</td><td>44–47</td><td>12</td></tr>
+    <tr><td>12</td><td>Nausea and vomiting</td><td>49–52</td><td>13</td></tr>
+    <tr><td>13</td><td>Small intestinal motility</td><td>54–57</td><td>14</td></tr>
+    <tr><td>14</td><td>Colonic motility</td><td>59–60</td><td>15</td></tr>
+    <tr><td>15</td><td>Defecation and constipation</td><td>62–64</td><td>16</td></tr>
+    <tr><td>16</td><td>Gallbladder and sphincter of Oddi</td><td>66–67</td><td>17</td></tr>
+    <tr><td></td><td>Summary 1: control, swallowing and the esophagus</td><td>4–38</td><td>18</td></tr>
+    <tr><td></td><td>Summary 2: stomach, intestines, colon and gallbladder</td><td>40–67</td><td>19</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI motility · Topic 1 of 16</span><span><b>Pages 4–7</b> · p. 2</span></div>
+  <h1>The GI wall and its muscle</h1>
+  <div class="slides">
+    <figure class="slide" data-page="4"><img src="11-gi-motility-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="11-gi-motility-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="11-gi-motility-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="11-gi-motility-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Layers and jobs <small>p. 4–5</small></h2>
+      <ul>
+        <li>Mucosa, submucosa, circular muscle, longitudinal muscle and serosa.</li>
+        <li>The tract does four jobs: motility, secretion, digestion and absorption.</li>
+      </ul>
+      <h2>Muscle type <small>p. 6</small></h2>
+      <ul>
+        <li>Smooth muscle throughout, except the pharynx, the upper <span class="k">one-third</span> of the esophagus and the external anal sphincter, which are striated.</li>
+      </ul>
+      <h2>Two plexuses <small>p. 7</small></h2>
+      <ul>
+        <li>Myenteric (<span class="k">Auerbach</span>) plexus, between the muscle layers: movement and contraction.</li>
+        <li>Submucosal (<span class="k">Meissner</span>) plexus: secretion.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following GI muscle is striated muscle? <span class="src">AC72</span>
+        <div class="opts"><span>A. Stomach</span><span>B. Lower 2/3 esophagus</span><span>C. upper 1/3 esophagus</span><span>D. internal anal sphincter</span><span>E. Lower esophageal sphincter</span></div></li>
+      <li>ข้อใดเลี้ยงโดย Somatic? <span class="gloss">(Which pair is supplied by somatic nerves?)</span> <span class="src">AC68</span>
+        <div class="opts"><span>A. Small intestine, Large intestine</span><span>B. LES, proximal stomach</span><span>C. LES, distal stomach</span><span>D. UES, internal anal sphincter</span><span>E. UES, external anal sphincter</span></div></li>
+      <li>ทำไม artery ที่สามารถ dilate และ constrict ได้ แต่ไม่สามารถ peristalsis ได้? <span class="gloss">(Why can an artery dilate and constrict but not perform peristalsis? A it has nothing like a myenteric plexus, B it has only longitudinal muscle, C it has only circular muscle)</span> <span class="src">AC68</span>
+        <div class="opts"><span>A. ไม่มีโครงสร้าง analog กับ myenteric plexus</span><span>B. มีแต่ longitudinal muscle</span><span>C. มีแต่ circular muscle</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> The upper third of the esophagus is striated (p. 6); the sphincters named here are smooth.</p>
+    <p><b>2. E</b> The UES and the external anal sphincter are striated, under somatic nerves (p. 6).</p>
+    <p><b>3. A</b> Peristalsis needs the myenteric plexus to coordinate it (p. 7, 20).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI motility · Topic 2 of 16</span><span><b>Pages 8–11</b> · p. 3</span></div>
+  <h1>The enteric nervous system and its transmitters</h1>
+  <div class="slides">
+    <figure class="slide" data-page="8"><img src="11-gi-motility-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="11-gi-motility-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="11-gi-motility-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="11-gi-motility-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The second brain <small>p. 8–9</small></h2>
+      <ul>
+        <li>Over <span class="k">100 million</span> neurons in microcircuits that can work without the CNS.</li>
+        <li>Talks with the CNS <span class="k">continuously</span> in both directions; receives vagal, pelvic and sympathetic input.</li>
+      </ul>
+      <h2>Transmitters <small>p. 10</small></h2>
+      <ul>
+        <li>Contract: <span class="k">acetylcholine</span>, substance P.</li>
+        <li>Relax: VIP and <span class="k">nitric oxide</span>; GRP releases gastrin.</li>
+      </ul>
+      <h2>Which layer does what <small>p. 11</small></h2>
+      <ul>
+        <li>Interstitial cells of Cajal generate slow waves and pass them to the muscle.</li>
+        <li>Circular muscle contraction narrows the segment; <span class="k">longitudinal</span> muscle contraction shortens it.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ฮอร์โมนใดส่งผลให้ LES คลายตัว? <span class="gloss">(Which mediator relaxes the LES?)</span> <span class="src">AC68 · AC70</span>
+        <div class="opts"><span>A. Motilin</span><span>B. Secretin</span><span>C. Somatostatin</span><span>D. CCK</span><span>E. VIP</span></div></li>
+      <li>Which of the following does not increase gastrointestinal motility <span class="src">AC75</span>
+        <div class="opts"><span>A. Acetylcholine</span><span>B. Norepinephrine</span></div></li>
+      <li>What happens to a segment when its circular muscle contracts, and when its longitudinal muscle contracts? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> VIP relaxes smooth muscle (p. 10). AC68 offered VIP as A.</p>
+    <p><b>2. B</b> Norepinephrine (sympathetic) hyperpolarizes GI muscle (p. 15); ACh contracts it (p. 10). Only two options were recalled.</p>
+    <p><b>3.</b> Circular: the diameter falls. Longitudinal: the length falls (p. 11).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI motility · Topic 3 of 16</span><span><b>Pages 12–15</b> · p. 4</span></div>
+  <h1>Slow waves and spike potentials</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="11-gi-motility-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="11-gi-motility-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="11-gi-motility-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="11-gi-motility-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Slow waves <small>p. 12–13</small></h2>
+      <ul>
+        <li>Spontaneous oscillations of resting membrane potential from the <span class="k">interstitial cells of Cajal</span>.</li>
+        <li>Not action potentials, so they do not contract muscle by themselves; they set the <span class="k">basic electrical rhythm</span>.</li>
+        <li>Rate: stomach <span class="k">3</span> per minute, duodenum 12, ileum 8–9.</li>
+      </ul>
+      <h2>Spikes <small>p. 14</small></h2>
+      <ul>
+        <li>True action potentials on top of slow waves that cross threshold; they open <span class="k">voltage-dependent</span> Ca<sup>2+</sup> channels and contract the muscle.</li>
+      </ul>
+      <h2>Shifting the baseline <small>p. 15</small></h2>
+      <ul>
+        <li>Depolarizing: stretch, acetylcholine, parasympathetic nerves.</li>
+        <li><span class="k">Hyperpolarizing</span>: norepinephrine, sympathetic nerves.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is incorrect regarding the slow wave of the GI tract? <span class="src">AC77</span>
+        <div class="opts"><span>A. Occurs spontaneously from the interstitial cells of Cajal.</span><span>B. Occurs 3 time per minute in the stomach.</span><span>C. Hyperpolarization can be initiated by sympathetic stimulation.</span><span>D. Defined as changes in resting membrane potential in gastrointestinal smooth muscle.</span><span>E. Every depolarization always follows by muscle contraction.</span></div></li>
+      <li>A 28-year-old healthy woman volunteers for a gastrointestinal physiology study. She undergoes esophageal manometry, gastric emptying scans, and colonic motility testing. During the study, researchers assess different phases of her gut motility, including esophageal movement, gastric and colonic reflexes, and electrical activity in GI smooth muscle. Which of the following statements about gastrointestinal motility is INCORRECT? <span class="src">AC80</span>
+        <div class="opts"><span>A. Contraction of the outer longitudinal muscle layer contributes to shortening of the esophagus during swallowing</span><span>B. Slow waves directly cause smooth muscle contraction throughout the GI tract</span><span>C. Gastrocolic reflex helps evacuate old contents to make room for incoming food</span><span>D. Interstitial cells of Cajal act as pacemakers to initiate slow waves in the GI tract</span><span>E. Myenteric plexus primarily coordinates motor activity such as peristalsis</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> A slow wave contracts muscle only when spikes ride on it past threshold (p. 12, 14).</p>
+    <p><b>2. B</b> Slow waves set the rhythm; spike potentials cause the contraction (p. 12, 14).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI motility · Topic 4 of 16</span><span><b>Pages 16–19</b> · p. 5</span></div>
+  <h1>Contraction, its regulators and its patterns</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="11-gi-motility-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="11-gi-motility-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="11-gi-motility-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="11-gi-motility-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Inside the cell <small>p. 16</small></h2>
+      <ul>
+        <li>Ca<sup>2+</sup> binds calmodulin; Ca<sup>2+</sup>–calmodulin activates <span class="k">⟨myosin light-chain kinase⟩</span>, which phosphorylates myosin and starts contraction.</li>
+        <li>⟨Myosin light-chain phosphatase⟩ removes the phosphate, and the muscle relaxes.</li>
+      </ul>
+      <h2>Regulators <small>p. 17</small></h2>
+      <ul>
+        <li>Excite: ACh, serotonin and substance P raise cell Ca<sup>2+</sup>; CCK and GRP release ACh and substance P.</li>
+        <li>Inhibit: VIP, glucagon, NO and β-agonists raise <span class="k">cAMP or cGMP</span>; somatostatin, neuropeptide Y and α-agonists block transmitter release.</li>
+        <li>Enkephalins and opioids inhibit adenylate cyclase.</li>
+      </ul>
+      <h2>Phasic and tonic <small>p. 18–19</small></h2>
+      <ul>
+        <li>Phasic (contract and relax): esophagus, gastric antrum and small intestine; gives peristalsis and segmentation.</li>
+        <li>Tonic (held): lower esophageal sphincter, orad stomach, <span class="k">ileocecal valve</span> and internal anal sphincter; blocks passage.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>The patient was prescribed Imodium, which acts on the μ-opioid receptors and decreases the activity of the myenteric plexus, to treat diarrhea. Which one is not an effect of this medication? <span class="src">AC77</span>
+        <div class="opts"><span>A. Internal anal sphincter contraction</span><span>B. Hardened stool</span><span>C. Increased mixing of intestinal contents</span><span>D. Prolonged colic</span></div></li>
+      <li>Which enzyme does Ca2+–calmodulin activate to start smooth muscle contraction? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Less myenteric activity means weaker segmentation, so mixing falls (p. 7, 17); slower transit hardens stool.</p>
+    <p><b>2.</b> Myosin light-chain kinase (p. 16).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI motility · Topic 5 of 16</span><span><b>Pages 20–23</b> · p. 6</span></div>
+  <h1>The peristaltic reflex and extrinsic nerves</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="11-gi-motility-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="11-gi-motility-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="11-gi-motility-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="11-gi-motility-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two segments <small>p. 20</small></h2>
+      <ul>
+        <li>Behind the bolus (contracting segment): circular muscle contracts while longitudinal muscle <span class="k">relaxes</span>.</li>
+        <li>Ahead of it (receiving segment): the reverse; the trigger is raised <span class="k">intraluminal pressure</span>.</li>
+      </ul>
+      <h2>Extrinsic control <small>p. 21–23</small></h2>
+      <ul>
+        <li>The dorsal vagal complex acts through the <span class="k">vagus</span> on stomach, intestine, pancreas and gallbladder.</li>
+        <li>Parasympathetic: vagal fibres to the upper tract, pelvic nerves to the distal colon; sympathetic: through prevertebral ganglia.</li>
+        <li>The ENS also answers stretch and hormones directly.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In the receiving segment ahead of a bolus, what do the circular and longitudinal layers do? <span class="src">Check</span></li>
+      <li>Which nerves carry parasympathetic supply to the distal colon? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Circular muscle relaxes; longitudinal muscle contracts (p. 20).</p>
+    <p><b>2.</b> The pelvic nerves (p. 22).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI motility · Topic 6 of 16</span><span><b>Pages 24–25</b> · p. 7</span></div>
+  <h1>Three levels of GI reflex</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="11-gi-motility-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="11-gi-motility-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Levels <small>p. 24–25</small></h2>
+      <ul>
+        <li>ENS level, inside the wall: local secretion and <span class="k">contraction</span>.</li>
+        <li>ANS level, through <span class="k">prevertebral</span> sympathetic ganglia: gastrocolic, enterogastric and colonoileal reflexes.</li>
+        <li>CNS level, through brain or spinal cord: swallowing and <span class="k">defecation</span> reflexes.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>อึหลังจากกินข้าวเช้า (gastrocolic reflex) เป็น level ไหน <span class="gloss">(At what level is the urge to defecate after breakfast (gastrocolic reflex)?)</span> <span class="src">AC78</span>
+        <div class="opts"><span>A. Vagus nerve</span><span>B. Spinal cord</span><span>C. Brainstem</span><span>D. Cerebrum</span><span>E. Greater splanchnic nerve</span></div></li>
+      <li>Which of the following reflexes is involved in defecation? <span class="src">AC71 · AC79</span>
+        <div class="opts"><span>A. Cremasteric reflex</span><span>B. Ilioinguinal reflex</span><span>C. Gastrocolic reflex</span><span>D. Anal reflex</span><span>E. Patellar reflex</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Peer key, marked unsure. Recall note: the slide puts the gastrocolic reflex at ANS level through prevertebral sympathetic ganglia (p. 24), which points to E.</p>
+    <p><b>2. C</b> Food in the stomach triggers colonic mass movements (p. 24, 60). AC71 asked which reflex follows a meal.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI motility · Topic 7 of 16</span><span><b>Pages 27–30</b> · p. 8</span></div>
+  <h1>Chewing and swallowing</h1>
+  <div class="slides">
+    <figure class="slide" data-page="27"><img src="11-gi-motility-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="11-gi-motility-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="11-gi-motility-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="11-gi-motility-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Chewing <small>p. 27</small></h2>
+      <ul>
+        <li>Mixes food with saliva to <span class="k">lubricate</span> it and shrinks particles to start digestion.</li>
+      </ul>
+      <h2>Control <small>p. 28–29</small></h2>
+      <ul>
+        <li>The swallowing centre in the <span class="k">medulla</span> gets glossopharyngeal and vagal afferents.</li>
+        <li>Somatic nerves drive the striated upper esophagus; autonomic nerves act on the smooth lower part, directly or through the ENS.</li>
+      </ul>
+      <h2>Three phases <small>p. 30</small></h2>
+      <ul>
+        <li>Oral (<span class="k">voluntary</span>): lips close, breathing stops, the tongue pushes the bolus back.</li>
+        <li>Pharyngeal: soft palate rises, epiglottis tips back, larynx and vocal folds close, the <span class="k">UES opens</span>.</li>
+        <li>Esophageal: peristalsis carries the bolus to the stomach; the last two phases are involuntary.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which one is incorrect regarding mechanism of swallowing? <span class="src">AC76</span>
+        <div class="opts"><span>A. Accommodation of vocal cord to close</span><span>B. Laryngeal elevation to close larynx</span><span>C. Soft palate close nasopharynx</span><span>D. Contraction of upper esophageal sphincter</span></div></li>
+      <li>A female patient presents with complaints of chest pain and a feeling of food stuck in the back of her throat 2-3 minutes following ingestion. Which of the following phases of swallowing is most probably defective in this case? <span class="src">AC77</span>
+        <div class="opts"><span>A. Oral phase</span><span>B. Pharyngeal phase</span><span>C. Esophageal phase</span><span>D. Oral and pharyngeal phase</span><span>E. Pharyngeal and esophageal phase</span></div></li>
+      <li>A 45-year-old patient presented with complaints of difficulty swallowing, regurgitation of undigested food, and a sensation of food stuck in the chest. Barium swallow radiography Revealed dilated esophagus with a bird’s beak appearance. Which component of deglutition Is most affected in this patient <span class="src">AC78</span>
+        <div class="opts"><span>A. Esophageal phase</span><span>B. Laryngeal phase</span><span>C. Oral phase</span><span>D. Pharyngeal phase</span><span>E. Gastric phase</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> The UES relaxes in the pharyngeal phase to let the bolus in (p. 29–30).</p>
+    <p><b>2. B</b> Food held in the throat means the bolus never left the oropharynx (p. 30).</p>
+    <p><b>3. A</b> A bird's beak means achalasia, a failure of the esophageal phase (p. 30, 38).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI motility · Topic 8 of 16</span><span><b>Pages 32–35</b> · p. 9</span></div>
+  <h1>Esophageal sphincters and manometry</h1>
+  <div class="slides">
+    <figure class="slide" data-page="32"><img src="11-gi-motility-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="11-gi-motility-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="11-gi-motility-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="11-gi-motility-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two sphincters <small>p. 32–33</small></h2>
+      <ul>
+        <li>The esophagus propels swallowed food to the stomach.</li>
+        <li>Upper sphincter: keeps <span class="k">air</span> out of the esophagus and stops regurgitation.</li>
+        <li>Lower sphincter: keeps <span class="k">gastric acid</span> out of the esophagus and stops regurgitation.</li>
+      </ul>
+      <h2>Pressure tracings <small>p. 34–35</small></h2>
+      <ul>
+        <li>A water swallow sends a pressure wave down the esophageal body.</li>
+        <li>Both sphincters <span class="k">relax</span> at the swallow; high-resolution manometry shows the UES, a transition zone and EGJ relaxation.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ผู้ป่วยชายไทยอายุ 25 ปี มาพบแพทย์ด้วยอาการปวดแสบร้อนบริเวณใต้ลิ้นปี่ เป็นมากเวลานอนราบและกินอาหารมื้อใหญ่ ผู้ป่วยมีอาการผิดปกติอย่างไร? <span class="gloss">(A 25-year-old man has burning epigastric pain, worse lying down and after big meals. What is abnormal?)</span> <span class="src">AC68</span>
+        <div class="opts"><span>A. Decreased gastric emptying</span><span>B. UES tetanic contraction</span><span>C. LES tetanic contraction</span><span>D. UES relaxation</span><span>E. LES relaxation</span></div></li>
+      <li>What does the upper esophageal sphincter keep out of the esophagus? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> An inappropriately relaxed LES lets acid reflux (p. 32, 37).</p>
+    <p><b>2.</b> Air, and it stops regurgitation (p. 32).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI motility · Topic 9 of 16</span><span><b>Pages 36–38</b> · p. 10</span></div>
+  <h1>Peristalsis, GERD and achalasia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="36"><img src="11-gi-motility-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="11-gi-motility-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+    <figure class="slide" data-page="38"><img src="11-gi-motility-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two kinds of peristalsis <small>p. 36</small></h2>
+      <ul>
+        <li>Primary: started by the swallow; a high-pressure zone behind the bolus moves down, helped by <span class="k">gravity</span>.</li>
+        <li>Secondary: started by <span class="k">distention</span>, it clears food left behind.</li>
+      </ul>
+      <h2>Reflux <small>p. 37</small></h2>
+      <ul>
+        <li>In GERD the lower sphincter opens and acid refluxes into the esophagus.</li>
+      </ul>
+      <h2>Achalasia <small>p. 38</small></h2>
+      <ul>
+        <li>The lower sphincter <span class="k">fails to relax</span> and the body has no peristalsis, so the esophagus dilates.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following stimulates primary peristalsis of esophagus? <span class="src">AC68 · AC72 · AC73 · AC75</span>
+        <div class="opts"><span>A. Chewing</span><span>B. Swallowing</span><span>C. Primary peristalsis</span><span>D. Esophageal distention</span><span>E. Esophageal electrical Pacemaker</span></div></li>
+      <li>Which of the following causes the secondary peristalsis? <span class="src">AC76</span>
+        <div class="opts"><span>A. Swallowing</span><span>B. Relaxation of the lower esophageal sphincter</span><span>C. Esophageal distention</span><span>D. Contraction of the upper esophageal sphincter</span><span>E. Regurgitation of the food from the stomach</span></div></li>
+      <li>A 30-year-old woman complains of dysphagia and recurrent vomiting after meal. Barium swallowing. Investigation shows dilated esophagus with tapering of inferior portion. What is the most possible diagnosis? <span class="src">AC70 · AC72</span>
+        <div class="opts"><span>A. Achalasia</span><span>B. Myopathy</span><span>C. Neuropathy</span><span>D. Scleroderma</span><span>E. Gastroesophageal reflux disease</span></div></li>
+      <li>Achalasia เกิดจากความผิดปกติแบบไหน? <span class="gloss">(What abnormality causes achalasia? A LES pressure above normal, B LES pressure below normal, C UES pressure above normal, D both normal)</span> <span class="src">AC71</span>
+        <div class="opts"><span>A. lower esophageal sphincter pressure สูงกว่าปกติ</span><span>B. lower esophageal sphincter pressure ต่ำกว่าปกติ</span><span>C. upper esophageal sphincter pressure สูงกว่าปกติ</span><span>D. upper and lower esophageal sphincter pressure ปกติ</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S4E13 “No More Mr. Nice Guy” (Chagas disease): House suspects an emergency room patient, Jeff, has a bigger problem than the E.R. diagnosed, because he is too nice.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> The swallow starts primary peristalsis (p. 36). AC75 recalled it as primary swallowing, key B.</p>
+    <p><b>2. C</b> Distention by leftover food starts secondary peristalsis (p. 36). AC76 also asked what clears a large bolus: secondary peristalsis.</p>
+    <p><b>3. A</b> Dilated esophagus with a tapered lower end (bird's beak) is achalasia (p. 38).</p>
+    <p><b>4. A</b> The LES fails to relax and stays at high pressure (p. 38). Recall note: the options were recalled as four; the scan was garbled.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI motility · Topic 10 of 16</span><span><b>Pages 40–43</b> · p. 11</span></div>
+  <h1>The stomach as reservoir and mixer</h1>
+  <div class="slides">
+    <figure class="slide" data-page="40"><img src="11-gi-motility-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="11-gi-motility-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="11-gi-motility-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="11-gi-motility-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two regions <small>p. 40</small></h2>
+      <ul>
+        <li>Orad stomach (fundus and upper body): secretion and storage. Caudad stomach (antrum): mixing and grinding.</li>
+      </ul>
+      <h2>Receptive relaxation <small>p. 41</small></h2>
+      <ul>
+        <li>The orad stomach relaxes to hold the meal, by a <span class="k">vagovagal</span> reflex started by distention; CCK increases its distensibility.</li>
+        <li>Gastric restriction for obesity removes this reservoir.</li>
+      </ul>
+      <h2>Mixing <small>p. 42</small></h2>
+      <ul>
+        <li>Antral contractions close the distal antrum and throw food back (<span class="k">retropulsion</span>), making chyme.</li>
+        <li>Vagal stimulation increases contractions; <span class="k">sympathetic</span> stimulation decreases them.</li>
+      </ul>
+      <h2>Hunger contractions <small>p. 43</small></h2>
+      <ul>
+        <li>Strong, sometimes tetanic for 2–3 minutes, after hours of fasting; greater when blood sugar is <span class="k">low</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Ham is a competitive eater. In every competition before he starts eating, he usually drinks massive amounts of water in order to extend his stomach. This action aims to initiate which physiological response? <span class="src">AC77</span>
+        <div class="opts"><span>A. Migrating motor complex</span><span>B. Mass movement</span><span>C. Vagovagal reflex</span><span>D. Gastrocolic reflex</span><span>E. Haustrations</span></div></li>
+      <li>ข้อใดทำให้ receptive relaxation เสีย? <span class="gloss">(What abolishes receptive relaxation?)</span> <span class="src">AC71</span>
+        <div class="opts"><span>A. vagotomy</span><span>B. sympathectomy</span><span>C. food distension</span><span>D. secretin</span><span>E. gastrin</span></div></li>
+      <li>A 62-year-old man with gastric cancer is scheduled for partial gastrectomy, involving the removal of the fundus of the stomach. Postoperatively, the surgical team anticipates possible disruption of specific gastric functions related to the removed portion. Which of the following functions is most likely to be affected by this surgery? <span class="src">AC80</span>
+        <div class="opts"><span>A. Receptive relaxation</span><span>B. Gastrocolic reflex</span><span>C. Vasovagal reflex</span><span>D. Migrating motor complex (MMC)</span><span>E. Gastrin secretion from G-cells</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Distention triggers the vagovagal reflex of receptive relaxation (p. 41).</p>
+    <p><b>2. A</b> Receptive relaxation runs through the vagus (p. 41). AC71 asked it twice.</p>
+    <p><b>3. A</b> The fundus is the reservoir that relaxes for a meal (p. 40–41).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI motility · Topic 11 of 16</span><span><b>Pages 44–47</b> · p. 12</span></div>
+  <h1>Gastric emptying, gastroparesis and the MMC</h1>
+  <div class="slides">
+    <figure class="slide" data-page="44"><img src="11-gi-motility-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="11-gi-motility-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="11-gi-motility-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="11-gi-motility-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Emptying <small>p. 44</small></h2>
+      <ul>
+        <li>The <span class="k">pyloric pump</span>: strong antral peristalsis forces chyme into the duodenum.</li>
+        <li>Slowed by fat, carbohydrate, CCK and <span class="k">acid</span> in the duodenum; sped by stomach stretch and gastrin.</li>
+      </ul>
+      <h2>Gastroparesis <small>p. 45</small></h2>
+      <ul>
+        <li>Causes: vagotomy after surgery, <span class="k">diabetes</span>, neurologic disease.</li>
+      </ul>
+      <h2>Migrating motor complex <small>p. 46–47</small></h2>
+      <ul>
+        <li>Every <span class="k">90</span> minutes during fasting, from antrum or duodenum to the terminal ileum.</li>
+        <li>Driven by <span class="k">motilin</span>, released in cycles and stopped by eating; it sweeps residue on as a housekeeper.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 58-year-old with delayed gastric emptying time ควรกินอะไรให้กระตุ้น gastric emptying time? <span class="gloss">(What should a 58-year-old with delayed gastric emptying eat to speed it?)</span> <span class="src">AC78</span>
+        <div class="opts"><span>A. Whole grain with dried berry low-fat yogurt</span><span>B. Oat and porridge</span><span>C. Hainanese chicken rice</span><span>D. Coconut milk green curry</span><span>E. Grilled salmon steak</span></div></li>
+      <li>Which of the following processes is inhibited during meals? <span class="src">AC77</span>
+        <div class="opts"><span>A. Mass movement</span><span>B. Gastrocolic reflex</span><span>C. Receptive relaxation</span><span>D. Gallbladder contraction</span><span>E. Migrating motor complex</span></div></li>
+      <li>MMC เริ่มและจบที่ใด? <span class="gloss">(Where does the MMC start and end?)</span> <span class="src">AC70</span>
+        <div class="opts"><span>A. Esophagus - large intestine</span><span>B. Stomach - large intestine</span><span>C. Small intestine - large intestine</span><span>D. Esophagus - small intestine ส่วนปลาย</span><span>E. Stomach - small intestine ส่วนปลาย</span></div></li>
+      <li>MMC ข้อไหนผิด <span class="gloss">(Which is wrong about the MMC? A occurs along the whole GI tract, B stops once food arrives, C occurs in the interdigestive phase, D driven by motilin, E housekeeper contraction)</span> <span class="src">AC75</span>
+        <div class="opts"><span>A. เกิดทั้ง GI tract</span><span>B. หยุดหลังจากอาหารเข้ามา</span><span>C. เกิดใน interdigestive phase</span><span>D. กระตุ้นโดย motilin</span><span>E. Housekeeper contraction</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Fat and carbohydrate slow emptying (p. 44); lean protein does not, and it releases gastrin.</p>
+    <p><b>2. E</b> Eating stops motilin release and the MMC (p. 46).</p>
+    <p><b>3. E</b> From the antrum (or duodenum) to the terminal ileum (p. 46).</p>
+    <p><b>4. A</b> It runs from the antrum to the terminal ileum, not the whole tract (p. 46). AC76 asked a similar item: food stops the MMC.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI motility · Topic 12 of 16</span><span><b>Pages 49–52</b> · p. 13</span></div>
+  <h1>Nausea and vomiting</h1>
+  <div class="slides">
+    <figure class="slide" data-page="49"><img src="11-gi-motility-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+    <figure class="slide" data-page="50"><img src="11-gi-motility-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="11-gi-motility-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="11-gi-motility-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The act <small>p. 49</small></h2>
+      <ul>
+        <li>Retrograde contractions bring gut contents up.</li>
+        <li>Inspiratory and abdominal muscles contract, raising intrathoracic and <span class="k">intra-abdominal</span> pressure.</li>
+        <li>The cardia herniates above the diaphragm and the larynx rises.</li>
+      </ul>
+      <h2>Inputs <small>p. 50–52</small></h2>
+      <ul>
+        <li>The <span class="k">chemoreceptor trigger zone</span> in the area postrema senses blood-borne drugs, opiates and chemotherapy, and hormones of pregnancy.</li>
+        <li>Vagal afferents from irritated gut, glossopharyngeal input from the pharynx, and the <span class="k">labyrinth</span> (motion) feed the vomiting centre.</li>
+      </ul>
+      <h2>Outputs <small>p. 51</small></h2>
+      <ul>
+        <li>Cranial nerves V, VII, IX, X and XII to the upper tract; vagal and sympathetic nerves to the lower tract; spinal nerves to the diaphragm and abdominal wall.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following causes vomiting through area postrema? <span class="src">AC77</span>
+        <div class="opts"><span>A. Pain</span><span>B. Motion</span><span>C. Gastric irritation</span><span>D. Opioid medication</span><span>E. Pharyngeal stimulation</span></div></li>
+      <li>Area of prostema กระตุ้นจากอะไร <span class="gloss">(What stimulates the area postrema?)</span> <span class="src">AC78</span>
+        <div class="opts"><span>A. Toxin in bloodstream</span><span>B. Body imbalance</span><span>C. Posterior pharyngeal reflex</span><span>D. Gastric irritation</span><span>E. Psychological stimulation</span></div></li>
+      <li>Syrup of ipecac was once commonly used to induce vomiting in cases of poisoning in children. After administration of the drug, which area of the PNS primarily receives the signal to trigger the vomiting reflex? <span class="src">AC79</span>
+        <div class="opts"><span>A. Area postrema</span><span>B. Nucleus tractus solitarius</span><span>C. Celiac ganglion</span><span>D. Medulla oblongata</span><span>E. Nodose ganglion</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S9E6 “Second Opinion” (cyclic vomiting syndrome): a patient dubbed Santa Claus keeps vomiting and turns out to have been misdiagnosed.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Opioids act on the chemoreceptor trigger zone in the area postrema (p. 50, 52); motion acts through the labyrinth.</p>
+    <p><b>2. A</b> The area postrema samples blood for toxins and drugs (p. 52).</p>
+    <p><b>3. E</b> Ipecac irritates the gastric mucosa; the vagal afferents' sensory ganglion (nodose) is the PNS site (p. 52). Peer key; A is the CNS site.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI motility · Topic 13 of 16</span><span><b>Pages 54–57</b> · p. 14</span></div>
+  <h1>Small intestinal motility</h1>
+  <div class="slides">
+    <figure class="slide" data-page="54"><img src="11-gi-motility-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+    <figure class="slide" data-page="55"><img src="11-gi-motility-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="11-gi-motility-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+    <figure class="slide" data-page="57"><img src="11-gi-motility-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Jobs <small>p. 54</small></h2>
+      <ul>
+        <li>Mixes nutrients with enzymes, exposes them to the mucosa and passes the rest to the colon.</li>
+      </ul>
+      <h2>Segmentation <small>p. 55</small></h2>
+      <ul>
+        <li>A ring contracts and pushes chyme both ways, then relaxes; mixing with no net <span class="k">forward</span> movement.</li>
+      </ul>
+      <h2>Peristalsis <small>p. 56–57</small></h2>
+      <ul>
+        <li>Contraction behind the bolus with relaxation ahead of it, coordinated by the <span class="k">enteric nervous system</span>.</li>
+        <li>Excitatory neurons release ACh and substance P; inhibitory neurons release <span class="k">VIP</span> and NO.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 30-year-old man with no significant medical history participates in a study of gastrointestinal motility. Researchers assess different motor patterns of his GI tract during fasting, after meals, and at the time of defecation. Manometry and imaging confirm normal patterns of peristalsis, segmentation, the migrating motor complex (MMC), and defecation reflexes. Which of the following statements is most accurate regarding these physiological motor patterns? <span class="src">AC80</span>
+        <div class="opts"><span>A. Segmentation contractions primarily function to propel chyme forward through the intestines</span><span>B. Migrating motor complex is triggered by rectal distention and leads to mass peristalsis</span><span>C. Defecation reflex is controlled entirely by voluntary skeletal muscle activity</span><span>D. Peristalsis involves coordinated contraction and relaxation of smooth muscle to propel contents</span><span>E. MMC is sustained after meals to enhance nutrient mixing and absorption</span></div></li>
+      <li>Which transmitters do the inhibitory motor neurons of the peristaltic reflex release? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Peristalsis pairs contraction behind with relaxation ahead (p. 56); segmentation mixes (p. 55).</p>
+    <p><b>2.</b> VIP and nitric oxide (p. 57).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI motility · Topic 14 of 16</span><span><b>Pages 59–60</b> · p. 15</span></div>
+  <h1>Colonic motility</h1>
+  <div class="slides">
+    <figure class="slide" data-page="59"><img src="11-gi-motility-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+    <figure class="slide" data-page="60"><img src="11-gi-motility-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Jobs and movements <small>p. 59</small></h2>
+      <ul>
+        <li>Absorbs water and electrolytes to form solid feces, then stores them.</li>
+        <li>Mixing: <span class="k">haustrations</span>; propulsion: mass movements.</li>
+      </ul>
+      <h2>Mass movements <small>p. 60</small></h2>
+      <ul>
+        <li>Cecum and proximal colon absorb; the distal colon stores.</li>
+        <li>Mass movements occur <span class="k">1 to 3</span> times a day, carrying contents from the transverse to the sigmoid colon.</li>
+        <li>Most likely in the first hour after <span class="k">breakfast</span>, lasting 10–30 minutes, helped by the gastrocolic and duodenocolic reflexes.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which one is responsible for feeling the urge to pass stool following breakfast? <span class="src">AC72 · AC73 · AC77</span>
+        <div class="opts"><span>A. Haustration</span><span>B. Gastric emptying</span><span>C. Mass movements</span><span>D. Migrating motor complex</span><span>E. Segmentation contractions</span></div></li>
+      <li>Which colonic movement mixes contents, and which propels them? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Mass movements after breakfast fill the rectum (p. 60). AC72 and AC73 asked it as a big meal.</p>
+    <p><b>2.</b> Haustrations mix; mass movements propel (p. 59).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI motility · Topic 15 of 16</span><span><b>Pages 62–64</b> · p. 16</span></div>
+  <h1>Defecation and constipation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="62"><img src="11-gi-motility-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure>
+    <figure class="slide" data-page="63"><img src="11-gi-motility-slides/063.jpg" alt=""><figcaption>p. 63</figcaption></figure>
+    <figure class="slide" data-page="64"><img src="11-gi-motility-slides/064.jpg" alt=""><figcaption>p. 64</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Defecation <small>p. 62–63</small></h2>
+      <ul>
+        <li>A filling rectum contracts and the <span class="k">internal anal sphincter</span> relaxes.</li>
+        <li>The external anal sphincter contracts until defecation is convenient.</li>
+        <li>Anorectal angle: about 90° at rest, 70° with a squeeze, <span class="k">110–130</span>° during defecation.</li>
+      </ul>
+      <h2>Chronic constipation <small>p. 64</small></h2>
+      <ul>
+        <li>Two kinds: <span class="k">slow transit</span> constipation and rectal evacuation disorder.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>During defecation, which of the following does not occur? <span class="src">AC79</span>
+        <div class="opts"><span>A. Rectus abdominis contracts</span><span>B. Sigmoid colon smooth muscle contracts</span><span>C. Rectal muscle contracts</span><span>D. Puborectalis muscle contracts</span><span>E. Internal anal sphincter relaxes</span></div></li>
+      <li>The distention of rectum cause the relaxation of which structure? <span class="src">AC71</span>
+        <div class="opts"><span>A. Stomach</span><span>B. Transverse colon</span><span>C. Sigmoid colon</span><span>D. Internal anal sphincter</span><span>E. External anal sphincter</span></div></li>
+      <li>New born baby not passing meconium for 48 hours. He was in distress, so the doctor performed a per rectal examination. Meconium was found in the rectum. What might be the cause of the baby not being able to defecate in the large intestine? <span class="src">AC78</span>
+        <div class="opts"><span>A. Aganglionic enteric nervous system at distal colon</span><span>B. Tetanus of internal anal sphincter</span><span>C. Rectal muscle atrophy</span><span>D. Abnormal development of rectal muscularis mucosae</span><span>E. Immune cell infiltration in submucosa of distal colon</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S4E7 “The Uncertainty Principle” (Hirschsprung's disease): when Wyatt is found to have Hirschsprung's disease, Park questions it, since only babies and young children get it.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> The puborectalis relaxes so the anorectal angle opens to 110–130° (p. 63).</p>
+    <p><b>2. D</b> Rectal distention relaxes the internal anal sphincter (p. 63). AC78 asked the balloon test: the same reflex.</p>
+    <p><b>3. A</b> Without enteric ganglia the distal colon cannot relax or propel (p. 7, 56); this is Hirschsprung disease.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI motility · Topic 16 of 16</span><span><b>Pages 66–67</b> · p. 17</span></div>
+  <h1>Gallbladder and sphincter of Oddi</h1>
+  <div class="slides">
+    <figure class="slide" data-page="66"><img src="11-gi-motility-slides/066.jpg" alt=""><figcaption>p. 66</figcaption></figure>
+    <figure class="slide" data-page="67"><img src="11-gi-motility-slides/067.jpg" alt=""><figcaption>p. 67</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>After a meal <small>p. 66–67</small></h2>
+      <ul>
+        <li>Gallbladder contraction coincides with gastric emptying; a meal in the duodenum releases CCK.</li>
+        <li>CCK in the blood binds <span class="k">CCK-A</span> receptors on gallbladder muscle, which contracts.</li>
+        <li>CCK also starts a vagovagal reflex: ACh contracts the gallbladder.</li>
+        <li>The same reflex releases NO and VIP, which <span class="k">relax</span> the sphincter of Oddi.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient total parenteral nutrition undergoes ultrasounography. Gallstones are found. What is the cause of gallstone in this patient? <span class="src">AC81</span>
+        <div class="opts"><span>A. Gallbladder immobility</span><span>B. Inadequate cholesterol consumption</span><span>C. Complications from complete gastrectomy</span></div></li>
+      <li>Name the three routes by which CCK empties the gallbladder. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> No food in the duodenum means no CCK, so the gallbladder does not contract and bile stagnates (p. 66). No official key.</p>
+    <p><b>2.</b> CCK-A receptors on gallbladder muscle; a vagovagal reflex releasing ACh; a vagovagal reflex releasing NO and VIP at the sphincter of Oddi (p. 66).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI motility · Summary 1 of 2</span><span><b>Pages 4–38</b> · p. 18</span></div>
+  <h1>Summary 1: control, swallowing and the esophagus</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Control <small>p. 4–25</small></h2>
+      <ul>
+        <li>Slow waves from the interstitial cells of Cajal set the rhythm; <span class="k">spike potentials</span> contract the muscle.</li>
+        <li>Contract: ACh, substance P; relax: VIP, NO; sympathetic hyperpolarizes.</li>
+        <li>Reflexes run at ENS, ANS and CNS levels.</li>
+      </ul>
+      <h2>Swallowing and esophagus <small>p. 27–38</small></h2>
+      <ul>
+        <li>Oral phase voluntary; pharyngeal and esophageal phases <span class="k">involuntary</span>.</li>
+        <li>Primary peristalsis follows the swallow; secondary follows <span class="k">distention</span>.</li>
+        <li>GERD: an open LES; achalasia: an LES that fails to relax and no peristalsis.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which cells make slow waves, and what makes the muscle actually contract? <span class="src">Check</span></li>
+      <li>Think: Why does food stuck in the throat point to the pharyngeal phase, not the esophageal phase? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Interstitial cells of Cajal; spike potentials opening voltage-dependent Ca<sup>2+</sup> channels (p. 12, 14).</p>
+    <p><b>2.</b> The bolus never entered the esophagus, so the failure came before esophageal peristalsis (p. 30).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>GI motility · Summary 2 of 2</span><span><b>Pages 40–67</b> · p. 19</span></div>
+  <h1>Summary 2: stomach, intestines, colon and gallbladder</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Stomach <small>p. 40–47</small></h2>
+      <ul>
+        <li>Receptive relaxation is <span class="k">vagovagal</span>; the antrum mixes by retropulsion.</li>
+        <li>Fat, carbohydrate, CCK and duodenal acid slow emptying; the MMC runs every 90 minutes while fasting, driven by motilin.</li>
+      </ul>
+      <h2>Vomiting and intestine <small>p. 49–57</small></h2>
+      <ul>
+        <li>Blood-borne drugs act on the <span class="k">area postrema</span>; segmentation mixes, peristalsis propels.</li>
+      </ul>
+      <h2>Colon, rectum and gallbladder <small>p. 59–67</small></h2>
+      <ul>
+        <li>Mass movements follow breakfast; rectal distention relaxes the internal anal sphincter.</li>
+        <li>CCK contracts the gallbladder; NO and VIP relax the <span class="k">sphincter of Oddi</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which hormone drives the MMC, and what stops it? <span class="src">Check</span></li>
+      <li>Think: Why does losing the fundus cause early fullness after meals? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Motilin; eating stops it (p. 46).</p>
+    <p><b>2.</b> The fundus is the reservoir that relaxes to hold a meal (p. 40–41).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

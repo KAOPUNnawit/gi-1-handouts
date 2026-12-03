@@ -1,0 +1,1326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GI hormones · lecture handout</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: #fdf1f2 !important; stroke: #b02234 !important; stroke-width: 1.35px !important }
+.diagram svg .ok :is(.label-container, .label-container path) { fill: #eef7f2 !important; stroke: #1e6f4c !important; stroke-width: 1.25px !important }
+.diagram svg .info :is(.label-container, .label-container path) { fill: #eff4fb !important; stroke: #245694 !important; stroke-width: 1.25px !important }
+.diagram svg .warn :is(.label-container, .label-container path) { fill: #fef7e8 !important; stroke: #a66a09 !important; stroke-width: 1.25px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+.k { font-weight: 700; color: var(--accent); background: var(--accent-soft); background: color-mix(in srgb, var(--accent) 11%, #fff); border-bottom: .85pt solid var(--accent); padding: 0 .45mm; white-space: nowrap }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.15em; margin: 10mm 0 2mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: .7mm 0; font-size: .94em }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35; color: var(--ink) }
+.toc { width: 100%; border-collapse: collapse; margin-top: 4.5mm }
+.toc th, .toc td { text-align: left; padding: 1mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600; width: 9mm }
+.toc td:last-child, .toc th:last-child { text-align: right; width: 14mm }
+.guide { margin-top: auto; padding-top: 2.5mm; border-top: 1pt solid var(--accent) }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; margin: 1mm 0 0; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { color: var(--accent); font-weight: 700; width: 22mm; flex-shrink: 0 }
+.drive { margin-top: 2.8mm; padding: 2mm 2.6mm; border: .6pt solid var(--rule); border-left: 2.2pt solid var(--accent); display: flex; align-items: center; gap: 3.2mm; background: #fff }
+.drive .qr { width: 18mm; height: 18mm; flex-shrink: 0; display: flex; align-items: center; justify-content: center }
+.drive .qr:empty { display: none }
+.drive .qr svg { width: 18mm; height: 18mm; display: block }
+.drive-info { font-size: .8em; line-height: 1.32; min-width: 0 }
+.drive-info b { display: block; color: var(--ink); font-size: 1.02em }
+.drive-info a { display: block; color: var(--accent); text-decoration: none; word-break: break-all; margin: .3mm 0 }
+.drive-info span { color: var(--muted); font-size: .92em }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+</style>
+</head>
+<body data-subject="gi">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3000268 Alimentary System I · Physiology</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>GI hormones</h1>
+  <p class="meta">Maneerat Chayanupatkul, MD. · Department of Physiology, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 10 GI hormones.pdf (55 pages, PDF page numbering used)</p>
+  <p class="meta">20 topics · 48 past-paper items from AC68–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/gi-1-handouts/10-gi-hormones-handout.html"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h3m1 0h2m2 0h2m1 0h4m2 0h2m1 0h1m1 0h7m-37 1h1m5 0h1m1 0h1m1 0h2m1 0h4m1 0h2m2 0h1m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h4m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h1m2 0h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m3 0h1m3 0h3m4 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h1m1 0h2m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h2m4 0h1m1 0h3m4 0h2m1 0h2m-29 1h1m2 0h6m1 0h1m2 0h1m9 0h2m1 0h1m2 0h1m2 0h1m1 0h3m-36 1h1m5 0h2m2 0h2m3 0h3m4 0h2m1 0h2m3 0h2m1 0h2m-36 1h1m3 0h1m1 0h1m1 0h2m2 0h2m1 0h3m1 0h2m2 0h3m1 0h3m2 0h1m3 0h1m-37 1h1m3 0h1m4 0h3m4 0h2m1 0h2m1 0h2m2 0h1m5 0h1m1 0h3m-37 1h2m1 0h1m2 0h1m5 0h1m1 0h2m4 0h1m1 0h3m2 0h2m1 0h2m4 0h1m-36 1h4m3 0h1m1 0h3m1 0h3m1 0h1m1 0h1m2 0h1m2 0h3m3 0h2m1 0h1m-36 1h2m1 0h1m2 0h2m1 0h5m1 0h1m2 0h4m2 0h2m1 0h3m2 0h3m1 0h1m-37 1h1m2 0h1m1 0h1m5 0h1m8 0h1m1 0h1m3 0h2m1 0h1m1 0h1m1 0h3m-36 1h2m3 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h2m1 0h1m4 0h1m3 0h1m-34 1h1m7 0h1m1 0h2m8 0h2m2 0h1m1 0h1m3 0h1m2 0h1m-35 1h1m3 0h1m1 0h1m1 0h3m5 0h4m3 0h1m1 0h6m1 0h3m1 0h1m-37 1h4m1 0h1m2 0h1m1 0h7m1 0h3m4 0h1m1 0h4m5 0h1m-35 1h2m1 0h4m1 0h1m1 0h2m3 0h1m1 0h1m6 0h1m1 0h6m-33 1h2m6 0h1m1 0h2m1 0h2m1 0h3m1 0h3m3 0h1m4 0h1m1 0h1m-34 1h1m2 0h3m3 0h4m1 0h2m4 0h3m2 0h6m1 0h1m1 0h2m-36 1h1m1 0h2m2 0h1m1 0h1m1 0h5m2 0h3m2 0h2m1 0h1m2 0h1m1 0h4m-35 1h1m2 0h1m1 0h2m2 0h4m1 0h1m2 0h1m1 0h2m6 0h2m1 0h2m3 0h2m-37 1h2m3 0h1m1 0h2m3 0h1m5 0h2m1 0h1m1 0h1m1 0h4m2 0h4m-35 1h7m1 0h1m5 0h2m2 0h1m2 0h2m2 0h3m1 0h1m4 0h3m-37 1h1m1 0h2m3 0h2m3 0h3m1 0h1m2 0h1m3 0h1m2 0h2m1 0h1m3 0h3m-36 1h1m1 0h2m1 0h3m3 0h1m1 0h3m3 0h2m1 0h1m1 0h3m1 0h7m1 0h1m-29 1h2m1 0h5m1 0h6m2 0h1m1 0h2m3 0h1m1 0h1m-35 1h7m1 0h1m1 0h1m2 0h1m1 0h5m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m1 0h2m1 0h4m1 0h1m6 0h1m1 0h4m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h2m1 0h1m2 0h2m1 0h1m1 0h7m2 0h2m-37 1h1m1 0h3m1 0h1m1 0h4m1 0h2m2 0h1m2 0h4m1 0h2m1 0h3m2 0h2m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h3m1 0h1m6 0h1m1 0h4m1 0h1m4 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m5 0h4m1 0h2m4 0h1m8 0h5m-37 1h7m1 0h2m6 0h1m2 0h2m1 0h3m3 0h1m1 0h2m1 0h1m2 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1XiE_8BaZB8J7R1h4j9fPtBGT4YKh0kFP"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h4m4 0h1m1 0h2m2 0h1m3 0h1m3 0h7m-37 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h6m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h5m1 0h3m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h3m1 0h4m3 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m2 0h1m2 0h1m3 0h1m3 0h3m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m1 0h3m3 0h3m3 0h1m2 0h2m-29 1h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m-37 1h1m1 0h1m2 0h1m5 0h3m2 0h1m1 0h1m3 0h1m1 0h4m1 0h2m3 0h3m-37 1h2m1 0h4m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m1 0h2m1 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m1 0h2m9 0h2m4 0h2m-34 1h1m2 0h4m1 0h3m1 0h2m2 0h1m2 0h2m3 0h1m3 0h1m1 0h2m1 0h2m1 0h1m-37 1h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h4m1 0h2m1 0h3m2 0h5m1 0h1m1 0h2m-31 1h3m2 0h2m2 0h2m2 0h5m1 0h4m1 0h1m2 0h4m-37 1h2m2 0h1m4 0h1m1 0h4m2 0h1m1 0h2m2 0h2m2 0h7m1 0h2m-37 1h2m1 0h1m2 0h4m7 0h1m1 0h2m7 0h1m1 0h3m-33 1h1m2 0h3m1 0h2m2 0h2m1 0h1m5 0h1m3 0h1m1 0h4m1 0h1m3 0h2m-37 1h2m2 0h3m8 0h1m1 0h1m2 0h1m1 0h3m2 0h7m2 0h1m-37 1h1m2 0h2m4 0h1m1 0h4m3 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-34 1h2m4 0h1m3 0h1m4 0h1m4 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m4 0h2m3 0h1m1 0h1m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m4 0h1m-35 1h3m1 0h7m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m1 0h1m1 0h2m3 0h2m7 0h3m1 0h2m4 0h1m1 0h4m1 0h1m-35 1h7m1 0h3m3 0h4m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-34 1h1m3 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-37 1h2m1 0h1m2 0h2m5 0h1m2 0h1m1 0h8m1 0h3m1 0h1m2 0h1m1 0h1m-33 1h2m3 0h2m4 0h2m5 0h1m1 0h1m4 0h1m3 0h1m-34 1h7m1 0h1m2 0h1m2 0h1m4 0h2m2 0h2m3 0h5m1 0h2m-28 1h2m1 0h2m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m-33 1h7m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m6 0h1m1 0h3m2 0h1m2 0h2m2 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h2m4 0h1m1 0h3m3 0h1m1 0h6m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h3m8 0h1m1 0h1m3 0h2m2 0h1m1 0h1m-35 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h3m2 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m4 0h2m1 0h1m3 0h1m4 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h9m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1"/></svg><span>All GI I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about"><b>How to use this handout:</b> Built for GoodNotes during first-contact lectures. Every page shows the lecturer's own slides whole at the top as your primary source, paired with concise tape-ready bullets, optional AI diagrams, a 5 mm dotted notes margin, tagged past-paper questions, an upside-down answer key, and matching medical drama episodes.</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Enteroendocrine cells and transmitter release modes</td><td>3–5</td><td>2</td></tr>
+    <tr><td>2</td><td>Hormone regulation and structural families</td><td>6–7</td><td>3</td></tr>
+    <tr><td>3</td><td>Gastrin source, receptors, and actions</td><td>9–11</td><td>4</td></tr>
+    <tr><td>4</td><td>Regulation and negative feedback of gastrin</td><td>12–13</td><td>5</td></tr>
+    <tr><td>5</td><td>Zollinger-Ellison syndrome and secretin test</td><td>15–16</td><td>6</td></tr>
+    <tr><td>6</td><td>Helicobacter pylori gastritis and acid patterns</td><td>17–18</td><td>7</td></tr>
+    <tr><td>7</td><td>Cholecystokinin source, receptors, and actions</td><td>20–22</td><td>8</td></tr>
+    <tr><td>8</td><td>CCK secretion, release loop, and biliary pain</td><td>23–24</td><td>9</td></tr>
+    <tr><td>9</td><td>Secretin source, actions, and signaling</td><td>26–28</td><td>10</td></tr>
+    <tr><td>10</td><td>Secretin ductal transport and cystic fibrosis</td><td>29–31</td><td>11</td></tr>
+    <tr><td>11</td><td>Secretin regulation and pancreatic testing</td><td>32–33</td><td>12</td></tr>
+    <tr><td>12</td><td>Vasoactive intestinal peptide source and actions</td><td>35–36</td><td>13</td></tr>
+    <tr><td>13</td><td>VIPoma and pancreatic cholera</td><td>37</td><td>14</td></tr>
+    <tr><td>14</td><td>Somatostatin source and stasis actions</td><td>38–39</td><td>15</td></tr>
+    <tr><td>15</td><td>Clinical applications of somatostatin analogs</td><td>40</td><td>16</td></tr>
+    <tr><td>16</td><td>GIP and the incretin effect</td><td>42–44</td><td>17</td></tr>
+    <tr><td>17</td><td>GLP-1 actions and diabetes therapies</td><td>45–47</td><td>18</td></tr>
+    <tr><td>18</td><td>Motilin, migrating motor complex, and prokinetics</td><td>49–51</td><td>19</td></tr>
+    <tr><td>19</td><td>Guanylin and E. coli enterotoxin</td><td>52</td><td>20</td></tr>
+    <tr><td>20</td><td>Comparing the five essential GI hormones</td><td>53</td><td>21</td></tr>
+    <tr><td></td><td>Summary: mucosal cells and core peptides</td><td>3–40</td><td>22</td></tr>
+    <tr><td></td><td>Summary: incretins and other GI peptides</td><td>42–53</td><td>23</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Highlighted</span></span><span>GoodNotes tape target (cloze in subject color; cover to self-test)</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for arbitrary lists (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary (blue step, green normal, amber trigger, red disease); verify against slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode summary; answers sit upside down at the page foot</span></div>
+    </div>
+  </div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 1 of 20</span><span><b>Pages 3–5</b> · p. 2</span></div>
+  <h1>Enteroendocrine cells and transmitter release modes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="10-gi-hormones-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="10-gi-hormones-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="10-gi-hormones-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Enteroendocrine cells <small>p. 3–4</small></h2>
+      <ul>
+        <li>Hormone-secreting cells in the mucosa of stomach, small intestine, and colon.</li>
+        <li>Single-hormone cells include <span class="k">G cells</span> and <span class="k">S cells</span>.</li>
+        <li>Enterochromaffin cells produce <span class="k">5-HT</span> and hormones; amine- or polypeptide-producing cells are neuroendocrine cells (<span class="k">APUD</span>: Amine Precursor Uptake and Decarboxylase).</li>
+        <li><span class="k">Open-type</span> cells contact the GI lumen via apical receptors and secrete basolaterally (G cell)<br>* whereas <span class="k">closed-type</span> cells have no luminal contact (enterochromaffin-like cell, ECL, secreting <span class="k">histamine</span>).</li>
+      </ul>
+      <h2>Modes of release <small>p. 5</small></h2>
+      <ul>
+        <li><span class="k">Endocrine</span> (into blood): gastrin, secretin, motilin, GIP, GLP, glucagon, insulin, CCK.</li>
+        <li><span class="k">Paracrine</span> (local diffusion to adjacent cells): <span class="k">histamine</span>, somatostatin, CCK.</li>
+        <li><span class="k">Autocrine</span> (acts on secreting cell): growth factors; <span class="k">synaptic</span> (neural): CCK, somatostatin, VIP.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not open-type G cells, which sense luminal nutrients directly; closed-type ECL cells lack luminal contact and respond to neural or paracrine signals.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What are enteroendocrine cells in stomach primarily responsible for? <span class="src">AC78</span>
+        <div class="opts"><span>A. Secreting digestive enzymes</span><span>B. Producing hormones that regulate digestive functions</span><span>C. Absorbing nutrients</span><span>D. Protecting the gastric mucosa</span></div></li>
+      <li>Which GI peptide acts across endocrine, paracrine, and synaptic modes of release? <span class="src">Check</span>
+        <div class="opts"><span>A. Gastrin</span><span>B. Histamine</span><span>C. CCK</span><span>D. VIP</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Enteroendocrine cells are hormone-secreting mucosal cells (p. 3); enzymes come from chief cells and mucus from mucous cells.</p>
+    <p><b>2. C</b> CCK appears in endocrine, paracrine, and synaptic lists (p. 5); gastrin is endocrine only, histamine paracrine, VIP synaptic.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 2 of 20</span><span><b>Pages 6–7</b> · p. 3</span></div>
+  <h1>Hormone regulation and structural families</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="10-gi-hormones-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="10-gi-hormones-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Core framework <small>p. 6</small></h2>
+      <ul>
+        <li>Hormone functions sit at the intersection of <span class="k">source</span>, <span class="k">secretion</span>, and <span class="k">action</span>.</li>
+        <li>Origin and effect link via <span class="k">releasing cell and receptor</span>; origin and output link via releasing and inhibitory factors.</li>
+        <li>Effect and output link through <span class="k">{positive/negative feedback}</span>.</li>
+      </ul>
+      <h2>Three peptide groups <small>p. 7</small></h2>
+      <ul>
+        <li>Classified by similarity in <span class="k">structure and function</span>.</li>
+        <li>First family: <span class="k">gastrin</span> and <span class="k">CCK</span>.</li>
+        <li>Second family: <span class="k">secretin</span>, glucagon, glicentin, <span class="k">VIP</span>, and <span class="k">GIP</span>.</li>
+        <li>Others (fit neither group): <span class="k">motilin</span>, substance P, <span class="k">GRP</span>, and <span class="k">guanylin</span>.</li>
+      </ul>
+      <div class="aid">
+        <p>m.) S-G-G-V-G — Secretin, Glucagon, Glicentin, VIP, GIP share the secretin family (coined).</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which pair of hormones belongs to the gastrin family based on structure and function? <span class="src">Check</span>
+        <div class="opts"><span>A. Gastrin and secretin</span><span>B. Gastrin and CCK</span><span>C. Secretin and VIP</span><span>D. Motilin and guanylin</span></div></li>
+      <li>Which hormone does NOT belong to the secretin family? <span class="src">Check</span>
+        <div class="opts"><span>A. Glucagon</span><span>B. Glicentin</span><span>C. VIP</span><span>D. GIP</span><span>E. Motilin</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Gastrin and CCK form the gastrin family (p. 7); secretin and VIP belong to the secretin family.</p>
+    <p><b>2. E</b> Motilin sits in Others with substance P, GRP, and guanylin (p. 7), whereas glucagon, glicentin, VIP, and GIP share secretin structure.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 3 of 20</span><span><b>Pages 9–11</b> · p. 4</span></div>
+  <h1>Gastrin source, receptors, and actions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="10-gi-hormones-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="10-gi-hormones-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="10-gi-hormones-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Origin and gastric circuit <small>p. 9–10</small></h2>
+      <ul>
+        <li>Secreted by <span class="k">G cells</span> in the <span class="k">gastric antrum</span>, and to a lesser extent in duodenum and pancreas.</li>
+        <li>Binds the <span class="k">CCK-2/gastrin</span> receptor (CCK<sub>B</sub>) on parietal, ECL, and D cells.</li>
+        <li>Parietal cells carry stimulatory <span class="k">M<sub>3</sub></span> (ACh), <span class="k">H<sub>2</sub></span> (histamine), and CCK<sub>B</sub> receptors, plus inhibitory somatostatin receptors.</li>
+        <li>Stomach distention activates vagus and ENS → ACh stimulates parietal and ECL cells<br>* whereas ACh inhibits D cells via M<sub>3</sub>, reducing the somatostatin brake.</li>
+      </ul>
+      <h2>Physiological effects <small>p. 11</small></h2>
+      <ul>
+        <li>Stimulates <span class="k">gastric acid</span> and <span class="k">pepsin</span> secretion, and stimulates <span class="k">gastric motility</span>.</li>
+        <li>Releases <span class="k">ECL histamine</span> → ↑ <span class="k">gastric acid</span>.</li>
+        <li>Stimulates <span class="k">mucosal growth</span> in stomach, small bowel, and colon; induces <span class="k">LES contraction</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Cell ใดมี histamine และ gastrin receptor <span class="gloss">(Which cell has histamine and gastrin receptors?)</span> <span class="src">AC68</span>
+        <div class="opts"><span>A. Parietal cell</span></div></li>
+      <li>A 56-year-old man comes to clinic because of intermittent episodes of severe upper abdominal pain... Laboratory workup suggests Zollinger Ellison syndrome. Which of the following is the most likely location of the hormone that causes the patient’s symptoms? <span class="src">AC76 · AC79</span>
+        <div class="opts"><span>A. G cells of the stomach antrum</span><span>B. I cells of the duodenum</span><span>C. Neurosecretory cell of the posterior pituitary</span><span>D. S cells of the duodenum</span><span>E. D cells of the pancreas</span></div></li>
+      <li>Which of the following receptors, when stimulated, will result in an increase in gastric acid production? <span class="src">AC80</span>
+        <div class="opts"><span>A. H2 receptor</span><span>B. 5-HT receptor</span><span>C. H1 receptor</span><span>D. Somatostatin receptor</span><span>E. CCK2 receptor</span></div></li>
+      <li>60-year-old women; water diarrhea and intermittent vomiting, Diagnosed with Gastric ulcer and ulcers at distal part of duodenum. H pylori not found. Laboratory analysis demonstrated the high level of fasting gastrin. What is primary function of gastrin hormone? <span class="src">AC68–73</span>
+        <div class="opts"><span>A. Increase insulin</span><span>B. Decrease gastric emptying</span><span>C. Decrease pepsinogen secretion</span><span>D. Increase Hydrochloric acid secretion</span><span>E. Increase pancreatic enzyme secretion</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Parietal cells express H<sub>2</sub> (histamine), CCK<sub>B</sub> (gastrin), and M<sub>3</sub> receptors (p. 9). Incomplete recall lists only the keyed option.</p>
+    <p><b>2. A</b> Gastrin comes mainly from antral G cells (p. 10); I cells make CCK, S cells make secretin, D cells make somatostatin.</p>
+    <p><b>3. A</b> Histamine activates parietal H<sub>2</sub> receptors (p. 9). Recall note: CCK2 (E) also raises acid on p. 9; AC80 key marked A.</p>
+    <p><b>4. D</b> Gastrin primarily stimulates gastric HCl and pepsin secretion (p. 11), not decreasing pepsinogen or gastric emptying.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 4 of 20</span><span><b>Pages 12–13</b> · p. 5</span></div>
+  <h1>Regulation and negative feedback of gastrin</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="10-gi-hormones-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="10-gi-hormones-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Stimulators and inhibitors <small>p. 12</small></h2>
+      <ul>
+        <li>Luminal stimulators: peptides, amino acids (<span class="k">phenylalanine</span>, <span class="k">tryptophan</span>), gastric distention, and <span class="k">high gastric pH</span>.</li>
+        <li>Neural stimulator: vagal stimulation via <span class="k">GRP</span> (gastrin-releasing peptide), which <span class="k">cannot be blocked by atropine</span>; blood stimulator is <span class="k">calcium</span>.</li>
+        <li>GI inhibitors: <span class="k">luminal acid</span> ({negative feedback}) and <span class="k">somatostatin</span>.</li>
+        <li>Blood inhibitors: <span class="k">secretin</span>, GIP, VIP, glucagon, and calcitonin.</li>
+      </ul>
+      <h2>H<sup>+</sup> feedback loop <small>p. 13</small></h2>
+      <ul>
+        <li>Luminal H<sup>+</sup> acts directly on G cells and stimulates <span class="k">D cells</span> to release <span class="k">somatostatin</span>, suppressing gastrin.</li>
+        <li>When H<sup>+</sup> secretion falls (<span class="k">pernicious anemia</span>, <span class="k">atrophic gastritis</span>, H<sup>+</sup>-suppressing <span class="k">medications</span>), loss of feedback → <span class="k">elevated gastrin</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following conditions would initiate a negative feedback to gastrin secretion? <span class="src">AC73 · AC77 · AC80</span>
+        <div class="opts"><span>A. Stomach distension</span><span>B. Hypercalcemia</span><span>C. Low gastric pH</span><span>D. High gastric protein content</span><span>E. Decreased serum secretin</span></div></li>
+      <li>Which hormone increases in patient with pernicious anemia? <span class="src">AC70 · AC74</span>
+        <div class="opts"><span>A. Gastrin</span><span>B. Cholecystokinin</span><span>C. Somatostatin</span><span>D. Secretin</span><span>E. Vasoactive Intestinal Peptide</span></div></li>
+      <li>A 55-year-old man... is prescribed a proton pump inhibitor... The patient is diagnosed with oxyntic cell atrophy. Which of the following is increased in this patient? <span class="src">AC76 · AC68–73</span>
+        <div class="opts"><span>A. Gastrin</span><span>B. Pepsinogen</span><span>C. Secretin</span><span>D. Insulin</span><span>E. Motilin</span></div></li>
+      <li>A 45-year-old woman presents with fatigue and mild abdominal discomfort. Endoscopy reveals reduced gastric folds. Laboratory testing is positive for anti-parietal cell antibodies, and her serum gastrin level is 200 pg/mL. What is correct about the gastric pH and gastrin level after performing secretin stimulation test? <span class="src">AC80</span>
+        <div class="opts"><span>A. pH 5 and lower gastrin level</span><span>B. pH 3 and higher gastrin level</span><span>C. pH 2 and higher gastrin level</span><span>D. pH 2 and lower gastrin level</span><span>E. pH 1 and higher gastrin level</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Low gastric pH (H<sup>+</sup>) inhibits G cells directly and via D-cell somatostatin (p. 12–13); distension, Ca<sup>2+</sup>, and protein stimulate gastrin.</p>
+    <p><b>2. A</b> Pernicious anemia lowers acid output, removing H<sup>+</sup> negative feedback so gastrin rises (p. 13). AC74 tested anti-IF antibody with atrophic body.</p>
+    <p><b>3. A</b> Both PPI therapy and oxyntic (parietal) cell atrophy reduce acid and raise gastrin (p. 13); pepsinogen falls with mucosal atrophy.</p>
+    <p><b>4. A</b> Parietal cell loss causes high gastric pH (5), and normal G cells are suppressed by secretin (p. 12–13, 16), unlike gastrinoma.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 5 of 20</span><span><b>Pages 15–16</b> · p. 6</span></div>
+  <h1>Zollinger-Ellison syndrome and secretin test</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="10-gi-hormones-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="10-gi-hormones-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>Evaluating hypergastrinemia with gastric pH and secretin test</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  HG["Elevated serum gastrin"] --> PH["Check gastric pH"]
+  PH -->|"high pH · low acid"| HYPO["Secondary hypergastrinemia<br/>pernicious anemia, atrophic gastritis, PPI"]
+  PH -->|"pH under 2 · high acid"| SEC["Secretin stimulation test"]
+  SEC -->|"gastrin falls"| NORM["Normal G cells<br/>inhibited by secretin"]
+  SEC -->|"abrupt gastrin rise"| ZES["Zollinger-Ellison syndrome<br/>gastrinoma stimulated by secretin"]
+  class PH,SEC info
+  class NORM ok
+  class HYPO warn
+  class ZES dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Clinical picture <small>p. 15</small></h2>
+      <ul>
+        <li>Triad: <span class="k">gastrinoma</span>, <span class="k">hypergastrinemia</span>, and severe <span class="k">peptic ulcer</span> (PU) disease.</li>
+        <li>Most common tumor site is the <span class="k">duodenal wall</span>, followed by the <span class="k">pancreas</span>.</li>
+        <li>Signs and symptoms: refractory or multiple ulcers, ulcers in <span class="k">distal duodenum</span> or <span class="k">jejunum</span>, GERD, diarrhea, <span class="k">steatorrhea</span>, weight loss, and <span class="k">vitamin B12 malabsorption</span>.</li>
+      </ul>
+      <h2>Diagnosis <small>p. 16</small></h2>
+      <ul>
+        <li>Serum gastrin <span class="k">&gt;1000</span> with gastric <span class="k">pH &lt;2</span> strongly suggests ZES.</li>
+        <li>In equivocal cases, normal gastric G cells are inhibited by secretin<br>* whereas <span class="k">gastrinoma</span> cells are <span class="k">stimulated</span>, causing an <span class="k">abrupt gastrin rise</span>.</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Acid excess in ZES inactivates pancreatic lipase (causing steatorrhea) and impairs vitamin B12 uptake. Look for multiple post-bulbar ulcers refractory to standard therapy, and check MEN 1 (parathyroid, pituitary, pancreas).</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 25-year-old woman has recurrent peptic ulcers that are not responsive to normal therapy. She has elevated fasting "hormone X" levels and is diagnosed with a hormone X-secreting tumor in duodenal wall. What is hormon X? <span class="src">AC72</span>
+        <div class="opts"><span>A. Gastrin</span><span>B. Secretin</span><span>C. Somatostatin</span><span>D. CCK</span><span>E. VIP</span></div></li>
+      <li>ชายอายุ 50 ปี มี ulcer ที่ duodenal bulb ระดับ gastrin และ gastric acid สูงมาก สงสัยว่าจะเป็น Zollinger-Ellison syndrome จึงทำ secretin test เมื่อทำ secretin test แล้วระดับของ gastrin และ gastric acid ยังไม่ลดลง เพราะอะไรจึงเป็นเช่นนั้น <span class="gloss">(50-year-old man with suspected ZES undergoes a secretin test; why do gastrin and acid fail to fall?)</span> <span class="src">AC68 · AC68–73</span>
+        <div class="opts"><span>A. Secretin ไปเพิ่ม gastric pepsinogen</span><span>B. Secretin ไม่สามารถลด gastrin ที่สร้างจาก gastrinoma ได้</span></div></li>
+      <li>คนไข้มี 1st, 2nd part of duodenal ulcer ตรวจไม่พบ H.pylori ถามว่า Gastric pH เป็นยังไง แล้ว Secretin stimulation test ให้ผลยังไง gastrin=500 (fasting state) <span class="gloss">(H. pylori-negative 1st/2nd part duodenal ulcer with fasting gastrin 500; expected gastric pH and secretin test?)</span> <span class="src">AC73 · AC74 · AC78</span>
+        <div class="opts"><span>A. Gastric pH = 1, Higher serum gastrin</span><span>B. Gastic pH = 4, Higher serum gastrin</span><span>C. Gastric pH = 1, Lower serum gastrin</span><span>D. Gastric pH = 4, Lower serum gastrin</span><span>E. Gastric pH = 4, Unchanged serum gastrin</span></div></li>
+      <li>A 30-year-old woman with duodenal ulcer has elevated serum gastrin levels that do not decrease upon acidification of gastrin antrum. Which of the following is likely to be depressed? <span class="src">AC71</span>
+        <div class="opts"><span>A. Serum secretin level</span><span>B. Gastric acid secretion</span><span>C. Gastric pepsinogen secretion</span><span>D. Pancreatic bicarbonate secretion</span><span>E. Release of gastrin on antral G cell</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Duodenal wall gastrinoma secretes excess gastrin causing refractory peptic ulcers (p. 15); VIPoma causes watery diarrhea without ulcers.</p>
+    <p><b>2. B</b> Secretin suppresses normal G cells but stimulates gastrinoma cells (p. 16). AC68–73 recalls also asked to name secretin as the injected hormone.</p>
+    <p><b>3. A</b> ZES yields gastric pH &lt;2 and rising gastrin after secretin (p. 16). Recall note: AC74 options misprinted "secretin level" instead of gastrin level.</p>
+    <p><b>4. E</b> Acid from tumor-driven hypergastrinemia triggers normal negative feedback, suppressing endogenous antral G cells (p. 13, 16) while acid and secretin rise.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 6 of 20</span><span><b>Pages 17–18</b> · p. 7</span></div>
+  <h1>Helicobacter pylori gastritis and acid patterns</h1>
+  <div class="slides">
+    <figure class="slide" data-page="17"><img src="10-gi-hormones-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="10-gi-hormones-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Antral-predominant pattern <small>p. 17–18</small></h2>
+      <ul>
+        <li>Occurs in <span class="k">10–15</span>% of infected mucosa; no atrophy and no cancer risk.</li>
+        <li>Cytokines disrupt antral <span class="k">D cells</span> → ↓ <span class="k">somatostatin</span> → hypergastrinemia → <span class="k">high acid</span> → <span class="k">duodenal ulcer</span>.</li>
+      </ul>
+      <h2>Corpus-predominant and mixed patterns <small>p. 17–18</small></h2>
+      <ul>
+        <li>Corpus-predominant (<span class="k">2–5</span>%): gastric body atrophy → <span class="k">parietal cell loss</span> → <span class="k">hypochlorhydria</span> (↓ H<sup>+</sup>, ↓ PGI) → hypergastrinemia + ↑ ⟨COX-2⟩ → <span class="k">gastric ulcer/cancer</span> risk (trophic effect of gastrin).</li>
+        <li>Mixed mild chronic gastritis (~<span class="k">85</span>%): <span class="k">normal H<sup>+</sup></span> secretion → no gastric disease.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not Zollinger-Ellison syndrome: both antral H. pylori and ZES have low gastric pH and high gastrin, but normal G cells in H. pylori are suppressed by secretin.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>คนไข้มี ulcer ที่ duodenum และตรวจเจอ H. pylori what would be expected finding <span class="gloss">(Patient has a duodenal ulcer with H. pylori; expected finding?)</span> <span class="src">AC75</span>
+        <div class="opts"><span>A. Gastric pH 2 higher gastrin level when aid secretin</span><span>B. Gastric pH 5 lower gastrin level when aid secretin</span><span>C. Gastric pH 5 higher gastrin level when aid secretin</span><span>D. Gastric pH 1 higher gastrin level when aid secretin</span><span>E. Gastric pH 2 lower gastrin level when aid secretin</span></div></li>
+      <li>A patient visited the hospital with complaints of nausea and stomach pain. Histological examination of the gastric mucosa revealed H.pylori infection in the corpus and fundus of the stomach. Which of the following GI hormone levels would increase the most in this case? <span class="src">AC73 · AC77</span>
+        <div class="opts"><span>A. CCK</span><span>B. Secretin</span><span>C. VIP</span><span>D. GLP-1</span><span>E. Gastrin</span></div></li>
+      <li>Patient presents with atrophic gastritis. Biopsy shows duodenal metaplasia and concurrent Helicobacter pylori infection with flattened stomach folds. Lab results show abnormal levels of gastrin 140 pg/mL with normal range being 40-100 pg/mL. Which is correct? <span class="src">AC77 · AC81</span>
+        <div class="opts"><span>A. pH 5 no gastrin elevated with secretin</span><span>B. pH 3 with gastrin elevated with secretin</span><span>C. pH 2 with gastrin elevated with secretin</span><span>D. pH 2 no gastrin elevated with secretin</span><span>E. pH 1 with gastrin elevated with secretin</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Cells at Work! S2E4 “H. Pylori / Antigenic Shift” (<i>H. pylori</i>): Normal Cell keeps four tiny bacteria as pets until White Blood Cell U-1146 confiscates them and heads to the stomach to confront an <i>H. pylori</i> invasion. · Cells at Work! Code Black S1E10 “Stomach Ulcer, Friendship, and Loss” (stomach ulcer, <i>H. pylori</i>): Red blood cells rush oxygen and nutrients to repair an <i>H. pylori</i>-linked stomach ulcer, while rookie AC1677 flees after stomach acid kills nearby cells before returning.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Antral H. pylori lowers somatostatin, giving low pH (2), but normal G cells drop gastrin after secretin (p. 16–17), unlike ZES (A/D).</p>
+    <p><b>2. E</b> Corpus H. pylori causes parietal cell atrophy and hypochlorhydria, removing acid feedback so gastrin rises (p. 17–18; AC73 tested high pH, high gastrin).</p>
+    <p><b>3. A</b> Atrophic gastritis causes hypochlorhydria (pH 5) and secretin suppresses non-tumor G cells (p. 16–18). Recall note: AC77 key erroneously said pH 1.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 7 of 20</span><span><b>Pages 20–22</b> · p. 8</span></div>
+  <h1>Cholecystokinin source, receptors, and actions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="10-gi-hormones-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="10-gi-hormones-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="10-gi-hormones-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Origin and receptors <small>p. 20, 22</small></h2>
+      <ul>
+        <li>Secreted by <span class="k">I cells</span> in the <span class="k">duodenum and jejunum</span>; also found in distal ileum/colon nerves and brain neurons (food intake regulation).</li>
+        <li><span class="k">CCK-1</span> receptors sit in the GI tract and signal via <span class="k">G<sub>q</sub>–⟨PLC⟩</span> (PIP<sub>2</sub> → IP<sub>3</sub>/DAG → ↑ Ca<sup>2+</sup>, ⟨PKC⟩, CaM → vesicle secretion)<br>* whereas <span class="k">CCK-2</span> receptors sit in the stomach (gastrin receptor) and brain (suppress appetite).</li>
+      </ul>
+      <h2>Physiological effects <small>p. 21</small></h2>
+      <ul>
+        <li>Induces <span class="k">gallbladder contraction</span> and <span class="k">sphincter of Oddi relaxation</span> (↑ bile secretion).</li>
+        <li>Increases <span class="k">pancreatic enzyme</span> secretion and augments secretin in producing alkaline pancreatic juice.</li>
+        <li>Decreases <span class="k">{gastric emptying}</span> and acid secretion, contracts the <span class="k">pyloric sphincter</span> (↓ duodenal reflux), and increases small intestine and colon motility.</li>
+        <li>Induces <span class="k">satiety</span> via the hypothalamus.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 60-year-old woman presents to the clinic with 4 months of intermittent dull-aching right upper quadrant pain. The diagnosis of cholecystitis was entertained and the pharmacologic-augmented HIDA was planned. Which analogue of the following hormone is evaluated for gallbladder ejection fraction in this case? <span class="src">AC75</span>
+        <div class="opts"><span>A. Secretin</span><span>B. Somatostatin</span><span>C. CCK</span><span>D. Pancreatic polypeptide</span><span>E. Motilin</span></div></li>
+      <li>Which of the following gastrointestinal hormone best explains a prolonged gastric emptying time following a high fat meal? <span class="src">AC71 · AC75 · AC76</span>
+        <div class="opts"><span>A. Gastrin</span><span>B. Cholecystokinin</span><span>C. Secretin</span><span>D. Leptin</span><span>E. Glucagon-like peptide 1</span></div></li>
+      <li>Chyme เข้า duodenum <span class="gloss">(When chyme enters the duodenum, which statement is correct?)</span> <span class="src">AC75</span>
+        <div class="opts"><span>A. secretin กระตุ้น gallbladder contraction</span><span>B. Acetylcholine กระตุ้น pancreatic secretion</span><span>C. CCK กระตุ้นหลั่ง HCO3</span><span>D. Secretin กระตุ้น (หน้าที่ของ CCK)</span><span>E. CCK กระตุ้น pancreatic ductal cell</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> CCK contracts the gallbladder and relaxes sphincter of Oddi (p. 21), so CCK analogs measure gallbladder ejection fraction; secretin acts on ducts.</p>
+    <p><b>2. B</b> Fatty acids trigger CCK, which contracts the pylorus and slows gastric emptying (p. 21, 23); gastrin increases gastric motility.</p>
+    <p><b>3. B</b> ACh stimulates acinar and ductal pancreatic secretion (p. 22, 30). Recall note: AC75 key listed C, assuming C named gallbladder contraction rather than HCO<sub>3</sub><sup>−</sup>.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 8 of 20</span><span><b>Pages 23–24</b> · p. 9</span></div>
+  <h1>CCK secretion, release loop, and biliary pain</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="10-gi-hormones-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="10-gi-hormones-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Stimulators and amplification <small>p. 23–24</small></h2>
+      <ul>
+        <li>Major luminal stimulators: <span class="k">peptides</span>, <span class="k">amino acids</span>, and <span class="k">fatty acids</span> (FFA).</li>
+        <li><span class="k">{Positive feedback}</span>: CCK → pancreatic enzyme release → more digestive products → more CCK, stopping when chyme moves distally.</li>
+        <li>Also stimulated by mucosal <span class="k">CCK-releasing peptide</span> (CCK-RP) and pancreatic <span class="k">monitor peptide</span>.</li>
+        <li>In the lumen, <span class="k">⟨trypsin⟩</span> digests CCK-RP (turning off release once luminal protein is depleted).</li>
+      </ul>
+      <h2>Clinical link <small>p. 23</small></h2>
+      <ul>
+        <li>CCK is partly responsible for postprandial <span class="k">abdominal pain</span> in <span class="k">cholelithiasis</span> (gallbladder contraction against stones) and <span class="k">pancreatitis</span> (↑ pancreatic enzyme secretion).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which mixture has no effect on the level of CCK? <span class="src">AC70</span>
+        <div class="opts"><span>A. Peptone</span><span>B. Fatty acid</span><span>C. Amino acid</span><span>D. Triglyceride</span><span>E. Small peptide acid</span></div></li>
+      <li>A 20-year-old woman has an abdominal pain that is sudden and intense. Especially after having fatty meals. Which of the following mechanism is likely a trigger of the condition? <span class="src">AC71</span>
+        <div class="opts"><span>A. Positive feedback of CCK on duodenal I cell</span><span>B. Decrease splanchnic blood flow and intestinal secretions</span><span>C. Negative feedback of gastric acid on antral G cell and D cell</span><span>D. Stimulate cystic fibrosis transmembrane regulator in small intestine</span></div></li>
+      <li>A 20-year-old woman has a clinical history of pancreatitis. She develops abdominal pain that is sudden and intense especially after having fatty or creamy meals. Which of the following hormones triggers this? <span class="src">AC72 · AC78 · AC79</span>
+        <div class="opts"><span>A. Gastrin</span><span>B. Secretin</span><span>C. Somatostatin</span><span>D. Cholecystokinin</span><span>E. Vasoactive intestinal peptide</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Intact triglycerides must be digested into fatty acids to stimulate CCK (p. 23–24); peptones, peptides, amino acids, and fatty acids stimulate I cells.</p>
+    <p><b>2. A</b> Fatty meals drive CCK positive feedback, raising pancreatic enzymes and gallbladder contraction (p. 23); somatostatin (B) lowers secretion.</p>
+    <p><b>3. D</b> CCK mediates postprandial pain in pancreatitis and cholelithiasis (p. 23); AC78–79 asked the same question for gallstones with acoustic shadow.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 9 of 20</span><span><b>Pages 26–28</b> · p. 10</span></div>
+  <h1>Secretin source, actions, and signaling</h1>
+  <div class="slides">
+    <figure class="slide" data-page="26"><img src="10-gi-hormones-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="10-gi-hormones-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="10-gi-hormones-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Origin and receptor <small>p. 26, 28</small></h2>
+      <ul>
+        <li>Secreted by <span class="k">S cells</span> located deeply in the mucosal glands of the <span class="k">duodenum and jejunum</span>.</li>
+        <li>Structurally similar to glucagon, VIP, and GIP.</li>
+        <li>Binds its receptor via the <span class="k">G<sub>s</sub>–cAMP</span> cascade (G<sub>s</sub> → ⟨AC⟩ → ↑ cAMP → ⟨PKA⟩).</li>
+      </ul>
+      <h2>Physiological effects <small>p. 27</small></h2>
+      <ul>
+        <li>Increases <span class="k">HCO<sub>3</sub><sup>−</sup> secretion</span> by pancreatic and biliary <span class="k">duct cells</span> → watery, <span class="k">alkaline</span> pancreatic juice.</li>
+        <li>Acts in concert with CCK and ACh to stimulate HCO<sub>3</sub><sup>−</sup> output, and <span class="k">augments CCK</span> for pancreatic enzyme secretion.</li>
+        <li>Decreases <span class="k">gastrin</span> and gastric acid secretion; contracts the <span class="k">pyloric sphincter</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Secretin acts on which of the following cells? <span class="src">AC73 · AC80</span>
+        <div class="opts"><span>A. S cells</span><span>B. Chief cells</span><span>C. Delta cells</span><span>D. Mucosal cells</span><span>E. Pancreatic ductal cells</span></div></li>
+      <li>Which is not the effect of secretin? <span class="src">AC68–73</span>
+        <div class="opts"><span>A. Stimulation release of HCO3-</span><span>B. Stimulation release of enzyme</span><span>C. Potentiate Ach release pancreatic enzyme</span><span>D. Potentiate CCK release pancreatic enzyme</span><span>E. Potentiate histamine stimulation of H+ secretion</span></div></li>
+      <li>A 38-year-old man undergoes an upper endoscopy due to recurrent episodes of epigastric pain and steatorrhea. The gastroenterologist attempts to visualize the minor duodenal papilla. To facilitate the procedure, a hormone is administered that stimulates fluid secretion from the pancreas and enhances visibility of the papilla. Which of the following hormones is most likely responsible for this effect? <span class="src">AC80</span>
+        <div class="opts"><span>A. Motilin</span><span>B. Secretin</span><span>C. CCK</span><span>D. Pancreatic peptides</span><span>E. Somatostatin</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Secretin targets pancreatic and biliary ductal cells to secrete HCO<sub>3</sub><sup>−</sup> (p. 27; AC80 confirmed secretin as primary HCO<sub>3</sub><sup>−</sup> stimulus); S cells secrete it.</p>
+    <p><b>2. E</b> Secretin inhibits gastrin and gastric acid (p. 27), never potentiating H<sup>+</sup> secretion; it augments CCK/ACh pancreatic secretion.</p>
+    <p><b>3. B</b> Secretin stimulates watery alkaline pancreatic fluid flow (p. 27), improving ductal papilla visualization; somatostatin suppresses pancreatic output.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 10 of 20</span><span><b>Pages 29–31</b> · p. 11</span></div>
+  <h1>Secretin ductal transport and cystic fibrosis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="29"><img src="10-gi-hormones-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="10-gi-hormones-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="10-gi-hormones-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Ductal \(\ce{HCO3-}\) and bile secretion <small>p. 29–30</small></h2>
+      <ul>
+        <li>Secretin produces watery, \(\ce{HCO3-}\)-rich bile and pancreatic juice via ⟨AC⟩ → ↑ <span class="k">cAMP</span> → ⟨PKA⟩ → phosphorylates apical <span class="k">CFTR</span> (<span class="k">chloride channel</span>).</li>
+        <li>\(\ce{Cl-}\) exiting via <span class="k">CFTR</span> drives the apical <span class="k">\(\ce{Cl-}/\ce{HCO3-}\) exchanger</span> to secrete \(\ce{HCO3-}\) into the lumen.</li>
+        <li>Intracellular \(\ce{HCO3-}\) comes from basolateral \(\ce{Na+}/\ce{HCO3-}\) cotransport and cytoplasmic <span class="k">⟨carbonic anhydrase⟩</span> (CA); lumen-negative voltage pulls <span class="k">\(\ce{Na+}\) and \(\ce{H2O}\)</span> paracellularly.</li>
+        <li>ACh also stimulates ductal \(\ce{HCO3-}\) via M<sub>3</sub> → G<sub>q</sub>–⟨PLC⟩ → ↑ \(\ce{Ca^{2+}}\).</li>
+      </ul>
+      <h2>Pathophysiology <small>p. 29, 31</small></h2>
+      <ul>
+        <li>Mutation causes inactive <span class="k">CFTR</span> → blocks apical \(\ce{Cl-}\) efflux, \(\ce{Cl-}/\ce{HCO3-}\) exchange, and paracellular \(\ce{Na+}/\ce{H2O}\) movement.</li>
+        <li>Affects lungs, pancreas, liver, and intestine → <span class="k">lung infection</span>, <span class="k">pancreatitis</span>, and <span class="k">cirrhosis</span>.</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Defective CFTR blocks secretin-driven watery \(\ce{HCO3-}\) secretion → thick mucus plugs cause recurrent pancreatitis, exocrine insufficiency, and biliary cirrhosis.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>How does secretin stimulate pancreatic bicarbonate secretion? <span class="src">AC71 · AC80 · AC81</span>
+        <div class="opts"><span>A. closes sodium channel</span><span>B. opens chloride channel</span><span>C. closes potassium channel</span><span>D. stimulates ACh secretion</span><span>E. inhibits norepinephrine secretion</span></div></li>
+      <li>A 12 year-old boy with cystic fibrosis presented with recurrent pancreatitis. An impaired function of which of the following substance is most likely the cause of pancreatitis in this patient? <span class="src">AC74 · AC78</span>
+        <div class="opts"><span>A. Secretin</span><span>B. Enterokinase</span><span>C. Acetylcholine</span><span>D. Tripsin inhibitor</span><span>E. Cholecystokinin</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S7E16 “Not Responsible” (cystic fibrosis): Two patients with cystic fibrosis, including Julia, must stay separated in the hospital because of the risk of cross-infection.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Secretin raises cAMP/PKA to open CFTR Cl<sup>−</sup> channels, driving Cl<sup>−</sup>/HCO<sub>3</sub><sup>−</sup> exchange (p. 29–30); AC80–81 also tested Cl<sup>−</sup>/CFTR directly.</p>
+    <p><b>2. A</b> Inactive CFTR blocks secretin-stimulated watery HCO<sub>3</sub><sup>−</sup> secretion, causing ductal plugging and pancreatitis (p. 29–31); AC78 asked which hormone fails in CF.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 11 of 20</span><span><b>Pages 32–33</b> · p. 12</span></div>
+  <h1>Secretin regulation and pancreatic testing</h1>
+  <div class="slides">
+    <figure class="slide" data-page="32"><img src="10-gi-hormones-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="10-gi-hormones-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Regulation of secretion <small>p. 32</small></h2>
+      <ul>
+        <li>Stimulated by <span class="k">increased duodenal acidity</span> (<span class="k">pH &lt; 4.5–5</span>), protein digestive products, and fatty food.</li>
+        <li>Mediated by <span class="k">secretin-releasing peptide</span> (secretin-RP).</li>
+        <li>Inhibited by <span class="k">alkaline juice</span> in the duodenum ({negative feedback}), <span class="k">somatostatin</span>, and <span class="k">Met-enkephalin</span>.</li>
+      </ul>
+      <h2>Clinical application <small>p. 33</small></h2>
+      <ul>
+        <li>The <span class="k">secretin stimulation test</span> evaluates <span class="k">exocrine pancreatic insufficiency</span>.</li>
+        <li>Protocol: inject <span class="k">IV secretin</span> at 0 min → start endoscopy at 25 min → aspirate <span class="k">duodenal juice</span> at 30, 35, 40, and 45 min.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following hormones is stimulated by acid chyme in duodenum? <span class="src">AC78</span>
+        <div class="opts"><span>A. Secretin</span><span>B. CCK</span><span>C. Gastrin</span><span>D. Motilin</span><span>E. Substance P</span></div></li>
+      <li>An experiment is conducted on anesthetized dogs with cannulated pancreatic ducts... Group A receives normal saline. Group B receives 0.1 M HCl into the duodenum. Group C receives IV secretin. Which of the following best explains the findings? <span class="src">AC80</span>
+        <div class="opts"><span>A. Secretin stimulates pancreatic acinar cells to release enzymes, not bicarbonate.</span><span>B. HCl in the duodenum reduces bicarbonate secretion by inhibiting ductal cells.</span><span>C. HCl stimulates release of secretin from S cells, leading to increased bicarbonate secretion.</span><span>D. The bicarbonate secretion seen in Group C is primarily due to CCK stimulation.</span><span>E. Secretin enhances chloride absorption in pancreatic ducts, reducing bicarbonate secretion.</span></div></li>
+      <li>In a physiological experiment, hydrochloric acid (HCl) is infused directly into the duodenum. This acidification of the duodenal lumen triggers the release of secretin from S-cells. Which receptor is stimulated? <span class="src">AC81</span>
+        <div class="opts"><span>A. H+/Na+ exchanger</span><span>B. Cl- channel</span><span>C. G-protein coupled receptor (GPCR)</span><span>D. Ligand-gated ion channel</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Duodenal acid (pH &lt; 4.5–5) stimulates S cells to release secretin (p. 32); CCK responds mainly to peptides, amino acids, and fatty acids.</p>
+    <p><b>2. C</b> Duodenal HCl triggers S-cell secretin release, raising ductal HCO<sub>3</sub><sup>−</sup> (p. 27, 32); A and D confuse secretin with CCK.</p>
+    <p><b>3. C</b> Secretin binds a G<sub>s</sub>-coupled GPCR on ductal cells to raise cAMP (p. 26); H<sup>+</sup>/Na<sup>+</sup> exchanger and Cl<sup>−</sup> channel are transporters, not hormone receptors.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 12 of 20</span><span><b>Pages 35–36</b> · p. 13</span></div>
+  <h1>Vasoactive intestinal peptide source and actions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="10-gi-hormones-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="10-gi-hormones-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Origin and release <small>p. 35</small></h2>
+      <ul>
+        <li>Important gut <span class="k">neurotransmitter</span> found in enteric nervous system neurons (<span class="k">myenteric</span> and <span class="k">submucosal</span> plexuses), brain, and autonomic nerves.</li>
+        <li>Secreted in response to esophageal and gastric distention, vagal stimulation, and duodenal fatty acid and <span class="k">ethanol</span>; binds VIP receptor.</li>
+      </ul>
+      <h2>Physiological effects <small>p. 36</small></h2>
+      <ul>
+        <li>Increases small bowel <span class="k">electrolyte and water</span> secretion and increases <span class="k">intestinal blood flow</span>.</li>
+        <li>Relaxes intestinal smooth muscle, especially sphincters (<span class="k">LES</span> and <span class="k">sphincter of Oddi</span>).</li>
+        <li>Increases <span class="k">pancreatic secretion</span> (enzyme and HCO<sub>3</sub><sup>−</sup>)<br>* whereas it inhibits gastric acid secretion and motility.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>อะไรทำให้เกิด relaxation of lower esophagus sphincter <span class="gloss">(What causes relaxation of the lower esophageal sphincter?)</span> <span class="src">AC68 · AC75</span>
+        <div class="opts"><span>A. VIP</span><span>B. Gastrin</span><span>C. Motilin</span><span>D. Ghrelin</span><span>E. CCK</span></div></li>
+      <li>Which pair of stimuli in the duodenum triggers VIP release from enteric neurons? <span class="src">Check</span>
+        <div class="opts"><span>A. Luminal acid and bile salts</span><span>B. Fatty acid and ethanol</span><span>C. Glucose and calcium</span><span>D. Amino acids and somatostatin</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> VIP directly relaxes the LES and sphincter of Oddi (p. 36), whereas gastrin contracts the LES. Note: AC76 omitted VIP and keyed CCK.</p>
+    <p><b>2. B</b> VIP release responds to esophageal/gastric distention, vagal stimulation, and duodenal fatty acid and ethanol (p. 35).</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 13 of 20</span><span><b>Page 37</b> · p. 14</span></div>
+  <h1>VIPoma and pancreatic cholera</h1>
+  <div class="slides">
+    <figure class="slide" data-page="37"><img src="10-gi-hormones-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>Excess VIP actions driving WDHA syndrome</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  T["Pancreatic NET<br/>VIPoma"] --> V["Excess VIP"]
+  V -->|"↑ small bowel Cl⁻ & H₂O"| WD["Profuse watery diarrhea<br/>+ hypokalemia"]
+  V -->|"↓ gastric acid"| ACH["Achlorhydria"]
+  V -->|"↑ intestinal blood flow"| FL["Flushing"]
+  V -->|"↑ pancreatic juice"| PAN["↑ pancreatic enzyme<br/>& HCO₃⁻ secretion"]
+  class V warn
+  class T,WD,ACH,FL,PAN dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Tumor site and presentation <small>p. 37</small></h2>
+      <ul>
+        <li><span class="k">Neuroendocrine tumor</span> found mostly in the <span class="k">pancreas</span>.</li>
+        <li>Causes profuse <span class="k">watery diarrhea</span>, <span class="k">hypokalemia</span>, and <span class="k">achlorhydria</span> (<span class="k">WDHA syndrome</span>), plus <span class="k">flushing</span>.</li>
+        <li>Excess VIP also raises <span class="k">pancreatic secretion</span> and <span class="k">intestinal blood flow</span> while suppressing gastric acid and motility (p. 36).</li>
+      </ul>
+      <div class="aid">
+        <p>m.) WDHA — Watery Diarrhea, Hypokalemia, Achlorhydria.</p>
+        <p>[USMLE] VIPoma presents with voluminous fasting secretory diarrhea (&gt;700 mL/day), hypokalemia, normal anion gap metabolic acidosis from stool HCO<sub>3</sub><sup>−</sup> loss, and hypochlorhydria; octreotide controls symptoms.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the result of VIP-secreting tumor? <span class="src">AC70</span>
+        <div class="opts"><span>A. Watery diarrhea</span></div></li>
+      <li>A patient presents with symptoms of VIPoma. Which of the following is most likely to be increased? <span class="src">AC78 · AC79 · AC68–73</span>
+        <div class="opts"><span>A. Gastric secretion</span><span>B. Pancreatic secretion</span><span>C. GI motility</span><span>D. Serum calcium</span><span>E. Insulin secretion</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Excess VIP stimulates small bowel water and electrolyte secretion, causing WDHA watery diarrhea (p. 36–37). Incomplete recall lists only A.</p>
+    <p><b>2. B</b> VIP raises pancreatic enzyme/HCO<sub>3</sub><sup>−</sup> secretion and intestinal blood flow (AC78), while inhibiting gastric acid and motility (p. 36).</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 14 of 20</span><span><b>Pages 38–39</b> · p. 15</span></div>
+  <h1>Somatostatin source and stasis actions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="38"><img src="10-gi-hormones-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="10-gi-hormones-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Origin and release <small>p. 38</small></h2>
+      <ul>
+        <li>Growth hormone inhibitory hormone (<span class="k">GH-IH</span>), secreted by <span class="k">D cells</span> in the stomach, small intestine, and <span class="k">pancreatic islet</span>.</li>
+        <li>Stimulated by <span class="k">gastric acid</span> and dietary components; acts through a <span class="k">G-protein coupled receptor</span> (GPCR).</li>
+      </ul>
+      <h2>Broad inhibitory profile <small>p. 39</small></h2>
+      <ul>
+        <li>Inhibits secretion of <span class="k">all GI hormones</span>, intestinal secretion, and endocrine and exocrine <span class="k">pancreatic secretion</span>.</li>
+        <li>Decreases <span class="k">bile flow</span> and <span class="k">gallbladder contraction</span>, and decreases <span class="k">gastric acid</span>, enzyme secretion, and <span class="k">GI motility</span>.</li>
+        <li>Decreases absorption of glucose, amino acids, and triglycerides, and decreases <span class="k">splanchnic blood flow</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 50-year-old woman... Fasting VIP plasma levels confirmed the diagnosis of a VIPoma (islet cell tumor) and octreotide (somatostatin analogue) was started for treatment. Which of the following is the reason behind somatostatin administration? <span class="src">AC76 · AC80</span>
+        <div class="opts"><span>A. ลด gastric secretion</span><span>B. ลด vasodilation</span><span>C. ลด gastrin level</span><span>D. ลด GI motility</span></div></li>
+      <li>A patient is presented with a heavy watery diarrhea and fatigue. The patient also complained of indigestion and stomach ache. After further investigation, the doctor prescribed an analogue of hormone X. Which of the following is the function of hormone X <span class="src">AC77</span>
+        <div class="opts"><span>A. Increase gallbladder stasis</span><span>B. Increase splanchnic blood flow</span><span>C. Relaxation of sphincters</span><span>D. Increase absorption of amino acids</span><span>E. Increase glycogenolysis in the liver</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Somatostatin inhibits GI secretion and motility (p. 39). AC80 Case Q3 tested the same VIPoma case with "Reduces splanchnic blood flow" as keyed answer.</p>
+    <p><b>2. A</b> Somatostatin inhibits gallbladder contraction, causing stasis (p. 39); it decreases splanchnic blood flow (B) and nutrient absorption (D).</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 15 of 20</span><span><b>Page 40</b> · p. 16</span></div>
+  <h1>Clinical applications of somatostatin analogs</h1>
+  <div class="slides">
+    <figure class="slide" data-page="40"><img src="10-gi-hormones-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>Somatostatin “stasis” actions mapped to octreotide uses</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  S["Octreotide<br/>somatostatin analog"] -->|"inhibits GI & islet hormones"| NET["Neuroendocrine tumors<br/>(VIPoma, insulinoma)"]
+  S -->|"↓ splanchnic blood flow"| VAR["Variceal bleeding<br/>↓ portal pressure"]
+  S -->|"↓ gut secretion & motility"| DIA["Short gut syndrome &<br/>secretory diarrhea"]
+  S -->|"receptor binding"| SCAN["Octreotide scan<br/>NET localization"]
+  class S warn
+  class NET,VAR,DIA ok
+  class SCAN info
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Therapeutic and diagnostic uses <small>p. 40</small></h2>
+      <ul>
+        <li><span class="k">Octreotide</span> (somatostatin analog) treats hormone-secreting <span class="k">neuroendocrine tumors</span> (NETs).</li>
+        <li>Used in <span class="k">variceal bleeding</span> to <span class="k">reduce portal pressure</span> (via ↓ splanchnic blood flow, p. 39).</li>
+        <li>Reduces stool volume in <span class="k">short gut syndrome</span> and other causes of <span class="k">secretory diarrhea</span>.</li>
+        <li>Radiolabeled <span class="k">Octreotide scan</span> localizes NETs expressing somatostatin receptors.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 30-year-old woman has a prolonged watery diarrhea with the symptom of hypokalemia and dehydration. After correcting dehydration, a physician prescribes Octreotide that can help stop diarrhea. Octreotide is a human-made form of which hormone? <span class="src">AC70 · AC73 · AC80 · AC81</span>
+        <div class="opts"><span>A. Gastrin</span><span>B. Secretin</span><span>C. Somatostatin</span><span>D. Cholecystokinin</span><span>E. Vasoactive intestinal peptide</span></div></li>
+      <li>ผู้ชายอายุ 50 ปี เป็น chronic liver disease (สาเหตุจาก alcoholism) มีอาการ ascites (retention of water in abdomen), gastrointestinal bleeding. Analog of which hormone relieves GI bleeding? <span class="gloss">(50-year-old man with alcoholic chronic liver disease, ascites, and GI bleeding; which hormone analog relieves bleeding?)</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. Gastrin</span><span>B. Secretin</span><span>C. STS</span><span>D. CCK</span><span>E. VIP</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S5E18 “Here Kitty” (appendiceal carcinoid neuroendocrine tumor): Nursing-home worker Morgan West fakes illness to get House's attention after a death-predicting cat sleeps beside her, revealing an appendiceal carcinoid tumor.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Octreotide is a somatostatin analog used for NETs (VIPoma, insulinoma in AC80) and secretory diarrhea (p. 40); VIP causes the diarrhea.</p>
+    <p><b>2. C</b> Somatostatin (STS) reduces splanchnic blood flow and portal pressure in variceal bleeding (p. 39–40); VIP increases intestinal blood flow.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 16 of 20</span><span><b>Pages 42–44</b> · p. 17</span></div>
+  <h1>GIP and the incretin effect</h1>
+  <div class="slides">
+    <figure class="slide" data-page="42"><img src="10-gi-hormones-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="10-gi-hormones-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="10-gi-hormones-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Origin and regulation <small>p. 42–43</small></h2>
+      <ul>
+        <li>Insulin-related GI hormones include GIP, GLP-1, and glucagon, linking blood glucose and insulin.</li>
+        <li>Glucose-dependent insulinotropic polypeptide (old term: <span class="k">gastric inhibitory peptide</span>) is secreted by <span class="k">K cells</span> in the <span class="k">duodenal and jejunal</span> mucosa.</li>
+        <li>Stimulated by luminal <span class="k">glucose and fat</span> in the duodenum.</li>
+        <li>Inactivated by <span class="k">⟨DPP-IV⟩</span> (dipeptidyl-peptidase IV) in many tissues and the portal circulation.</li>
+      </ul>
+      <h2>Actions and metabolic link <small>p. 43–44</small></h2>
+      <ul>
+        <li>Stimulates <span class="k">insulin release</span> from pancreatic islets in response to duodenal glucose and fatty acid, so <span class="k">oral glucose</span> triggers more insulin than IV glucose.</li>
+        <li>Augments <span class="k">triglyceride storage</span> in adipose tissue; may contribute to <span class="k">obesity</span> and type 2 diabetes (<span class="k">insulin resistance</span>).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Why does an oral glucose load produce a larger insulin response than an equal intravenous glucose load? <span class="src">Check</span>
+        <div class="opts"><span>A. Oral glucose directly blocks DPP-IV in portal blood</span><span>B. Duodenal glucose stimulates K cells to release GIP, augmenting insulin secretion</span><span>C. Intravenous glucose activates somatostatin in D cells</span><span>D. Oral glucose suppresses glucagon via G cells</span></div></li>
+      <li>Which enzyme inactivates GIP in tissues and the portal circulation? <span class="src">Check</span>
+        <div class="opts"><span>A. Carbonic anhydrase</span><span>B. Phospholipase C</span><span>C. Dipeptidyl-peptidase IV (DPP-IV)</span><span>D. Adenylyl cyclase</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Duodenal glucose stimulates K-cell GIP release, which enhances pancreatic islet insulin secretion (p. 43); oral glucose does not block DPP-IV.</p>
+    <p><b>2. C</b> ⟨DPP-IV⟩ rapidly inactivates both GIP and GLP-1 in tissues and portal blood (p. 43, 45).</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 17 of 20</span><span><b>Pages 45–47</b> · p. 18</span></div>
+  <h1>GLP-1 actions and diabetes therapies</h1>
+  <div class="slides">
+    <figure class="slide" data-page="45"><img src="10-gi-hormones-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="10-gi-hormones-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="10-gi-hormones-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Origin and multi-organ effects <small>p. 45–46</small></h2>
+      <ul>
+        <li>Glucagon-like peptide 1 is secreted by <span class="k">L cells</span> in the <span class="k">ileum and colon</span>, pancreatic alpha cells, and hypothalamus/pituitary neurons.</li>
+        <li>Inactivated by <span class="k">⟨DPP-IV⟩</span>; <span class="k">more potent</span> than GIP in inducing insulin secretion.</li>
+        <li>Pancreas: ↑ insulin biosynthesis and secretion, ↑ <span class="k">β-cell proliferation</span>, ↓ β-cell {apoptosis}, and ↓ <span class="k">glucagon secretion</span>.</li>
+        <li>Extrapancreatic: ↓ <span class="k">appetite</span> and ↑ neuroprotection (brain), ↓ <span class="k">{gastric emptying}</span> (stomach), ↓ hepatic glucose production (liver), ↑ <span class="k">insulin sensitivity</span> (muscle), ↑ cardioprotection and cardiac output (heart).</li>
+      </ul>
+      <h2>Clinical applications <small>p. 47</small></h2>
+      <ul>
+        <li>GLP-1 agonists (<span class="k">-natide/-glutide</span>) and <span class="k">⟨DPP-IV⟩</span> inhibitors (<span class="k">gliptins</span>) treat type 2 DM (↓ post-prandial hyperglycemia, ↑ β-cell mass) and <span class="k">obesity</span>, with <span class="k">negligible hypoglycemia</span> risk.</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] GLP-1 agonists (exenatide, liraglutide) and DPP-4 inhibitors (sitagliptin) stimulate glucose-dependent insulin release and slow gastric emptying, avoiding hypoglycemia when given alone.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A man has Diabetes Mellitus. His doctor prescribes him sitagliptin. Which hormone does sitagliptin increase? <span class="src">AC70 · AC71</span>
+        <div class="opts"><span>A. Motilin</span><span>B. Guanylin</span><span>C. Glucagon</span><span>D. Peptide YY</span><span>E. Glucagon-like peptide 1</span></div></li>
+      <li>A 60-year-old obese female... was diagnosed for type 2 diabetes mellitus 5 years ago... You decided to add Liraglutide to her diabetes regimen. What is the mechanism of action of this medication? <span class="src">AC73 · AC77 · AC78 · AC80 · AC81</span>
+        <div class="opts"><span>A. Inhibit glycogenesis</span><span>B. Stimulate insulin secretion</span><span>C. Increase insulin sensitivity</span><span>D. Inhibit dipeptidyl peptidase IV</span><span>E. Stimulate glucose-dependent insulinotropic receptor</span></div></li>
+      <li>ทำไมให้ GLP-1 agonist ไม่ต้องกลัว hypoglycemia <span class="gloss">(Why is there negligible risk of hypoglycemia with a GLP-1 agonist?)</span> <span class="src">AC74</span>
+        <div class="opts"><span>A. GLP-1 หลั่งเมื่อมีอาหาร</span><span>B. GLP-1 แค่เพิ่ม insulin sensitivity ไม่ได้เพิ่ม insulin</span><span>C. GLP-1 หลั่ง insulin ก็ต่อเมื่อน้ำตาลเกิน fasting level</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Sitagliptin is a gliptin (⟨DPP-IV⟩ inhibitor) that prevents GLP-1 and GIP breakdown (p. 45, 47); glucagon (C) is suppressed by GLP-1.</p>
+    <p><b>2. B</b> Liraglutide (-glutide) is a GLP-1 agonist that stimulates insulin secretion (p. 46–47); AC77 Q44 keyed muscle insulin sensitivity when B was absent.</p>
+    <p><b>3. C</b> GLP-1 triggers insulin secretion only when glucose exceeds fasting levels, minimizing hypoglycemia (p. 47; glucose-threshold mechanism not in the handout).</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 18 of 20</span><span><b>Pages 49–51</b> · p. 19</span></div>
+  <h1>Motilin, migrating motor complex, and prokinetics</h1>
+  <div class="slides">
+    <figure class="slide" data-page="49"><img src="10-gi-hormones-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+    <figure class="slide" data-page="50"><img src="10-gi-hormones-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="10-gi-hormones-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Origin and interdigestive action <small>p. 49–50</small></h2>
+      <ul>
+        <li>Secreted by <span class="k">enterochromaffin</span> cells and <span class="k">Mo cells</span> in the <span class="k">duodenum and jejunum</span>.</li>
+        <li>Induces GI tract <span class="k">smooth muscle contraction</span>.</li>
+        <li>Rises at intervals of <span class="k">100</span> min in the <span class="k">interdigestive state</span> → major regulator of the <span class="k">MMC</span> sweeping stomach and small intestine every <span class="k">90–120</span> min.</li>
+      </ul>
+      <h2>Clinical application <small>p. 51</small></h2>
+      <ul>
+        <li><span class="k">Erythromycin</span> binds the motilin receptor → ↑ GI motility.</li>
+        <li>Causes side effects of <span class="k">cramping and diarrhea</span>, and is used therapeutically to accelerate <span class="k">{gastric emptying}</span> in <span class="k">gastroparesis</span> or <span class="k">before endoscopy</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which is the characteristics of MMC <span class="src">AC73 · AC75 · AC76</span>
+        <div class="opts"><span>A. Inhibited by motilin</span><span>B. Active when eating</span><span>C. Occurs in interdigestive phase</span><span>D. Occurs every 120 minute</span><span>E. Occurs from esophagus to terminal ileum</span></div></li>
+      <li>A patient is presenting with hematemesis and required an GI endoscopy. The doctor prescribed an antibiotic named erythromycin before the procedure for abdominal clearance. Which of the following is the target receptor of this drug prescription. <span class="src">AC72 · AC77 · AC78</span>
+        <div class="opts"><span>A. Guanylin</span><span>B. Motilin</span><span>C. Secretin</span><span>D. VIP</span><span>E. Gastrin</span></div></li>
+      <li>ผู้ชาย 65 ปี มีประวัติเป็นโรคหลอดเลือดหัวใจ กิน aspirin มีอาการความดันต่ำ, ถ่ายเป็นเลือด สงสัยว่าเป็น massive upper GI bleeding จึงส่องกล้องตรวจโดยใช้ erythromycin เพื่อช่วยในการมองเห็น ถามว่า erythromycin ควบคุมอะไรเป็นหลัก <span class="gloss">(65-year-old man with upper GI bleeding given erythromycin before endoscopy; what does erythromycin mainly control?)</span> <span class="src">AC74</span>
+        <div class="opts"><span>A. gastric emptying</span><span>B. gastrocolic reflex</span><span>C. gastric acid secretion</span><span>D. defecation reflex</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> MMC runs during fasting (interdigestive phase) every 90–120 min from stomach through small intestine, driven by motilin (p. 50), not during eating (B).</p>
+    <p><b>2. B</b> Erythromycin is a motilin receptor agonist that accelerates gastric clearance (p. 51); AC72 tested erythromycin relieving constipation.</p>
+    <p><b>3. A</b> Erythromycin accelerates gastric emptying before endoscopy to clear blood and clots (p. 51); AC74 Q41 also tested MMC.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 19 of 20</span><span><b>Page 52</b> · p. 20</span></div>
+  <h1>Guanylin and E. coli enterotoxin</h1>
+  <div class="slides">
+    <figure class="slide" data-page="52"><img src="10-gi-hormones-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>Guanylin and E. coli heat-stable enterotoxin signaling</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  P["Paneth cells<br/>crypts of Lieberkuhn"] --> G["Guanylin"]
+  E["E. coli heat-stable<br/>enterotoxin"] -.->|"mimics guanylin"| R["Guanylin receptor<br/>⟨C-type guanylyl cyclase⟩"]
+  G --> R
+  R --> CG["↑ cGMP"] --> CF["↑ CFTR<br/>Cl⁻ channel"] --> SEC["↑ Cl⁻, HCO₃⁻, Na⁺, H₂O<br/>into small bowel → diarrhea"]
+  class P,G ok
+  class R,CG,CF info
+  class E warn
+  class SEC dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Origin and signaling cascade <small>p. 52</small></h2>
+      <ul>
+        <li>Secreted by <span class="k">Paneth cells</span> in the <span class="k">crypts of Lieberkuhn</span> of the small bowel and colon.</li>
+        <li>Acts via <span class="k">⟨C-type guanylyl cyclase⟩</span> → ↑ <span class="k">cGMP</span> → ↑ <span class="k">CFTR</span> → ↑ <span class="k">Cl<sup>−</sup> secretion</span> into the small intestine → ↑ luminal HCO<sub>3</sub><sup>−</sup>, Na<sup>+</sup>, and H<sub>2</sub>O.</li>
+      </ul>
+      <h2>Bacterial mimicry <small>p. 52</small></h2>
+      <ul>
+        <li><span class="k">Heat-stable enterotoxin</span> of <i>Escherichia coli</i> (<i>E. coli</i>) shares structural similarity with guanylin → activates the guanylin receptor in the small bowel → <span class="k">diarrhea</span>.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not cholera toxin or secretin, which open CFTR via cAMP; E. coli heat-stable enterotoxin and guanylin open CFTR via cGMP.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 10-year-old boy presents with a history of recurrent respiratory infections. He was recently diagnosed with cystic fibrosis. This mutation most directly disrupts the function of which of the following hormones or peptides? <span class="src">AC68 · AC72 · AC80 · AC81</span>
+        <div class="opts"><span>A. Guanylin</span><span>B. Pancreatic peptide</span><span>C. Cholecystokinin (CCK)</span><span>D. Vasoactive intestinal peptide (VIP)</span><span>E. Gastrin</span></div></li>
+      <li>Heat tolerance endotoxin of E.coli resembles to which hormone? <span class="src">AC70 · AC68–73</span>
+        <div class="opts"><span>A. Guanylin</span><span>B. Motilin</span><span>C. Ghrelin</span><span>D. ADH</span><span>E. CCK</span></div></li>
+      <li>Enterotoxin of E. coli causes diarrhea directly through which of the following channels? <span class="src">AC77 · AC78</span>
+        <div class="opts"><span>A. Cl- channel</span><span>B. HCO3-/Cl- exchanger</span><span>C. Na+/K+ ATPase</span><span>D. Na+/HCO3- cotransporter</span><span>E. H+/K+ ATPase</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Guanylin acts directly via cGMP to activate CFTR Cl<sup>−</sup> channels (p. 52); AC68/72 asked which hormone activates CFTR, and AC80/81 tested CF disrupting guanylin.</p>
+    <p><b>2. A</b> <i>E. coli</i> heat-stable enterotoxin structurally mimics guanylin and binds its receptor (p. 52). Recall note: stem says "endotoxin" instead of enterotoxin.</p>
+    <p><b>3. A</b> Activation of guanylyl cyclase raises cGMP and opens CFTR Cl<sup>−</sup> channels, pulling HCO<sub>3</sub><sup>−</sup>, Na<sup>+</sup>, and H<sub>2</sub>O into the lumen (p. 52).</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Topic 20 of 20</span><span><b>Page 53</b> · p. 21</span></div>
+  <h1>Comparing the five essential GI hormones</h1>
+  <div class="slides">
+    <figure class="slide" data-page="53"><img src="10-gi-hormones-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Core paired actions <small>p. 53</small></h2>
+      <ul>
+        <li>Gastrin: ↑ <span class="k">gastric acid</span> secretion and ↑ <span class="k">gastric motility</span>.</li>
+        <li>CCK: ↑ <span class="k">gallbladder contraction</span> and ↑ <span class="k">pancreatic enzyme</span> secretion.</li>
+        <li>Secretin: ↑ <span class="k">bile secretion</span> and ↑ <span class="k">HCO<sub>3</sub><sup>−</sup> secretion</span>.</li>
+        <li>VIP: regulates <span class="k">{peristalsis}</span> (smooth muscle relaxation) and ↑ <span class="k">electrolyte and H<sub>2</sub>O</span> secretion.</li>
+        <li>Somatostatin: <span class="k">inhibits GI hormones</span> and <span class="k">decreases blood flow</span> (splanchnic).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following statements is correct about GI hormones? <span class="src">AC68–73</span>
+        <div class="opts"><span>A. Gastrin can increase [HCO3-]</span><span>B. GIP can increase gastrin level</span><span>C. SS1 can increase insulin level</span><span>D. VIP can increase HCl secretion</span><span>E. CCK can stimulate gallbladder contraction</span></div></li>
+      <li>Which is correct about GI hormone? <span class="src">AC68–73</span>
+        <div class="opts"><span>A. GIP stimulates gastric HCl secretion</span><span>B. CCK stimulates gallbladder relaxation</span><span>C. Gastric stimulates pepsinogen secretion</span><span>D. Secretin stimulates bicarbonate secretion</span><span>E. Somatostatin stimulates gastric secretion</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> CCK contracts the gallbladder (p. 21, 53); secretin raises HCO<sub>3</sub><sup>−</sup>, GIP/VIP inhibit acid/gastrin, and somatostatin inhibits insulin.</p>
+    <p><b>2. D</b> Secretin drives ductal HCO<sub>3</sub><sup>−</sup> secretion (p. 27, 53); CCK contracts (not relaxes) the gallbladder, and C has recall typo "Gastric" for gastrin.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Summary 1 of 2</span><span><b>Pages 3–40</b> · p. 22</span></div>
+  <h1>Summary: mucosal cells and core peptides</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>EECs and acid axis <small>p. 3–18</small></h2>
+      <ul>
+        <li>Open-type EECs sense luminal nutrients (G cells)<br>* whereas closed-type cells lack luminal contact (ECL cells releasing <span class="k">histamine</span>).</li>
+        <li>Antral G cells secrete gastrin (<span class="k">CCK-2</span>) → ↑ acid, pepsin, motility, mucosal growth, and LES tone; vagal <span class="k">GRP</span> stimulates G cells (atropine-resistant); low pH triggers D-cell somatostatin negative feedback.</li>
+        <li><span class="k">ZES</span> (duodenal/pancreatic gastrinoma): fasting level &gt;1000, pH &lt;2, <span class="k">abrupt rise</span> on secretin test; antral <i>H. pylori</i> → ↓ D-cell output → <span class="k">duodenal ulcer</span><br>* whereas corpus <i>H. pylori</i> → parietal loss → <span class="k">hypochlorhydria</span> and gastric cancer risk.</li>
+      </ul>
+      <h2>Pancreaticobiliary and inhibitory peptides <small>p. 20–40</small></h2>
+      <ul>
+        <li>Duodenal/jejunal <span class="k">I cells</span> release CCK (CCK-1, <span class="k">G<sub>q</sub>–⟨PLC⟩</span>) for fatty acids/peptides/AAs → ↑ gallbladder contraction, ↑ pancreatic enzymes, ↓ gastric emptying, satiety; drives biliary/pancreatitis pain.</li>
+        <li>Duodenal/jejunal <span class="k">S cells</span> release secretin (<span class="k">G<sub>s</sub>–cAMP</span>) at pH &lt;4.5–5 → ↑ CFTR Cl<sup>−</sup> and Cl<sup>−</sup>/HCO<sub>3</sub><sup>−</sup> alkaline duct flow (impaired in <span class="k">cystic fibrosis</span>).</li>
+        <li>ENS VIP relaxes sphincters (LES, Oddi) and raises gut fluid and blood flow; <span class="k">VIPoma</span> causes <span class="k">WDHA syndrome</span> and flushing.</li>
+        <li>D-cell somatostatin (“stasis”) inhibits all GI hormones, secretions, gallbladder contraction, and splanchnic blood flow; <span class="k">octreotide</span> treats NETs, variceal bleeding, and secretory diarrhea.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Match the primary cell of origin to gastrin, CCK, secretin, and somatostatin. <span class="src">Check</span></li>
+      <li>Think: Two patients both have fasting serum gastrin of 400 pg/mL. Patient A has gastric pH 1.2 and rising gastrin after secretin; Patient B has gastric pH 5.0 and falling gastrin after secretin. Name each likely cause. <span class="src">Check</span></li>
+      <li>Think: Why does cystic fibrosis lead to both recurrent pancreatitis and impaired secretin action? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Gastrin: antral G cell; CCK: duodenal/jejunal I cell; secretin: duodenal/jejunal S cell; somatostatin: stomach, intestine, and islet D cell (p. 10, 20, 26, 38).</p>
+    <p><b>2.</b> Patient A has ZES (gastrinoma stimulated by secretin); Patient B has hypochlorhydria from atrophic gastritis or pernicious anemia (normal G cells inhibited by secretin).</p>
+    <p><b>3.</b> Inactive CFTR blocks secretin-driven Cl<sup>−</sup> efflux, Cl<sup>−</sup>/HCO<sub>3</sub><sup>−</sup> exchange, and Na<sup>+</sup>/H<sub>2</sub>O flow, causing thick secretions that obstruct pancreatic ducts (p. 29–31).</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>GI hormones · Summary 2 of 2</span><span><b>Pages 42–53</b> · p. 23</span></div>
+  <h1>Summary: incretins and other GI peptides</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Insulin-related peptides <small>p. 42–47</small></h2>
+      <ul>
+        <li>Duodenal/jejunal <span class="k">K cells</span> secrete GIP (glucose, fat) → ↑ insulin (<span class="k">oral &gt; IV</span> glucose) and adipose triglyceride storage.</li>
+        <li>Ileal/colonic <span class="k">L cells</span> secrete GLP-1 (more potent insulinotrop) → ↑ insulin and β-cell mass, ↓ glucagon, ↓ gastric emptying, ↓ appetite, ↑ muscle insulin sensitivity.</li>
+        <li>Both are inactivated by <span class="k">⟨DPP-IV⟩</span>; receptor agonists (<span class="k">-natide/-glutide</span>) and <span class="k">⟨DPP-IV⟩</span> inhibitors (<span class="k">gliptins</span>) treat type 2 DM with negligible hypoglycemia risk.</li>
+      </ul>
+      <h2>Motility and secretory regulators <small>p. 49–52</small></h2>
+      <ul>
+        <li>Duodenal/jejunal enterochromaffin and <span class="k">Mo cells</span> secrete motilin every <span class="k">100</span> min during fasting → drives <span class="k">MMC</span> (every 90–120 min); <span class="k">erythromycin</span> speeds gastric emptying (gastroparesis, pre-endoscopy).</li>
+        <li><span class="k">Paneth cells</span> in crypts of Lieberkuhn secrete guanylin → ⟨C-type guanylyl cyclase⟩ → ↑ <span class="k">cGMP</span> → ↑ CFTR Cl<sup>−</sup> and fluid output; <i>E. coli</i> <span class="k">heat-stable enterotoxin</span> mimics it to cause diarrhea.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Compare the second messenger and receptor used by secretin versus guanylin to activate CFTR. <span class="src">Check</span></li>
+      <li>Think: Why can erythromycin both treat gastroparesis and cause abdominal cramping and diarrhea? <span class="src">Check</span></li>
+      <li>Think: How do sitagliptin and liraglutide differ in mechanism yet both raise GLP-1 signaling? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Secretin binds a G<sub>s</sub>-coupled GPCR to raise cAMP/PKA (p. 26, 30); guanylin activates ⟨C-type guanylyl cyclase⟩ to raise cGMP (p. 52).</p>
+    <p><b>2.</b> Erythromycin activates motilin receptors, increasing GI smooth muscle motility, which aids gastric emptying in gastroparesis while causing cramping and diarrhea (p. 51).</p>
+    <p><b>3.</b> Sitagliptin (gliptin) inhibits ⟨DPP-IV⟩ to slow endogenous GLP-1/GIP breakdown, whereas liraglutide (-glutide) directly activates GLP-1 receptors (p. 43, 45, 47).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const QR_URL = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+async function renderQRCodes() {
+  const blocks = [...document.querySelectorAll('.drive[data-url]')];
+  if (!blocks.length) return;
+  try {
+    if (!window.qrcode) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = QR_URL; s.onload = done; s.onerror = () => fail(new Error('could not load qrcode-generator'));
+      document.head.append(s);
+    });
+    for (const block of blocks) {
+      const url = block.dataset.url.trim();
+      const target = block.querySelector('.qr');
+      if (!url || !target) continue;
+      const qr = window.qrcode(0, 'M');
+      qr.addData(url);
+      qr.make();
+      target.innerHTML = qr.createSvgTag({ scalable: true, margin: 1 });
+      block.dataset.qr = 'yes';
+    }
+  } catch (e) {
+    document.body.dataset.qrError = e && e.message ? e.message : String(e);
+  }
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await Promise.all([renderDiagrams(), renderQRCodes()]);
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

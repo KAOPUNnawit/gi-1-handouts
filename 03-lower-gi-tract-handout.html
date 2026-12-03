@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lower GI tract · lecture handout</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.legend { margin-top: auto; font-size: .84em; color: var(--muted); border-top: .8pt solid var(--rule); padding-top: 1.5mm }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm; color: var(--ink) }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+</style>
+</head>
+<body data-subject="gi">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>3000268 Alimentary System I · GI Block</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Lower GI tract</h1>
+  <p class="meta">นพ. พรเทพ อังศุวัชรากร · Department of Anatomy, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 03 Lower GI tract.pdf (55 pages; the slides print no numbers, so PDF page numbers are used)</p>
+  <p class="meta">14 topics · 24 past-paper items from AC68–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/gi-1-handouts/03-lower-gi-tract-handout.html"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h5m5 0h1m1 0h4m4 0h1m1 0h7m-37 1h1m5 0h1m1 0h2m1 0h1m1 0h1m3 0h1m1 0h2m1 0h3m1 0h1m3 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h6m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h5m1 0h2m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m1 0h2m3 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m5 0h2m5 0h2m4 0h1m2 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m2 0h1m1 0h1m1 0h1m1 0h2m3 0h2m3 0h2m-29 1h1m1 0h2m1 0h3m1 0h3m2 0h1m1 0h1m4 0h1m1 0h1m2 0h2m2 0h1m2 0h1m1 0h2m-35 1h4m4 0h1m3 0h4m3 0h3m4 0h2m1 0h1m1 0h1m1 0h1m-36 1h7m2 0h2m4 0h1m1 0h2m1 0h2m1 0h1m1 0h1m3 0h4m-33 1h1m2 0h3m2 0h1m1 0h4m1 0h1m2 0h2m2 0h1m1 0h3m2 0h2m3 0h1m-35 1h2m4 0h2m1 0h4m1 0h1m1 0h2m6 0h4m1 0h2m1 0h1m1 0h3m-36 1h1m2 0h2m2 0h5m2 0h2m2 0h2m3 0h1m1 0h8m2 0h1m-37 1h4m2 0h1m1 0h3m1 0h1m4 0h4m7 0h1m3 0h1m1 0h1m-31 1h1m3 0h1m3 0h1m2 0h4m2 0h1m4 0h1m1 0h1m2 0h2m2 0h1m-35 1h1m1 0h2m1 0h2m4 0h2m2 0h6m1 0h1m1 0h1m1 0h3m3 0h2m1 0h1m-37 1h2m1 0h2m2 0h1m1 0h4m3 0h2m1 0h1m1 0h4m1 0h2m2 0h1m3 0h3m-37 1h2m1 0h1m1 0h4m2 0h1m1 0h4m1 0h1m3 0h1m1 0h1m2 0h2m1 0h3m1 0h3m-37 1h1m3 0h1m2 0h1m1 0h1m4 0h1m2 0h1m6 0h1m3 0h1m2 0h2m2 0h1m-36 1h1m2 0h4m2 0h1m1 0h1m1 0h1m3 0h2m2 0h1m1 0h2m1 0h4m1 0h2m3 0h1m-36 1h1m1 0h2m2 0h1m4 0h1m3 0h1m1 0h3m2 0h1m2 0h1m1 0h1m4 0h1m-33 1h3m2 0h1m1 0h2m2 0h2m2 0h2m3 0h4m3 0h1m1 0h2m3 0h1m-36 1h2m2 0h2m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m3 0h1m2 0h5m-35 1h3m1 0h1m2 0h1m2 0h3m3 0h1m3 0h4m1 0h1m1 0h4m1 0h1m1 0h1m-36 1h2m1 0h1m3 0h3m1 0h2m2 0h4m1 0h1m2 0h1m1 0h2m1 0h8m-36 1h3m2 0h1m1 0h1m1 0h1m4 0h2m2 0h2m1 0h1m1 0h3m2 0h2m1 0h4m-36 1h1m1 0h1m1 0h2m4 0h4m2 0h1m3 0h3m1 0h1m2 0h1m1 0h1m1 0h2m-30 1h4m6 0h1m1 0h1m2 0h6m1 0h8m1 0h3m-29 1h2m3 0h3m1 0h1m2 0h5m2 0h2m3 0h1m1 0h3m-37 1h7m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h3m3 0h1m1 0h1m2 0h1m4 0h1m2 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m3 0h1m2 0h1m4 0h1m1 0h6m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m1 0h4m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h5m3 0h1m1 0h1m1 0h4m1 0h1m4 0h1m1 0h1m-33 1h1m5 0h1m3 0h5m1 0h1m2 0h2m4 0h1m3 0h1m1 0h4m-35 1h7m1 0h2m2 0h1m2 0h1m1 0h1m5 0h4m2 0h1m2 0h5"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1XiE_8BaZB8J7R1h4j9fPtBGT4YKh0kFP"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h4m4 0h1m1 0h2m2 0h1m3 0h1m3 0h7m-37 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h6m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h5m1 0h3m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h3m1 0h4m3 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m2 0h1m2 0h1m3 0h1m3 0h3m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m1 0h3m3 0h3m3 0h1m2 0h2m-29 1h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m-37 1h1m1 0h1m2 0h1m5 0h3m2 0h1m1 0h1m3 0h1m1 0h4m1 0h2m3 0h3m-37 1h2m1 0h4m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m1 0h2m1 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m1 0h2m9 0h2m4 0h2m-34 1h1m2 0h4m1 0h3m1 0h2m2 0h1m2 0h2m3 0h1m3 0h1m1 0h2m1 0h2m1 0h1m-37 1h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h4m1 0h2m1 0h3m2 0h5m1 0h1m1 0h2m-31 1h3m2 0h2m2 0h2m2 0h5m1 0h4m1 0h1m2 0h4m-37 1h2m2 0h1m4 0h1m1 0h4m2 0h1m1 0h2m2 0h2m2 0h7m1 0h2m-37 1h2m1 0h1m2 0h4m7 0h1m1 0h2m7 0h1m1 0h3m-33 1h1m2 0h3m1 0h2m2 0h2m1 0h1m5 0h1m3 0h1m1 0h4m1 0h1m3 0h2m-37 1h2m2 0h3m8 0h1m1 0h1m2 0h1m1 0h3m2 0h7m2 0h1m-37 1h1m2 0h2m4 0h1m1 0h4m3 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-34 1h2m4 0h1m3 0h1m4 0h1m4 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m4 0h2m3 0h1m1 0h1m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m4 0h1m-35 1h3m1 0h7m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m1 0h1m1 0h2m3 0h2m7 0h3m1 0h2m4 0h1m1 0h4m1 0h1m-35 1h7m1 0h3m3 0h4m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-34 1h1m3 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-37 1h2m1 0h1m2 0h2m5 0h1m2 0h1m1 0h8m1 0h3m1 0h1m2 0h1m1 0h1m-33 1h2m3 0h2m4 0h2m5 0h1m1 0h1m4 0h1m3 0h1m-34 1h7m1 0h1m2 0h1m2 0h1m4 0h2m2 0h2m3 0h5m1 0h2m-28 1h2m1 0h2m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m-33 1h7m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m6 0h1m1 0h3m2 0h1m2 0h2m2 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h2m4 0h1m1 0h3m3 0h1m1 0h6m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h3m8 0h1m1 0h1m3 0h2m2 0h1m1 0h1m-35 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h3m2 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m4 0h2m1 0h1m3 0h1m4 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h9m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1"/></svg><span>All GI I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about"><b>How to use this handout:</b> Built for GoodNotes during first-contact lectures. Every page shows the lecturer's own slides whole at the top as your primary source, paired with concise tape-ready bullets, optional AI diagrams, a 5 mm dotted notes margin, tagged past-paper questions, an upside-down answer key, and matching medical drama episodes.</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Extent of the lower GI tract and the duodenojejunal junction</td><td>4–7</td><td>2</td></tr>
+    <tr><td>2</td><td>Jejunum versus ileum</td><td>8–11</td><td>3</td></tr>
+    <tr><td>3</td><td>Small-intestine wall, circular folds and blood vessels</td><td>12–15</td><td>4</td></tr>
+    <tr><td>4</td><td>Small intestine: lymph, nerves and clinical anatomy</td><td>16–19</td><td>5</td></tr>
+    <tr><td>5</td><td>Colon: parts, features and peritoneal relations</td><td>21–23</td><td>6</td></tr>
+    <tr><td>6</td><td>Cecum and vermiform appendix</td><td>24–27</td><td>7</td></tr>
+    <tr><td>7</td><td>Ascending, transverse and descending colon</td><td>28–31</td><td>8</td></tr>
+    <tr><td>8</td><td>Sigmoid colon and rectum</td><td>32–34</td><td>9</td></tr>
+    <tr><td>9</td><td>Peritoneal reflections of the rectum</td><td>35–37</td><td>10</td></tr>
+    <tr><td>10</td><td>Anal canal and anal sphincters</td><td>38–40</td><td>11</td></tr>
+    <tr><td>11</td><td>Arterial supply of the appendix and colon</td><td>41–42</td><td>12</td></tr>
+    <tr><td>12</td><td>Colon: veins, referred pain and lymph</td><td>43–45</td><td>13</td></tr>
+    <tr><td>13</td><td>Rectum and anal canal: vessels and the pectinate line</td><td>46–49</td><td>14</td></tr>
+    <tr><td>14</td><td>Clinical application</td><td>51–54</td><td>15</td></tr>
+    <tr><td></td><td>Summary 1: small intestine</td><td>4–19</td><td>16</td></tr>
+    <tr><td></td><td>Summary 2: colon, rectum and anal canal</td><td>21–54</td><td>17</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Lower GI tract · Topic 1 of 14</span><span><b>Pages 4–7</b> · p. 2</span></div>
+  <h1>Extent of the lower GI tract and the duodenojejunal junction</h1>
+  <div class="slides">
+    <figure class="slide" data-page="4"><img src="03-lower-gi-tract-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="03-lower-gi-tract-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="03-lower-gi-tract-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Parts and origin <small>p. 4</small></h2>
+      <ul>
+        <li>The lower GI tract comes from the <span class="k">midgut and hindgut</span>.</li>
+        <li>Order: jejunum → ileum → colon → anus.</li>
+      </ul>
+      <h2>Extent of the jejunum and ileum <small>p. 6</small></h2>
+      <ul>
+        <li>They start at the <span class="k">ligament of Treitz</span>, which lies at <span class="k">L2</span>, 2–3 cm left of the midline.</li>
+        <li>They end at the <span class="k">ileocecal valve</span>, at McBurney's point.</li>
+        <li>Combined length 6–7 m.</li>
+      </ul>
+      <h2>Peritoneal recesses <small>p. 7</small></h2>
+      <ul>
+        <li>Duodenal folds at the duodenojejunal junction bound the superior and inferior duodenal fossae and the <span class="k">paraduodenal fossa</span>.</li>
+        <li>The mesentericoparietal recess lies behind the root of the mesentery, which carries the <span class="k">superior mesenteric artery</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Where is the Ligament of Treitz located? <span class="src">AC74</span>
+        <div class="opts"><span>A. ileum-cecum</span><span>B. rectum-anus</span><span>C. duodenum-jejunum</span><span>D. pylorus-duodenum</span><span>E. esophagus-cardia</span></div></li>
+      <li>Which artery runs in the root of the mesentery behind which the mesentericoparietal recess lies? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> The jejunum begins at the ligament of Treitz, so the ligament marks the duodenojejunal junction (p. 6); the ileocecal valve ends the ileum.</p>
+    <p><b>2.</b> The superior mesenteric artery (p. 7).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Lower GI tract · Topic 2 of 14</span><span><b>Pages 8–11</b> · p. 3</span></div>
+  <h1>Jejunum versus ileum</h1>
+  <div class="slides">
+    <figure class="slide" data-page="8"><img src="03-lower-gi-tract-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="03-lower-gi-tract-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="03-lower-gi-tract-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="03-lower-gi-tract-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Position <small>p. 9–11</small></h2>
+      <ul>
+        <li>Jejunum lies mostly in the <span class="k">left upper quadrant</span><br>* whereas the ileum lies mostly in the right lower quadrant.</li>
+      </ul>
+      <h2>Wall and mesentery <small>p. 8</small></h2>
+      <ul>
+        <li>Jejunum: diameter 2–4 cm, <span class="k">thick and heavy</span> wall, deeper red, greater vascularity.</li>
+        <li>Ileum: diameter 2–3 cm, thin and light wall, paler pink, <span class="k">more mesenteric fat</span>.</li>
+      </ul>
+      <h2>Vessels <small>p. 8</small></h2>
+      <ul>
+        <li>Jejunum: <span class="k">long vasa recta</span> from a few large arcade loops.</li>
+        <li>Ileum: short vasa recta from <span class="k">many short loops</span> of arcades.</li>
+      </ul>
+      <h2>Mucosa <small>p. 8</small></h2>
+      <ul>
+        <li>Jejunum: circular folds large, high and closely packed; villi <span class="k">tall</span>; few lymphoid nodules.</li>
+        <li>Ileum: folds low and sparse, <span class="k">absent distally</span>; villi short; many lymphoid nodules.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In the ileum, what feature is more abundant compared to the jejunum? <span class="src">AC72 · AC77</span>
+        <div class="opts"><span>A. Arterial arcade</span><span>B. Height of semicircular folds</span><span>C. Diameter</span><span>D. Length of villi</span><span>E. Vascularity</span></div></li>
+      <li>Which is true about the comparison of the jejunum and the ileum? <span class="src">AC74</span>
+        <div class="opts"><span>A. Vasa recta in the ileum is longer than in the jejunum</span><span>B. The color of the jejunum is paler than the ileum</span><span>C. Plicae circulares in jejunum is taller than the ileum</span><span>D. There is more mesenteric fat in the jejunum than in the ileum</span><span>E. There is more lymphoid… in the jejunum than in the ileum</span></div></li>
+      <li>Which statement is incorrect about jejunum compared to ileum? <span class="gloss">(A. has plicae semilunares; B. has fewer arcades; C. has longer villi; D. has a larger diameter)</span> <span class="src">AC78</span>
+        <div class="opts"><span>A. มี plicae semilunaris</span><span>B. มี arcade น้อยกว่า</span><span>C. มี villi ยาวกว่า</span><span>D. มี diameter ยาวกว่า</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The ileum has many short arcade loops; the jejunum has taller folds, longer villi, wider diameter and more vessels (p. 8). AC72 offered "loop of arcade" as option E.</p>
+    <p><b>2. C</b> Jejunal folds are large and tall. The ileum has shorter vasa recta, paler color, more fat and more lymphoid nodules (p. 8).</p>
+    <p><b>3. A</b> Plicae semilunares are colonic folds; the jejunum has plicae circulares. B, C and D are true of the jejunum (p. 8). Recall note: only four options were recalled.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Lower GI tract · Topic 3 of 14</span><span><b>Pages 12–15</b> · p. 4</span></div>
+  <h1>Small-intestine wall, circular folds and blood vessels</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="03-lower-gi-tract-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="03-lower-gi-tract-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="03-lower-gi-tract-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="03-lower-gi-tract-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Wall layers <small>p. 12</small></h2>
+      <ul>
+        <li>Lumen outward: mucosa → submucosa → <span class="k">muscularis externa</span> (circular, then longitudinal) → subserosa → serosa.</li>
+        <li>Submucosal (<span class="k">Meissner</span>) plexus in the submucosa; myenteric (<span class="k">Auerbach</span>) plexus between the muscle layers.</li>
+        <li>The ileum carries aggregated lymphoid nodules (<span class="k">Peyer's patches</span>).</li>
+      </ul>
+      <h2>Folds on endoscopy <small>p. 13</small></h2>
+      <ul>
+        <li>Jejunum shows <span class="k">closely packed</span> circular folds<br>* whereas the ileum looks almost <span class="k">smooth</span>.</li>
+      </ul>
+      <h2>Arteries and veins <small>p. 14–15</small></h2>
+      <ul>
+        <li><span class="k">Jejunal and ileal</span> arteries from the SMA → arterial arcades → vasa recta (straight arteries).</li>
+        <li>Matching veins → <span class="k">superior mesenteric vein</span>, which joins the splenic vein → hepatic portal vein.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the difference of small bowel and large bowel? <span class="gloss">(A. has circular folds; C. walls consist of mucosa, submucosa, muscularis and serosa; D. receives parasympathetic fibres from the vagus)</span> <span class="src">AC68</span>
+        <div class="opts"><span>A. มี circular fold</span><span>B. They are covered by parietal peritoneum.</span><span>C. Walls ประกอบด้วย mucosa submucosa muscular serosa</span><span>D. Parasympathetic รับมาจาก vagus</span></div></li>
+      <li>A 38-year-old woman referred for capsule endoscopy. The endoscopy reveals an intestinal segment with abundant tall circular folds and rich mucosal vascularity. Which of the following statements about this segment is most likely incorrect? <span class="src">AC80</span>
+        <div class="opts"><span>A. It contains tall, closely spaced circular folds that persist even when the bowel is distended.</span><span>B. It has long straight arterial branches supplying its wall from a few vascular arcades.</span><span>C. It has thicker walls and a wider lumen relative to other segments of the small intestine.</span><span>D. It contains semilunar mucosal folds associated with haustral sacculations.</span><span>E. It is typically located in the left upper quadrant of the abdomen.</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Cells at Work! S2E2 “Acquired Immunity / Peyer's Patch” (Peyer's patch): U-1146 tours the small intestine with AE3083 and NT4201 until Campylobacter bacteria invade and take an intestinal epithelial cell hostage.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Circular folds (plicae circulares) belong to the small bowel (p. 12–13). Both bowels share the four wall layers, so C is no difference.</p>
+    <p><b>2. D</b> Tall folds and rich vessels mean jejunum. Semilunar folds and haustra belong to the colon; A, B, C and E describe the jejunum (p. 8, 13).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Lower GI tract · Topic 4 of 14</span><span><b>Pages 16–19</b> · p. 5</span></div>
+  <h1>Small intestine: lymph, nerves and clinical anatomy</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="03-lower-gi-tract-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="03-lower-gi-tract-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="03-lower-gi-tract-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="03-lower-gi-tract-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Lymph drainage <small>p. 16</small></h2>
+      <ul>
+        <li>Lymph from the jejunum and ileum → nodes within the <span class="k">mesentery</span> → superior mesenteric nodes.</li>
+      </ul>
+      <h2>Nerve supply <small>p. 17</small></h2>
+      <ul>
+        <li>Sympathetic: lateral horn of <span class="k">T8–T10</span> → abdominopelvic splanchnic nerve → <span class="k">superior mesenteric ganglion</span> → periarterial plexus around the SMA.</li>
+        <li>Parasympathetic: dorsal vagal nucleus → <span class="k">posterior vagal trunk</span>.</li>
+        <li>Visceral pain fibres return with the sympathetic fibres to the same cord segments.</li>
+      </ul>
+      <h2>Clinical anatomy <small>p. 18–19</small></h2>
+      <ul>
+        <li>Small bowel ischemia: the photo shows dusky, <span class="k">dark</span> loops of bowel.</li>
+        <li>Meckel diverticulum: an <span class="k">ileal</span> diverticulum on the <span class="k">antimesenteric border</span>, which may connect to the umbilicus.</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Meckel diverticulum follows the rule of 2s: about 2% of people, about 2 feet from the ileocecal valve, may hold ectopic gastric tissue; classic sign is painless rectal bleeding in a young child.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient has Meckel's diverticulum. It can be found in which part of the intestine? <span class="src">AC73</span>
+        <div class="opts"><span>A. Ileum</span><span>B. Cecum</span><span>C. Rectum</span><span>D. Jejunum</span><span>E. Duodenum</span></div></li>
+      <li>Which ganglion holds the sympathetic synapse for the jejunum and ileum? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S8E3 “Take the Lead” (mesenteric ischemia): Alex takes on a patient whose intestines are starved of blood by mesenteric ischemia, poor blood flow to the bowel.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Meckel diverticulum is an ileal diverticulum on the antimesenteric border (p. 19); it is not in the jejunum or colon.</p>
+    <p><b>2.</b> The superior mesenteric ganglion, reached through the abdominopelvic splanchnic nerve from T8–T10 (p. 17).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Lower GI tract · Topic 5 of 14</span><span><b>Pages 21–23</b> · p. 6</span></div>
+  <h1>Colon: parts, features and peritoneal relations</h1>
+  <div class="slides">
+    <figure class="slide" data-page="21"><img src="03-lower-gi-tract-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="03-lower-gi-tract-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="03-lower-gi-tract-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Parts <small>p. 21</small></h2>
+      <ul>
+        <li>Length about <span class="k">1.5</span> m.</li>
+        <li>Cecum and appendix → ascending → transverse → descending → sigmoid colon → rectum → anal canal.</li>
+        <li>Features of the colon: <span class="k">omental appendices</span>, <span class="k">taenia coli</span> and <span class="k">haustra</span>.</li>
+      </ul>
+      <h2>Peritoneal relations <small>p. 22</small></h2>
+      <ul>
+        <li><span class="k">Intraperitoneal</span>: cecum, transverse colon, sigmoid colon.</li>
+        <li><span class="k">Retroperitoneal</span>: ascending and descending colon.</li>
+      </ul>
+      <h2>Ileocecal valve <small>p. 23</small></h2>
+      <ul>
+        <li>Colonoscopy shows the <span class="k">frenulum</span> of the valve and the ileocecal orifice.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Abdominal CT found air density around left kidney, air from intestinal perforation come from which part of the colon? <span class="src">AC78</span>
+        <div class="opts"><span>A. Transverse colon</span><span>B. Descending colon</span><span>C. Ascending colon</span><span>D. Sigmoid colon</span><span>E. Cecum</span></div></li>
+      <li>A patient underwent colonoscopy reaching the ileum and did a polypectomy. After the operation, he is found to have pneumoretroperitoneum. Which structure was most likely perforated during the procedure? <span class="src">AC81</span>
+        <div class="opts"><span>A. Caecum</span><span>B. Sigmoid colon</span><span>C. Descending colon</span><span>D. Ileum</span><span>E. Transverse colon</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Retroperitoneal air beside the left kidney comes from the descending colon (p. 22). Transverse and sigmoid colon are intraperitoneal.</p>
+    <p><b>2. C</b> Of the options only the descending colon is retroperitoneal (p. 22). Cecum, sigmoid and transverse colon are intraperitoneal. No official key was found.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Lower GI tract · Topic 6 of 14</span><span><b>Pages 24–27</b> · p. 7</span></div>
+  <h1>Cecum and vermiform appendix</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="03-lower-gi-tract-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="03-lower-gi-tract-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="03-lower-gi-tract-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="03-lower-gi-tract-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cecum <small>p. 24</small></h2>
+      <ul>
+        <li>A <span class="k">blind pouch</span> about 7.5 cm long, intraperitoneal in the right iliac fossa.</li>
+        <li>Receives the ileum at the <span class="k">ileocecal orifice</span>, which has upper and lower lips, and the opening of the appendix.</li>
+      </ul>
+      <h2>Appendix <small>p. 25</small></h2>
+      <ul>
+        <li>Lies inferior to the ileocecal valve, at <span class="k">McBurney's point</span>; length 6–10 cm.</li>
+        <li>Mesoappendix: triangular, derived from the mesentery of the <span class="k">terminal ileum</span>, carries the blood vessels.</li>
+      </ul>
+      <h2>Positions <small>p. 26–27</small></h2>
+      <ul>
+        <li><span class="k">Retrocecal</span> 64% → pelvic 32% → subcecal 2% → pre-ileal 1% → postileal 0.5%.</li>
+        <li>Superior and inferior ileocecal recesses and a recess behind the cecum surround it.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which position of the vermiform appendix is the most common? <span class="src">Check</span></li>
+      <li>The mesoappendix is derived from the mesentery of which segment? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Retrocecal, 64%; pelvic is next at 32% (p. 26).</p>
+    <p><b>2.</b> The terminal ileum (p. 25).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Lower GI tract · Topic 7 of 14</span><span><b>Pages 28–31</b> · p. 8</span></div>
+  <h1>Ascending, transverse and descending colon</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="03-lower-gi-tract-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="03-lower-gi-tract-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="03-lower-gi-tract-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="03-lower-gi-tract-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Ascending and descending colon <small>p. 28, 31</small></h2>
+      <ul>
+        <li>Ascending colon: retroperitoneal, with the <span class="k">right paracolic gutter</span> beside it.</li>
+        <li>Descending colon: retroperitoneal, with the <span class="k">left paracolic gutter</span> beside it.</li>
+        <li>The transverse mesocolon separates the <span class="k">supracolic</span> from the infracolic compartment.</li>
+      </ul>
+      <h2>Flexures and the transverse colon <small>p. 29–30</small></h2>
+      <ul>
+        <li>Hepatic (right colic) flexure at <span class="k">T9–T10</span>.</li>
+        <li>The transverse colon is <span class="k">intraperitoneal</span>, hung on the transverse mesocolon.</li>
+        <li>Splenic (left colic) flexure is tied to the diaphragm by the <span class="k">phrenicocolic ligament</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 67-year-old man undergoes a colonoscopy with intraluminal polypectomy of a lesion identified 10 cm proximal to the ileocecal valve. 4 hours later, he develops worsening right-sided abdominal pain. A contrast-enhanced abdominal CT scan demonstrates subtle pneumoretroperitoneum in the right paracolic gutter. Which of the following segments is most likely injured in this patient? <span class="src">AC80</span>
+        <div class="opts"><span>A. Descending colon</span><span>B. Cecum</span><span>C. Ascending colon</span><span>D. Transverse colon</span><span>E. Sigmoid colon</span></div></li>
+      <li>Which ligament ties the splenic flexure to the diaphragm? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Retroperitoneal air in the right paracolic gutter means the ascending colon (p. 28). The cecum is intraperitoneal (p. 24).</p>
+    <p><b>2.</b> The phrenicocolic ligament (p. 29).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Lower GI tract · Topic 8 of 14</span><span><b>Pages 32–34</b> · p. 9</span></div>
+  <h1>Sigmoid colon and rectum</h1>
+  <div class="slides">
+    <figure class="slide" data-page="32"><img src="03-lower-gi-tract-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="03-lower-gi-tract-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="03-lower-gi-tract-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Rectosigmoid junction <small>p. 32</small></h2>
+      <ul>
+        <li>The sigmoid colon becomes the rectum at the level of <span class="k">S3</span>.</li>
+      </ul>
+      <h2>Rectum <small>p. 33</small></h2>
+      <ul>
+        <li>Extraperitoneal: no omental appendices, no mesentery, <span class="k">no haustra</span>.</li>
+        <li>The taeniae coli spread out to form the <span class="k">longitudinal rectal muscle</span>.</li>
+        <li>Length about 12 cm; S-shaped from the side, following the <span class="k">sacral curve</span> and the puborectalis muscle (80° anorectal angle).</li>
+      </ul>
+      <h2>Transverse rectal folds <small>p. 34</small></h2>
+      <ul>
+        <li>Two folds on the left and one on the right, the <span class="k">valve of Houston</span>, level with the anterior peritoneal reflection.</li>
+        <li>The folds are thickened <span class="k">circular muscle</span>; the rectal ampulla lies below them.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which structure can be found in rectum? <span class="src">AC73</span>
+        <div class="opts"><span>A. Tenia coli</span><span>B. Haustra coli</span><span>C. Plicae circularis</span><span>D. Houston's valve</span><span>E. Omental appendices</span></div></li>
+      <li>Which statement is incorrect about the large intestine? <span class="src">AC78</span>
+        <div class="opts"><span>A. tenia coli is formed by inner circular smooth muscle</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> The rectum has transverse folds, including Houston's valve (p. 34), but no taeniae, haustra or omental appendices (p. 33).</p>
+    <p><b>2. A</b> Taeniae coli are longitudinal muscle bands that spread out into the longitudinal rectal muscle (p. 33). Recall note: the other options were not recalled.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Lower GI tract · Topic 9 of 14</span><span><b>Pages 35–37</b> · p. 10</span></div>
+  <h1>Peritoneal reflections of the rectum</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="03-lower-gi-tract-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="03-lower-gi-tract-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="03-lower-gi-tract-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Peritoneal cover <small>p. 35</small></h2>
+      <ul>
+        <li>Anterior surface: the peritoneum ends at the <span class="k">distal 1/3</span>.</li>
+        <li>Lateral surfaces: the peritoneum ends at the <span class="k">proximal 1/3</span>.</li>
+      </ul>
+      <h2>Pouches and fossae <small>p. 35–37</small></h2>
+      <ul>
+        <li>Male: anterior reflection onto the bladder → <span class="k">rectovesical pouch</span>.</li>
+        <li>Female: anterior reflection onto the uterus → <span class="k">rectouterine pouch</span> (pouch of Douglas, cul-de-sac).</li>
+        <li>Posterior: the <span class="k">pararectal</span> fossae.</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] A firm anterior rectal shelf on digital rectal examination (Blumer shelf) means peritoneal metastasis in the pouch between the rectum and the bladder or uterus, classically from gastric cancer.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A male patient with gastric cancer undergoes a digital rectal examination, and a prominent anterior rectal shelf is discovered. Which of the following locations is the most likely metastatic site for cancer? <span class="src">AC77</span>
+        <div class="opts"><span>A. Pouch of Douglas</span><span>B. Rectouterine pouch</span><span>C. Pararectal fossa</span><span>D. Retrorectal space</span><span>E. Bladder trigone</span></div></li>
+      <li>ผญ.เจอก้อน หน้าต่อ rectum ถามว่าจะ metastasis ไปไหนได้บ้าง <span class="gloss">(A woman has a mass anterior to the rectum. Where can it metastasize?)</span> <span class="src">AC78</span>
+        <div class="opts"><span>A. Douglas pouch</span><span>B. Morrison pouch</span><span>C. Rectovesical pouch</span><span>D. Pararectal fossa</span><span>E. Epiploic foramen</span></div></li>
+      <li>A 62-year-old male patient undergoes an MRI which shows a tumor with lateral extension through the muscularis propria and into the mesorectal fat, without invasion into anterior structures such as the bladder or prostate. Which of the following spaces is most likely involved in this case? <span class="src">AC80</span>
+        <div class="opts"><span>A. Morrison pouch</span><span>B. Rectovesical pouch</span><span>C. Rectouterine pouch</span><span>D. Pararectal fossa</span><span>E. Vesicouterine pouch</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> (peer key). Recall note: a male anterior shelf lies in the rectovesical pouch (p. 35), which the recalled options lack; A and B are female.</p>
+    <p><b>2. A</b> In a woman the pouch anterior to the rectum is the rectouterine pouch of Douglas (p. 35); the rectovesical pouch is male.</p>
+    <p><b>3. D</b> Lateral spread beside the rectum, sparing the bladder and prostate in front, enters the pararectal fossa (p. 35–36).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Lower GI tract · Topic 10 of 14</span><span><b>Pages 38–40</b> · p. 11</span></div>
+  <h1>Anal canal and anal sphincters</h1>
+  <div class="slides">
+    <figure class="slide" data-page="38"><img src="03-lower-gi-tract-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="03-lower-gi-tract-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="03-lower-gi-tract-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Anal canal <small>p. 38</small></h2>
+      <ul>
+        <li>Length 2.5–3.5 cm, where the hindgut joins the proctoderm.</li>
+        <li>Anal columns (Morgagni) hold terminal branches of the <span class="k">superior rectal</span> artery and vein.</li>
+        <li>Anal crypts receive the openings of the anal <span class="k">glands</span>; anal valves and sinuses lie between the columns.</li>
+        <li>Landmarks downward: <span class="k">pectinate (dentate) line</span> → pecten → anocutaneous line.</li>
+      </ul>
+      <h2>Internal anal sphincter <small>p. 39</small></h2>
+      <ul>
+        <li>Thickened <span class="k">circular</span> layer over the proximal 2/3; involuntary.</li>
+        <li>Sympathetic → contraction; parasympathetic → <span class="k">relaxation</span>, as when the rectal ampulla distends (rectoanal inhibitory reflex, RAIR).</li>
+      </ul>
+      <h2>External anal sphincter <small>p. 40</small></h2>
+      <ul>
+        <li><span class="k">Voluntary</span>; covers the distal 2/3, from the perineal body in front to the coccyx behind.</li>
+        <li>Three zones: <span class="k">deep, superficial, subcutaneous</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which sphincter is voluntary? <span class="src">AC68</span>
+        <div class="opts"><span>A. Sphincter of Oddi</span><span>B. Internal anal sphincter</span><span>C. External anal sphincter</span><span>D. Upper esophageal sphincter</span><span>E. Lower esophageal sphincter</span></div></li>
+      <li>Which reflex relaxes the internal anal sphincter when the rectal ampulla distends? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> The external anal sphincter is voluntary (p. 40); the internal anal sphincter is involuntary smooth muscle (p. 39).</p>
+    <p><b>2.</b> The rectoanal inhibitory reflex (RAIR), mediated by parasympathetic relaxation (p. 39).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Lower GI tract · Topic 11 of 14</span><span><b>Pages 41–42</b> · p. 12</span></div>
+  <h1>Arterial supply of the appendix and colon</h1>
+  <div class="slides">
+    <figure class="slide" data-page="41"><img src="03-lower-gi-tract-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="03-lower-gi-tract-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Appendix <small>p. 41</small></h2>
+      <ul>
+        <li>The <span class="k">appendicular artery</span> arises from the ileocolic artery (SMA), which also gives the anterior and posterior cecal arteries.</li>
+      </ul>
+      <h2>Two systems for the colon <small>p. 42</small></h2>
+      <ul>
+        <li>SMA: cecum, ascending colon and the <span class="k">proximal 2/3</span> of the transverse colon, through ileocolic, right colic and middle colic arteries.</li>
+        <li>IMA: the <span class="k">distal 1/3</span> of the transverse colon, descending and sigmoid colon, rectum.</li>
+        <li>IMA branches: <span class="k">left colic</span> (descending colon), sigmoid arteries and superior rectal artery.</li>
+        <li>A <span class="k">marginal artery</span> links the colic arteries along the colon and sends arteriae rectae to the wall.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which part of the intestine is not supplied by the inferior mesenteric artery? <span class="src">AC75</span>
+        <div class="opts"><span>A. Cecum</span><span>B. Sigmoid intestine</span><span>C. Descending colon</span><span>D. Splenic flexure</span></div></li>
+      <li>Descending colon is supplied by which of the following arteries? <span class="src">AC77</span>
+        <div class="opts"><span>A. Right colic artery</span><span>B. Middle colic artery</span><span>C. Left colic artery</span><span>D. Ileocolic artery</span><span>E. Inferior pancreaticoduodenal artery</span></div></li>
+      <li>A patient underwent a descending colectomy, which is the artery that needs to be ligated, ensuring no blood supply to the region? <span class="src">AC81</span>
+        <div class="opts"><span>A. SMA</span><span>B. Left colic</span><span>C. Middle colic</span><span>D. Right colic</span><span>E. IMA</span></div></li>
+      <li>Which structure is not found in small bowel? <span class="src">AC71</span>
+        <div class="opts"><span>A. Vasa recta</span><span>B. Arterial arcade</span><span>C. Marginal artery</span><span>D. Plica circularis</span><span>E. Mucosal lymphoid tissue</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The cecum is SMA territory (p. 42). Splenic flexure, descending and sigmoid colon lie in the distal, IMA territory. Recall note: options recalled incompletely.</p>
+    <p><b>2. C</b> The left colic branch of the IMA supplies the descending colon (p. 42); right, middle colic and ileocolic are SMA branches.</p>
+    <p><b>3. B</b> The left colic artery is the descending colon's own supply (p. 42); tying the IMA would also cut sigmoid and rectal supply. No official key was found.</p>
+    <p><b>4. C</b> The marginal artery runs along the colon (p. 42). Vasa recta, arcades, circular folds and lymphoid tissue are small-bowel features (p. 8).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Lower GI tract · Topic 12 of 14</span><span><b>Pages 43–45</b> · p. 13</span></div>
+  <h1>Colon: veins, referred pain and lymph</h1>
+  <div class="slides">
+    <figure class="slide" data-page="43"><img src="03-lower-gi-tract-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="03-lower-gi-tract-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="03-lower-gi-tract-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Veins <small>p. 43</small></h2>
+      <ul>
+        <li>Ileocolic, right colic and middle colic veins → <span class="k">superior mesenteric vein</span>.</li>
+        <li>Left colic, sigmoid and superior rectal veins → <span class="k">inferior mesenteric vein</span> → splenic vein.</li>
+      </ul>
+      <h2>Referred pain levels <small>p. 44</small></h2>
+      <ul>
+        <li>Small intestine <span class="k">T8–T10</span>; cecum and appendix <span class="k">T10</span>, the dermatome of the umbilicus.</li>
+        <li>Transverse colon T11; descending colon <span class="k">T12–L1</span>.</li>
+      </ul>
+      <h2>Lymph <small>p. 45</small></h2>
+      <ul>
+        <li>Epicolic → paracolic → intermediate colic nodes → <span class="k">superior and inferior mesenteric</span> nodes, along the arteries.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Where does the pain from inflammation of jejunum refer to? <span class="src">AC70</span>
+        <div class="opts"><span>A. Back</span><span>B. Epigastrium</span><span>C. Periumbilicus</span><span>D. Suprapubic</span><span>E. Retro-sternum</span></div></li>
+      <li>A patient has an inflammation, limited within muscularis propria and not involves parietal peritoneum, in ascending colon. Where should he perceive pain? <span class="src">AC68</span>
+        <div class="opts"><span>A. Shoulder</span><span>B. Back</span><span>C. Umbilicus</span><span>D. Epigastrium</span><span>E. Hypogastrium</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Small-intestine pain refers to T8–T10, centred on the umbilicus (p. 44); epigastric pain belongs to foregut organs (T6–T9).</p>
+    <p><b>2. C</b> Visceral pain only, since the parietal peritoneum is spared; the ascending colon refers to T10, the umbilicus (p. 44).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Lower GI tract · Topic 13 of 14</span><span><b>Pages 46–49</b> · p. 14</span></div>
+  <h1>Rectum and anal canal: vessels and the pectinate line</h1>
+  <div class="slides">
+    <figure class="slide" data-page="46"><img src="03-lower-gi-tract-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="03-lower-gi-tract-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="03-lower-gi-tract-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="03-lower-gi-tract-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Arteries and veins <small>p. 46–47</small></h2>
+      <ul>
+        <li>Arteries: <span class="k">superior rectal</span> (from the IMA), middle rectal and inferior rectal arteries.</li>
+        <li>The upper vein drains via the IMV → <span class="k">portal</span> system; middle and inferior rectal veins → caval system.</li>
+        <li>The rectal venous plexus is a site of <span class="k">portocaval anastomosis</span>.</li>
+      </ul>
+      <h2>Above versus below the pectinate line <small>p. 48–49</small></h2>
+      <ul>
+        <li>Above: IMA arteries, <span class="k">portal</span> veins, visceral nerves (mixed sympathetic and parasympathetic), lymph → <span class="k">internal iliac</span> nodes.</li>
+        <li>Below: inferior rectal arteries, caval veins, <span class="k">somatic</span> motor and sensory nerves, lymph → <span class="k">superficial inguinal</span> nodes.</li>
+        <li>The line separates the "visceral" from the "parietal" anal canal.</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Internal hemorrhoids arise above the pectinate line and are painless; external hemorrhoids arise below it and hurt, because the pudendal nerve supplies the skin below.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Lymph from a lesion below the pectinate line drains first to which nodes? <span class="src">Check</span></li>
+      <li>Think: why can portal hypertension dilate the rectal venous plexus? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The superficial inguinal nodes; above the line lymph goes to the internal iliac nodes (p. 48–49).</p>
+    <p><b>2.</b> The superior rectal vein drains to the portal system and the middle and inferior rectal veins to the caval system, so the plexus links them (p. 47).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Lower GI tract · Topic 14 of 14</span><span><b>Pages 51–54</b> · p. 15</span></div>
+  <h1>Clinical application</h1>
+  <div class="slides">
+    <figure class="slide" data-page="51"><img src="03-lower-gi-tract-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="03-lower-gi-tract-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="03-lower-gi-tract-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="03-lower-gi-tract-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Acute appendicitis <small>p. 51</small></h2>
+      <ul>
+        <li>The drawing shows an inflamed appendix behind the cecum, lying on the <span class="k">psoas</span> and iliacus muscles.</li>
+      </ul>
+      <h2>Diverticulosis <small>p. 52</small></h2>
+      <ul>
+        <li>Diverticula bulge out through the <span class="k">circular muscle</span> between the taeniae coli, beside the appendices epiploicae.</li>
+      </ul>
+      <h2>Colonic polyp <small>p. 53</small></h2>
+      <ul>
+        <li>Colonoscopy shows a <span class="k">lobulated</span> mucosal mass projecting into the lumen.</li>
+      </ul>
+      <h2>Volvulus <small>p. 54</small></h2>
+      <ul>
+        <li>The <span class="k">sigmoid</span> loop twists on its mesentery and then dilates.</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] A retrocecal appendix irritates the muscle beneath it, so passive hip extension hurts (<span class="k">psoas</span> sign); classic appendicitis pain starts periumbilical, then moves to McBurney's point.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ผู้ป่วยมีอาการปวดท้อง ถ่ายเป็นเลือด คลำเจอก้อนที่ท้องบริเวณ left lower quadrant จากอาการดังกล่าว ผู้ป่วยมีโอกาสเป็นมะเร็งที่ส่วนใด <span class="gloss">(Abdominal pain, bloody stool and a mass in the left lower quadrant: which segment most likely has the cancer?)</span> <span class="src">AC70</span>
+        <div class="opts"><span>A. Sigmoid colon</span><span>B. Cecum</span><span>C. Transverse colon</span><span>D. Ascending colon</span><span>E. Rectum</span></div></li>
+      <li>Which part of the colon is most susceptible to volvulus? <span class="src">AC79</span>
+        <div class="opts"><span>A. Sigmoid colon</span><span>B. Descending colon</span><span>C. Ascending colon</span><span>D. Transverse colon</span><span>E. Rectum</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S4E1 “Frontline: Part One” (diverticulitis): While treating Walter, a man with symptoms of diverticulitis, Morgan discovers he has COVID, so she and Nurse Petringa have been exposed.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> A palpable left lower quadrant mass fits the sigmoid colon (p. 32); the rectum lies deep in the pelvis, below palpation.</p>
+    <p><b>2. A</b> The sigmoid colon is intraperitoneal on a mesentery that can twist (p. 22, 54); ascending and descending colon are fixed retroperitoneally.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Lower GI tract · Summary 1 of 2</span><span><b>Pages 4–19</b> · p. 16</span></div>
+  <h1>Summary 1: small intestine</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Extent <small>p. 4–7</small></h2>
+      <ul>
+        <li>Lower GI tract = midgut and <span class="k">hindgut</span>, ligament of Treitz to anus.</li>
+        <li>Jejunum and ileum run 6–7 m, from L2 to the <span class="k">ileocecal valve</span>.</li>
+      </ul>
+      <h2>Jejunum versus ileum <small>p. 8–13</small></h2>
+      <ul>
+        <li>Jejunum: left upper quadrant, thick wall, long vasa recta, tall closely packed folds.</li>
+        <li>Ileum: right lower quadrant, more fat, many short <span class="k">arcades</span>, many lymphoid nodules (<span class="k">Peyer's patches</span>).</li>
+      </ul>
+      <h2>Supply and clinical anatomy <small>p. 14–19</small></h2>
+      <ul>
+        <li>SMA → jejunal and ileal arteries; veins → SMV → portal vein.</li>
+        <li>Sympathetic and pain fibres: <span class="k">T8–T10</span>; parasympathetic: posterior vagal trunk.</li>
+        <li>Meckel diverticulum: ileum, <span class="k">antimesenteric</span> border.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Name three features that tell the jejunum from the ileum at surgery. <span class="src">Check</span></li>
+      <li>Think: A child with a Meckel diverticulum presents with periumbilical pain. Why the umbilicus? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Any three: jejunum is thicker and redder, has less mesenteric fat, long vasa recta, few large arcades, and tall closely packed folds (p. 8).</p>
+    <p><b>2.</b> Ileal pain fibres return with sympathetic fibres to T8–T10, and T10 is the umbilical dermatome (p. 17, 44).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Lower GI tract · Summary 2 of 2</span><span><b>Pages 21–54</b> · p. 17</span></div>
+  <h1>Summary 2: colon, rectum and anal canal</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Colon <small>p. 21–31</small></h2>
+      <ul>
+        <li>Features: omental appendices, <span class="k">taenia coli</span>, haustra.</li>
+        <li>Retroperitoneal: ascending and descending colon; intraperitoneal: cecum, transverse and <span class="k">sigmoid</span> colon.</li>
+        <li>Appendix: usually <span class="k">retrocecal</span> (64%), at McBurney's point.</li>
+      </ul>
+      <h2>Rectum and anal canal <small>p. 32–40</small></h2>
+      <ul>
+        <li>Rectum: no haustra or mesentery; transverse folds include the valve of Houston.</li>
+        <li>Anterior reflection: rectovesical pouch (male), <span class="k">rectouterine pouch</span> (female).</li>
+        <li>Internal sphincter involuntary; external sphincter <span class="k">voluntary</span>.</li>
+      </ul>
+      <h2>Vessels <small>p. 41–49</small></h2>
+      <ul>
+        <li>SMA: to proximal 2/3 transverse colon; IMA: <span class="k">distal 1/3</span> onward.</li>
+        <li>Below the pectinate line: caval veins, somatic nerves, <span class="k">superficial inguinal</span> nodes.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which artery supplies the descending colon? <span class="src">Check</span></li>
+      <li>Think: Air appears around the right kidney after colonoscopy. Which segment was injured, and why not the cecum? <span class="src">Check</span></li>
+      <li>Think: Why is an external hemorrhoid painful but an internal one is not? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The left colic artery, a branch of the IMA (p. 42).</p>
+    <p><b>2.</b> The ascending colon, which is retroperitoneal; the cecum is intraperitoneal, so its perforation gives free intraperitoneal air (p. 22, 24, 28).</p>
+    <p><b>3.</b> Below the pectinate line the nerves are somatic; above it they are visceral (p. 48).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

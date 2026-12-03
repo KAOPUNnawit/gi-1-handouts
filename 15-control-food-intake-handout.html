@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Control of food intake · lecture handout</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.legend { margin-top: auto; font-size: .84em; color: var(--muted); border-top: .8pt solid var(--rule); padding-top: 1.5mm }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+</style>
+</head>
+<body data-subject="gi">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<!-- ==================== PAGE 1: COVER ==================== -->
+<section class="page cover">
+  <div class="top"><span>3000268 Alimentary System I · GI Block</span><span>p. 1</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Control of food intake</h1>
+  <p class="meta">Pakkapon Rattanachaisit, MD · Department of Physiology, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: <b>15 Control food intake.pdf</b> (36 pages, landscape; slides print no numbers, so PDF page numbers are used)</p>
+  <p class="meta">11 topics · 23 past-paper items (AC68–AC81) + 3 topic self-check items · 2 summary pages · Skipped non-examinable pages: p. 1 (title), p. 2 (outline), p. 4, 16, 26, 33 (section dividers), p. 36 (outline recap)</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/gi-1-handouts/15-control-food-intake-handout.html"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h1m1 0h1m1 0h1m1 0h3m2 0h3m1 0h1m4 0h1m1 0h7m-37 1h1m5 0h1m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h1m1 0h2m4 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h1m4 0h5m1 0h2m1 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h3m2 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m3 0h1m3 0h3m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h6m1 0h3m5 0h1m2 0h3m-29 1h1m1 0h2m1 0h3m3 0h1m1 0h1m3 0h2m2 0h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h2m-36 1h2m1 0h2m6 0h4m1 0h5m1 0h2m3 0h2m1 0h1m1 0h1m1 0h1m-36 1h1m1 0h1m2 0h2m2 0h6m1 0h3m1 0h2m1 0h3m2 0h3m1 0h2m-34 1h3m1 0h1m3 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h2m3 0h1m-33 1h5m1 0h3m2 0h5m1 0h1m4 0h3m2 0h2m1 0h1m1 0h3m-37 1h1m3 0h2m1 0h2m4 0h4m2 0h2m3 0h10m2 0h1m-35 1h3m1 0h1m1 0h2m1 0h1m6 0h3m1 0h1m2 0h2m1 0h1m3 0h1m1 0h1m-34 1h1m2 0h2m1 0h1m4 0h5m4 0h2m3 0h1m1 0h1m2 0h2m2 0h1m-36 1h1m1 0h1m2 0h6m3 0h1m3 0h6m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m-29 1h1m2 0h1m5 0h1m3 0h4m2 0h1m2 0h1m2 0h4m-37 1h1m3 0h1m1 0h2m1 0h2m1 0h2m4 0h1m3 0h1m4 0h1m2 0h1m1 0h1m2 0h2m-36 1h2m2 0h1m3 0h3m3 0h3m9 0h2m2 0h1m3 0h1m-36 1h3m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h2m3 0h1m-35 1h2m3 0h1m2 0h1m2 0h2m1 0h5m2 0h1m1 0h2m1 0h1m4 0h1m-34 1h1m1 0h2m1 0h3m1 0h1m1 0h2m3 0h3m2 0h4m1 0h1m1 0h1m1 0h2m3 0h1m-36 1h2m1 0h2m2 0h1m2 0h3m1 0h2m4 0h1m1 0h1m2 0h2m2 0h2m1 0h5m-35 1h1m2 0h4m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h6m1 0h2m1 0h1m1 0h1m1 0h1m-36 1h1m1 0h3m1 0h3m2 0h3m2 0h1m1 0h1m1 0h1m2 0h1m1 0h11m-36 1h1m1 0h1m1 0h4m1 0h1m3 0h1m4 0h2m1 0h1m1 0h3m2 0h2m1 0h4m-36 1h1m1 0h2m1 0h1m3 0h2m2 0h1m1 0h1m4 0h3m1 0h1m2 0h3m1 0h2m2 0h1m-31 1h4m5 0h1m3 0h1m1 0h4m1 0h8m1 0h1m1 0h1m-29 1h1m1 0h1m3 0h2m4 0h1m1 0h3m2 0h2m3 0h1m1 0h3m-37 1h7m1 0h2m2 0h4m2 0h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h4m1 0h2m1 0h2m1 0h1m4 0h1m1 0h3m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m3 0h2m4 0h1m3 0h2m4 0h1m1 0h6m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h6m2 0h1m1 0h3m1 0h2m1 0h2m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m2 0h1m2 0h3m1 0h1m4 0h1m1 0h3m-35 1h1m5 0h1m3 0h1m2 0h1m1 0h1m4 0h1m3 0h2m3 0h6m-35 1h7m1 0h3m2 0h2m2 0h1m1 0h1m4 0h4m2 0h1m1 0h5"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1XiE_8BaZB8J7R1h4j9fPtBGT4YKh0kFP"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h4m4 0h1m1 0h2m2 0h1m3 0h1m3 0h7m-37 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h6m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h5m1 0h3m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h3m1 0h4m3 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m2 0h1m2 0h1m3 0h1m3 0h3m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m1 0h3m3 0h3m3 0h1m2 0h2m-29 1h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m-37 1h1m1 0h1m2 0h1m5 0h3m2 0h1m1 0h1m3 0h1m1 0h4m1 0h2m3 0h3m-37 1h2m1 0h4m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m1 0h2m1 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m1 0h2m9 0h2m4 0h2m-34 1h1m2 0h4m1 0h3m1 0h2m2 0h1m2 0h2m3 0h1m3 0h1m1 0h2m1 0h2m1 0h1m-37 1h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h4m1 0h2m1 0h3m2 0h5m1 0h1m1 0h2m-31 1h3m2 0h2m2 0h2m2 0h5m1 0h4m1 0h1m2 0h4m-37 1h2m2 0h1m4 0h1m1 0h4m2 0h1m1 0h2m2 0h2m2 0h7m1 0h2m-37 1h2m1 0h1m2 0h4m7 0h1m1 0h2m7 0h1m1 0h3m-33 1h1m2 0h3m1 0h2m2 0h2m1 0h1m5 0h1m3 0h1m1 0h4m1 0h1m3 0h2m-37 1h2m2 0h3m8 0h1m1 0h1m2 0h1m1 0h3m2 0h7m2 0h1m-37 1h1m2 0h2m4 0h1m1 0h4m3 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-34 1h2m4 0h1m3 0h1m4 0h1m4 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m4 0h2m3 0h1m1 0h1m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m4 0h1m-35 1h3m1 0h7m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m1 0h1m1 0h2m3 0h2m7 0h3m1 0h2m4 0h1m1 0h4m1 0h1m-35 1h7m1 0h3m3 0h4m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-34 1h1m3 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-37 1h2m1 0h1m2 0h2m5 0h1m2 0h1m1 0h8m1 0h3m1 0h1m2 0h1m1 0h1m-33 1h2m3 0h2m4 0h2m5 0h1m1 0h1m4 0h1m3 0h1m-34 1h7m1 0h1m2 0h1m2 0h1m4 0h2m2 0h2m3 0h5m1 0h2m-28 1h2m1 0h2m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m-33 1h7m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m6 0h1m1 0h3m2 0h1m2 0h2m2 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h2m4 0h1m1 0h3m3 0h1m1 0h6m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h3m8 0h1m1 0h1m3 0h2m2 0h1m1 0h1m-35 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h3m2 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m4 0h2m1 0h1m3 0h1m4 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h9m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1"/></svg><span>All GI I handouts · Google Drive</span></a>
+    </div>
+  </div>
+
+  <p class="about"><b>How to use this handout:</b> Built for GoodNotes during first-contact lectures. Every page shows the lecturer's own slides whole at the top as your primary source, paired with concise tape-ready bullets, optional AI diagrams, a 5 mm dotted notes margin, tagged past-paper questions, an upside-down answer key, and matching medical drama episodes.</p>
+  <table class="toc">
+    <thead>
+      <tr><th>Topic</th><th>Title</th><th>Pages</th><th>p.</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Body weight set point &amp; hypothalamic feeding–satiety centers</td><td>3, 5–7</td><td>2</td></tr>
+      <tr><td>2</td><td>Anorexigenic vs orexigenic signals &amp; arcuate neurons</td><td>8–10</td><td>3</td></tr>
+      <tr><td>3</td><td>Arcuate circuitry &amp; secondary hypothalamic nuclei</td><td>11–13</td><td>4</td></tr>
+      <tr><td>4</td><td>Higher neural centers &amp; integrated feeding pathways</td><td>14–15</td><td>5</td></tr>
+      <tr><td>5</td><td>Short-term regulation: overview, stretch &amp; oral signals</td><td>17–19</td><td>6</td></tr>
+      <tr><td>6</td><td>Satiety hormones: CCK, peptide YY, insulin &amp; GLP-1</td><td>20–21</td><td>7</td></tr>
+      <tr><td>7</td><td>Ghrelin: structure, secretion &amp; physiological roles</td><td>22–23</td><td>8</td></tr>
+      <tr><td>8</td><td>Regulation of ghrelin &amp; Prader–Willi syndrome</td><td>24–25</td><td>9</td></tr>
+      <tr><td>9</td><td>Four regulatory theories &amp; leptin physiology</td><td>27–29</td><td>10</td></tr>
+      <tr><td>10</td><td>Leptin feedback, obesity defects &amp; integrated control</td><td>30–32</td><td>11</td></tr>
+      <tr><td>11</td><td>Pathophysiology &amp; treatment of obesity</td><td>34–35</td><td>12</td></tr>
+      <tr><td>S1</td><td>Summary 1 · Neural centers &amp; short-term regulation</td><td>3, 5–25</td><td>13</td></tr>
+      <tr><td>S2</td><td>Summary 2 · Long-term regulation, leptin &amp; obesity</td><td>27–35</td><td>14</td></tr>
+    </tbody>
+  </table>
+
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2: TOPIC 1 ==================== -->
+<section class="page">
+  <div class="top"><span>Control of food intake · <b>Topic 1 of 11</b></span><span>Pages 3, 5–7 · p. 2</span></div>
+  <h1>Body weight set point &amp; hypothalamic feeding–satiety centers</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="15-control-food-intake-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="15-control-food-intake-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="15-control-food-intake-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="15-control-food-intake-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Homeostatic weight defense <small>p. 3</small></h2>
+      <ul>
+        <li>During <span class="k">free choice</span> eating, human body weight stays regulated around a defended <span class="k">set weight</span>.</li>
+        <li>Starvation lowers body mass, followed by rebound back to baseline upon returning to unrestricted intake<br>* whereas force-feeding elevates mass before free-choice return pulls it back down.</li>
+      </ul>
+      <h2>Hypothalamic nuclei &amp; lesion effects <small>p. 5–6</small></h2>
+      <ul>
+        <li><span class="k">Lateral hypothalamic area (LHA)</span> serves as the hunger driver: destruction causes <span class="k">aphagia and adipsia</span><br>* whereas stimulation produces the opposite (excess eating and drinking).</li>
+        <li><span class="k">Ventromedial hypothalamus (VMH)</span> mediates fullness: destruction causes <span class="k">hyperphagia and hyperdipsia</span><br>* whereas stimulation produces the opposite (loss of eating and drinking).</li>
+        <li>Paraventricular nucleus (PVN) coordinates satiety, stress, and water balance; arcuate nucleus relays peripheral signals.</li>
+      </ul>
+      <h2>Inputs modifying hypothalamic drive <small>p. 7</small></h2>
+      <ul>
+        <li>GI tract neural afferents (<span class="k">gastric distention</span>) and blood nutrient levels (glucose, amino acids, fatty acids).</li>
+        <li>GI hormones (CCK, PYY, insulin, ghrelin), adipose hormones (<span class="k">leptin</span>), and cerebral cortex cues (sight, smell, taste).</li>
+      </ul>
+      <div class="aid">
+        <p><b>x.)</b> Not LHA vs VMH swapped: <b>LHA</b> lesion starves (aphagia/adipsia), while <b>VMH</b> lesion overeats (hyperphagia/hyperdipsia).</p>
+        <p><b>[USMLE]</b> Craniopharyngioma compressing the VMH causes hyperphagia and obesity; LHA destruction causes anorexia and failure to thrive.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What nucleus in hypothalamus contains the orexigenic neurons that generate the sense of satiety? <span class="opts"><span>A. Suprachiasmatic</span><span>B. Lateral hypothalamus</span><span>C. Medial hypothalamus</span><span>D. Dorsomedial hypothalamus</span><span>E. Ventromedial hypothalamus</span></span> <span class="src">AC68</span></li>
+      <li>Which hypothalamic lesion causes aphagia and adipsia, and which produces hyperphagia and hyperdipsia? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Key</h3>
+    <p><b>1. E</b> — VMH is the satiety center (p. 6); LHA (B) is the feeding center. Recall note: stem prints "orexigenic" by recall error.</p>
+    <p><b>2.</b> LHA destruction causes aphagia and adipsia; VMH destruction causes hyperphagia and hyperdipsia (p. 6).</p>
+  </div></div>
+</section>
+
+<!-- ==================== PAGE 3: TOPIC 2 ==================== -->
+<section class="page">
+  <div class="top"><span>Control of food intake · <b>Topic 2 of 11</b></span><span>Pages 8–10 · p. 3</span></div>
+  <h1>Anorexigenic vs orexigenic signals &amp; arcuate neurons</h1>
+  <div class="slides">
+    <figure class="slide" data-page="8"><img src="15-control-food-intake-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="15-control-food-intake-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="15-control-food-intake-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Neurotransmitters &amp; hormones controlling feeding <small>p. 8–9</small></h2>
+      <ul>
+        <li>Decrease feeding: α-MSH, leptin, serotonin, <span class="k">norepinephrine</span>, CRH, insulin, CCK, GLP, CART, and PYY.</li>
+        <li>Increase feeding: NPY, AgRP, melanin-concentrating hormone (MCH), <span class="k">orexins A and B</span>, endorphins, galanin, glutamate, GABA, cortisol, <span class="k">ghrelin</span>, and endocannabinoids.</li>
+        <li>Peripheral sources acting on hypothalamus (via blood and vagus nerve): fat releases leptin (−), pancreas insulin (−), small intestine CCK (−), large intestine PYY (−)<br>* whereas stomach releases <span class="k">ghrelin</span> (+).</li>
+      </ul>
+      <h2>Two opposing neuron populations <small>p. 10</small></h2>
+      <ul>
+        <li><span class="k">POMC neurons</span> (pro-opiomelanocortin) secrete <span class="k">α-MSH and CART</span> (cocaine- and amphetamine-related transcript) → ↓ food intake and ↑ {energy expenditure}.</li>
+        <li><span class="k">NPY/AGRP neurons</span> (neuropeptide Y and agouti-related protein) → ↑ food intake and ↓ {energy expenditure}.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A drug stimulates the release of norepinephrine in the hypothalamus. What are the consequences of this drug on POMC neurons and the production of α-MSH, respectively? <span class="opts"><span>A. Stimulate, increase</span><span>B. Inhibit, decrease</span><span>C. Stimulate, decrease</span><span>D. Inhibit, increase</span><span>E. No change, no change</span></span> <span class="src">AC79</span></li>
+      <li>A 15-year-old girl has emaciation (BMI 12) and high plasma ghrelin level. Which of the following hypothalamic hormones increases in this condition? <span class="opts"><span>A. Bombesin</span><span>B. Peptide YY</span><span>C. Substance P</span><span>D. Neuropeptide Y</span><span>E. Alpha-melanocyte stimulating hormone</span></span> <span class="src">AC70 · AC72</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Key</h3>
+    <p><b>1. A</b> — Slide p. 8 classifies norepinephrine as anorexigenic, supporting POMC activation and ↑ α-MSH. Recall note: one study argues B, but lecture supports A.</p>
+    <p><b>2. D</b> — Starvation elevates ghrelin, stimulating orexigenic NPY neurons (p. 8–10); α-MSH (E) and PYY (B) are anorexigenic.</p>
+  </div></div>
+</section>
+
+<!-- ==================== PAGE 4: TOPIC 3 ==================== -->
+<section class="page">
+  <div class="top"><span>Control of food intake · <b>Topic 3 of 11</b></span><span>Pages 11–13 · p. 4</span></div>
+  <h1>Arcuate circuitry &amp; secondary hypothalamic nuclei</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="15-control-food-intake-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="15-control-food-intake-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="15-control-food-intake-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Primary projections &amp; receptor pharmacology <small>p. 11–12</small></h2>
+      <ul>
+        <li>POMC/CART neurons release α-MSH onto <span class="k">MC4R</span> (melanocortin-4 receptor) to stimulate satiety neurons (VMN, PVN) and inhibit feeding neurons (LHA).</li>
+        <li>NPY/AgRP neurons act via <span class="k">Y1r</span> (neuropeptide Y-1 receptor) to inhibit VMN/PVN and stimulate LHA, while releasing <span class="k">GABA</span> to directly inhibit POMC/CART neurons.</li>
+        <li>Insulin (INSR) and leptin (LepR) activate POMC/CART and suppress NPY/AgRP<br>* whereas ghrelin activates <span class="k">GHSR</span> (growth hormone-secretagogue receptor) on NPY/AgRP and signals via vagus → NTS.</li>
+      </ul>
+      <h2>Second-order &amp; brainstem targets <small>p. 13</small></h2>
+      <ul>
+        <li>LHA serves as feeding (hunger) center; VMN serves as satiety center; dorsomedial nucleus (DMN) participates in feeding control.</li>
+        <li><span class="k">Paraventricular nucleus (PVN)</span> governs satiety, stress, and water balance, projecting to cerebral cortex and brainstem.</li>
+        <li><span class="k">Nucleus tractus solitarius (NTS)</span> integrates visceral sensory information and receives PVN input.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A drug was found to reduce neuroactivity of NPY/AGRP neurons in arcuate nucleus. What would α-MSH levels be and how would satiety be affected? <span class="opts"><span>A. Stimulated, decrease</span><span>B. Stimulated, increase</span><span>C. Inhibited, increase</span><span>D. Inhibited, decrease</span><span>E. Unchanged both</span></span> <span class="src">AC81</span></li>
+      <li>In case of MC4R gene mutation (biallelic LoF causing early-onset severe obesity and overeating), which one can happen? <span class="opts"><span>A. Decreased stimulation of hypothalamic paraventricular nucleus</span><span>B. Decreased insulin secretion</span><span>C. Inhibition of lipolysis and glycogenesis</span><span>D. Increased production of ACTH</span><span>E. Increased thyroid function</span></span> <span class="src">AC73 · AC76 · AC77</span></li>
+      <li>A kid has mutation of alpha-melanocyte stimulating hormone receptor. Which is the pathophysiology? <span class="opts"><span>A. Inhibit signal to POMC/CART neuron</span><span>B. Increase leptin secretion</span></span> <span class="src">AC78</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Key</h3>
+    <p><b>1. B</b> — Reducing NPY/AgRP removes GABA inhibition on POMC/CART, raising α-MSH and satiety (p. 12); choice order varied in AC81 recalls.</p>
+    <p><b>2. A</b> — α-MSH stimulates PVN satiety neurons via MC4R (p. 12). Recall note: AC76 omitted A and debated D; AC73 keyed POMC/CART signaling defect.</p>
+    <p><b>3. B</b> — Defective MC4R causes overeating and adiposity, driving compensatory ↑ leptin (p. 12, 28); α-MSH acts downstream of POMC/CART, not upstream (A).</p>
+  </div></div>
+</section>
+
+<!-- ==================== PAGE 5: TOPIC 4 ==================== -->
+<section class="page">
+  <div class="top"><span>Control of food intake · <b>Topic 4 of 11</b></span><span>Pages 14–15 · p. 5</span></div>
+  <h1>Higher neural centers &amp; integrated feeding pathways</h1>
+  <div class="slides">
+    <figure class="slide" data-page="14"><img src="15-control-food-intake-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="15-control-food-intake-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Extrahypothalamic control <small>p. 14</small></h2>
+      <ul>
+        <li><span class="k">Brain stem</span> controls the mechanics of feeding: <span class="k">licking, chewing, swallowing</span>.</li>
+        <li><span class="k">Amygdala and pre-frontal cortex</span> govern appetite control.</li>
+        <li>Bilateral amygdala destruction causes <span class="k">psychic blindness</span> in food choice (loss of appetite control determining type and amount of food eaten).</li>
+      </ul>
+      <h2>Peripheral-to-cortical signaling convergence <small>p. 15</small></h2>
+      <ul>
+        <li>Anorexigenic arm: leptin (adipose), GLP-1 and PYY (intestine), plus <span class="k">amylin</span> and insulin (pancreas) activate POMC/CART → α-MSH → MC4R → cortical regions.</li>
+        <li>Orexigenic arm: gastric ghrelin activates NPY/AgRP → NPY signals via <span class="k">Y1R and Y5R</span> to cortical regions, while <span class="k">AgRP blocks MC4R</span><br>* whereas CCK and leptin inhibit NPY/AgRP neurons.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A soldier is standing guard at a gate when he suddenly smells food coming from a nearby kitchen. His intestines contract and digestive secretions activate, yet he suppresses hunger and appetite. Which brain region regulates this suppression of appetite? <span class="opts"><span>A. Arcuate nucleus</span><span>B. Paraventricular nucleus</span><span>C. Lateral hypothalamic area</span><span>D. Prefrontal cortex</span><span>E. Nucleus tractus solitarius</span></span> <span class="src">AC80</span></li>
+      <li>Which part of the brain is associated with swallow reflex center, dysphagia, no emotion chang? <span class="opts"><span>A. Precortex</span><span>B. Amygdala</span><span>C. Brainstem</span></span> <span class="src">AC81</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Key</h3>
+    <p><b>1. D</b> — Prefrontal cortex mediates conscious appetite suppression (p. 14); NTS (E) relays visceral input. Recall note: AC80 long key prints E due to shifted option order.</p>
+    <p><b>2. C</b> — Brainstem controls feeding mechanics including swallowing (p. 14); amygdala (B) regulates appetite and emotion without causing dysphagia.</p>
+  </div></div>
+</section>
+
+<!-- ==================== PAGE 6: TOPIC 5 ==================== -->
+<section class="page">
+  <div class="top"><span>Control of food intake · <b>Topic 5 of 11</b></span><span>Pages 17–19 · p. 6</span></div>
+  <h1>Short-term regulation: overview, stretch &amp; oral signals</h1>
+  <div class="slides">
+    <figure class="slide" data-page="17"><img src="15-control-food-intake-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="15-control-food-intake-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="15-control-food-intake-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Short-term vs long-term goals <small>p. 17</small></h2>
+      <ul>
+        <li>Meal-by-meal control prevents <span class="k">overeating at each meal</span><br>* whereas long-term control maintains normal quantities of <span class="k">energy stores</span> in the body.</li>
+      </ul>
+      <h2>Mechanical &amp; sensory feedback <small>p. 18</small></h2>
+      <ul>
+        <li>GI filling: distention of <span class="k">stomach and duodenum</span> sends inhibitory impulses through the <span class="k">vagus nerve</span> to suppress the feeding center.</li>
+        <li>Chewing, swallowing, and tasting activate mouth receptors to inhibit the feeding center, though the effect is <span class="k">less intense, short-lived</span>.</li>
+      </ul>
+      <h2>Meal-related GI hormone map <small>p. 18–19</small></h2>
+      <ul>
+        <li>Key meal-phase hormones are <span class="k">CCK, insulin, GLP, PYY</span> (inhibiting intake) and <span class="k">ghrelin</span> (stimulating intake).</li>
+        <li>CCK, insulin, PYY, and <span class="k">ghrelin</span> act on the arcuate nucleus; the gastric hormone also signals via vagal afferents to NTS.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>หิวแล้วไปกินพิซซ่าจนอิ่ม ถามว่าฮอร์โมนไหน ไม่ใช่ short term regulation <span class="gloss">(Hungry, ate pizza until full; which hormone is NOT short-term regulation?)</span> <span class="opts"><span>A. Leptin</span><span>B. Peptide-YY</span><span>C. Insulin</span><span>D. Ghrelin</span></span> <span class="src">AC73</span></li>
+      <li>How do GI stretch signals and oral receptors differ in inhibiting the feeding center during a meal? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Key</h3>
+    <p><b>1. A</b> — Leptin mediates long-term energy-store regulation from adipose tissue (p. 27–28); PYY, insulin, and ghrelin are short-term meal hormones (p. 18–19).</p>
+    <p><b>2.</b> Stomach/duodenal stretch sends stronger inhibitory signals via the vagus nerve, whereas oral receptors (chewing, swallowing, tasting) are less intense and short-lived (p. 18).</p>
+  </div></div>
+</section>
+
+<!-- ==================== PAGE 7: TOPIC 6 ==================== -->
+<section class="page">
+  <div class="top"><span>Control of food intake · <b>Topic 6 of 11</b></span><span>Pages 20–21 · p. 7</span></div>
+  <h1>Satiety hormones: CCK, peptide YY, insulin &amp; GLP-1</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="15-control-food-intake-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="15-control-food-intake-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>Short-term anorexigenic hormones: triggers to food intake inhibition</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  T1["Duodenal fat &amp; protein"] -->|"triggers"| H1["CCK"]
+  T2["High fat in ileum/colon"] -->|"strongest"| H2["Peptide YY"]
+  T3["High blood glucose"] -->|"pancreas"| H3["Insulin"]
+  T4["Hyperglycemia &amp; gut food"] -->|"intestine"| H4["GLP-1"]
+  H1 -->|"vagus nerve"| OUT["Inhibit feeding /<br/>prevent overeating"]
+  H2 -->|"inhibits"| OUT
+  H3 -->|"inhibits"| OUT
+  H4 -->|"inhibits"| OUT
+  class OUT dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Cholecystokinin action <small>p. 20</small></h2>
+      <ul>
+        <li>Secreted in response to <span class="k">fat and protein</span> in the duodenum.</li>
+        <li>Activates local duodenal sensory nerves → <span class="k">vagus nerve</span> → inhibits the hypothalamic feeding center.</li>
+        <li>Effect is <span class="k">short-lived</span> and acts only to prevent overeating during a meal.</li>
+      </ul>
+      <h2>Distal-gut &amp; incretin/pancreatic signals <small>p. 21</small></h2>
+      <ul>
+        <li>PYY is secreted along the entire GI tract, especially <span class="k">ileum and colon</span>; <span class="k">high fat content</span> is its strongest stimulator.</li>
+        <li>Pancreatic β-cells release insulin in response to <span class="k">high blood glucose</span>.</li>
+        <li>GLP-1 is secreted in response to <span class="k">hyperglycemia and intestinal food</span>; all three hormones inhibit food intake.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Overeating can be prevented by which hormone? <span class="opts"><span>A. CCK</span><span>B. Ghrelin</span></span> <span class="src">AC77</span></li>
+      <li>In a celebration party with dessert buffet, you ate 3 New York cheesecakes, 2 blueberry muffins, and a cup of ice cream. After that, you felt full. Which of the following hormones plays the most important part in this physiology? <span class="opts"><span>A. Ghrelin</span><span>B. Secretin</span><span>C. Insulin</span><span>D. GLP-2</span><span>E. Peptide YY</span></span> <span class="src">AC75 · AC78</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Key</h3>
+    <p><b>1. A</b> — CCK inhibits the feeding center via vagal afferents to stop meal overeating (p. 20); ghrelin (B) stimulates feeding.</p>
+    <p><b>2. E (or C)</b> — High-fat desserts strongly stimulate PYY while hyperglycemia triggers insulin; both inhibit intake (p. 21). Recall note: AC75 keyed C; AC78 notes E/C.</p>
+  </div></div>
+</section>
+
+<!-- ==================== PAGE 8: TOPIC 7 ==================== -->
+<section class="page">
+  <div class="top"><span>Control of food intake · <b>Topic 7 of 11</b></span><span>Pages 22–23 · p. 8</span></div>
+  <h1>Ghrelin: structure, secretion &amp; physiological roles</h1>
+  <div class="slides">
+    <figure class="slide" data-page="22"><img src="15-control-food-intake-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="15-control-food-intake-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Biochemistry, source &amp; receptor <small>p. 22</small></h2>
+      <ul>
+        <li><span class="k">28</span>-amino-acid polypeptide carrying an <span class="k">n-octanoyl</span> group on the 3rd serine (essential for hormone activity).</li>
+        <li>Secreted primarily by <span class="k">parietal cells, gastric fundus</span> (also pancreas, intestine, hypothalamus, and pituitary gland).</li>
+        <li>Binds <span class="k">GHS-R1a</span> (growth hormone-secretagogue receptor 1a), a G-protein coupled receptor (GPCR).</li>
+        <li>Plasma levels rise during fasting, <span class="k">peak before meals</span>, and fall after meals; <span class="k">carbohydrate decreases ghrelin</span> more than fat.</li>
+      </ul>
+      <h2>Four systemic actions <small>p. 23</small></h2>
+      <ul>
+        <li>Appetite: signals <span class="k">initiation of feeding</span> and increases intake via <span class="k">NPY/AgRP neurons</span> (vagus nerve or central action).</li>
+        <li>Gastric effects: promotes {gastric motility} and {gastric emptying}.</li>
+        <li>Endocrine: stimulates <span class="k">GH release</span> and suppresses <span class="k">somatostatin</span>.</li>
+        <li>Anabolic: lowers proinflammatory cytokines (anti-inflammatory) and increases osteoblast proliferation and bone Ca<sup>2+</sup> storage → ↑ bone mass and density.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Ghrelin is produced by which of the following? <span class="opts"><span>A. Stomach</span><span>B. Small intestine</span><span>C. Pancreas</span><span>D. Adipose tissue</span><span>E. Hypothalamus</span></span> <span class="src">AC79</span></li>
+      <li>Hormone อะไรที่ทำให้เกิด habitual meal pattern <span class="gloss">(Which hormone drives habitual meal patterns?)</span> <span class="opts"><span>A. Ghrelin</span><span>B. Leptin</span><span>C. Insulin</span><span>D. Peptide YY</span></span> <span class="src">AC75</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Key</h3>
+    <p><b>1. A</b> — Primary site is parietal cells in gastric fundus (p. 22); pancreas, intestine, and hypothalamus are minor sites, adipocytes secrete leptin.</p>
+    <p><b>2. A</b> — Ghrelin rises during fasting, peaks right before habitual meals to initiate feeding, and drops postprandially (p. 22–23); insulin/PYY cause satiety.</p>
+  </div></div>
+</section>
+
+<!-- ==================== PAGE 9: TOPIC 8 ==================== -->
+<section class="page">
+  <div class="top"><span>Control of food intake · <b>Topic 8 of 11</b></span><span>Pages 24–25 · p. 9</span></div>
+  <h1>Regulation of ghrelin &amp; Prader–Willi syndrome</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="15-control-food-intake-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="15-control-food-intake-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Factors modifying hormone release <small>p. 24</small></h2>
+      <ul>
+        <li>Stimulators (↑ release): <span class="k">GHRH, testosterone</span>, <span class="k">lack of sleep</span>, and <span class="k">cachexia</span>.</li>
+        <li>Inhibitors (↓ release): <span class="k">insulin, glucose, somatostatin</span>, <span class="k">food intake</span>, and obesity.</li>
+      </ul>
+      <h2>Syndromic hyperphagia <small>p. 25</small></h2>
+      <ul>
+        <li>Most common syndromic obesity, caused by a defect on <span class="k">chromosome 15</span>.</li>
+        <li>Clinical features: <span class="k">neonatal hypotonia</span> and poor sucking, typical facial features, hyperphagia, obesity, and developmental delay.</li>
+        <li><span class="k">High ghrelin</span> levels likely contribute to excessive eating and obesity in affected patients.</li>
+      </ul>
+      <div class="aid">
+        <p><b>[USMLE]</b> Prader–Willi syndrome results from paternal chromosome 15q11–q13 deletion (or maternal uniparental disomy): floppy infant with poor feeding early, then insatiable hyperphagia with elevated ghrelin in childhood.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 6-year-old boy has uncontrollable hunger, neonatal hypotonia, and developmental delay. You suspect Prader-Willi syndrome. Which is the pathophysiology of hyperphagia in this patient? <span class="opts"><span>A. Ghrelin excess</span><span>B. Leptin receptor deficit</span><span>C. GHRH deficit</span><span>D. Destruction of NPY/AgRP neurons</span><span>E. Decrease in pathway of POMC/CART neurons</span></span> <span class="src">AC73 · AC74 · AC77 · AC81</span></li>
+      <li>Prader-Willi syndrome is associated with an overproduction of a certain hormone. From which organ is this hormone produced? <span class="opts"><span>A. Stomach</span><span>B. Pancreas</span><span>C. Duodenum</span><span>D. Adipocyte</span><span>E. Hypothalamus</span></span> <span class="src">AC79</span></li>
+      <li>A female athlete consumes testosterone. What is the consequence? <span class="opts"><span>A. Decreased leptin</span><span>B. Decreased CCK</span><span>C. Increased somatostatin</span><span>D. Decreased ghrelin</span><span>E. Increased insulin</span></span> <span class="src">AC79</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Key</h3>
+    <p><b>1. A</b> — High ghrelin levels drive hyperphagia in Prader–Willi syndrome (p. 25); AC81 rotated C to VMH loss-of-function.</p>
+    <p><b>2. A</b> — Overproduced ghrelin originates mainly from gastric fundus parietal cells in the stomach (p. 22, 25); adipocytes (D) secrete leptin.</p>
+    <p><b>3. A</b> — Testosterone increases ghrelin (ruling out D, p. 24) and lowers body fat mass, decreasing adipocyte leptin (not in handout).</p>
+  </div></div>
+</section>
+
+<!-- ==================== PAGE 10: TOPIC 9 ==================== -->
+<section class="page">
+  <div class="top"><span>Control of food intake · <b>Topic 9 of 11</b></span><span>Pages 27–29 · p. 10</span></div>
+  <h1>Four regulatory theories &amp; leptin physiology</h1>
+  <div class="slides">
+    <figure class="slide" data-page="27"><img src="15-control-food-intake-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="15-control-food-intake-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="15-control-food-intake-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Intermediate &amp; long-term models <small>p. 27</small></h2>
+      <ul>
+        <li><span class="k">Lipostatic</span>: ↑ lipid → adipose tissue → ↑ satiety hormone → ↑ {energy output} and ↓ food intake.</li>
+        <li><span class="k">Aminostatic</span>: amino acids inhibit food intake via CCK and PYY.</li>
+        <li><span class="k">Glucostatic</span>: alters brain <span class="k">glucosensitive neurons</span> (↓ glucose → hunger; ↑ glucose → satiety).</li>
+        <li><span class="k">Thermostatic</span>: body temperature above set point → ↓ food intake<br>* whereas below set point → ↑ food intake.</li>
+      </ul>
+      <h2>Adipocyte hormone secretion &amp; signaling <small>p. 28–29</small></h2>
+      <ul>
+        <li>Secreted mainly by <span class="k">adipocytes</span> (small amounts from gastric <span class="k">chief cells</span>); circulating levels mirror total body fat stores and rise in obesity.</li>
+        <li>Signals through the <span class="k">⟨JAK⟩-STAT</span> (Janus kinase; slide prints "Janis kinase") pathway.</li>
+        <li>Inhibits NPY/AGRP and activates POMC/CART → ↓ appetite; ↑ <span class="k">sympathetic activity</span> → ↑ metabolic rate and {energy expenditure}.</li>
+        <li><span class="k">Decreases insulin secretion</span> → promotes {lipolysis} and reduces {glycogen synthesis}.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ให้ High-fat diet กับหนูที่ไม่มียีน Leptin จะเกิดอะไรขึ้น <span class="gloss">(High-fat diet given to leptin-deficient mice — what happens?)</span> <span class="opts"><span>A. Inhibition of NPY/AgRP neuron</span><span>B. Stimulation of MC4 receptors in paraventricular nucleus</span><span>C. Increase sympathetic activity</span><span>D. Decrease insulin secretion from B-cells in pancreas</span><span>E. Decrease insulin sensitivity</span></span> <span class="src">AC73 · AC77 · AC78</span></li>
+      <li>Under the glucostatic and thermostatic theories, how do low blood glucose and body temperature above set point alter food intake? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Key</h3>
+    <p><b>1. E</b> — Without leptin's inhibition of insulin release (p. 29), unopposed hyperinsulinemia lowers insulin sensitivity; A–D are normal leptin effects. AC73 also tested ↓ α-MSH signaling.</p>
+    <p><b>2.</b> Low glucose signals brain glucosensitive neurons to induce hunger (↑ intake), whereas temperature above set point decreases food intake (p. 27).</p>
+  </div></div>
+</section>
+
+<!-- ==================== PAGE 11: TOPIC 10 ==================== -->
+<section class="page">
+  <div class="top"><span>Control of food intake · <b>Topic 10 of 11</b></span><span>Pages 30–32 · p. 11</span></div>
+  <h1>Leptin feedback, obesity defects &amp; integrated control</h1>
+  <div class="slides">
+    <figure class="slide" data-page="30"><img src="15-control-food-intake-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="15-control-food-intake-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="15-control-food-intake-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Adipose mass homeostatic loop <small>p. 30</small></h2>
+      <ul>
+        <li>Weight loss shrinks adipocytes → ↓ hormone signal → <span class="k">↑ food intake</span> and <span class="k">↓ energy expenditure</span>.</li>
+        <li>Weight gain enlarges adipocytes → ↑ hormone signal → ↓ food intake and ↑ {energy expenditure}.</li>
+      </ul>
+      <h2>Mechanisms of pathway failure <small>p. 31</small></h2>
+      <ul>
+        <li><span class="k">Leptin resistance</span> (high circulating levels) accounts for <span class="k">the majority</span> of human obesity.</li>
+        <li>Rare genetic causes: congenital <span class="k">absent leptin</span> (deficiency) or defective <span class="k">receptor genes</span>; regulatory defects show reduced expression with normal serum levels.</li>
+        <li>Hypothalamus integrates limbic lobe, cortex, and brainstem to govern intake, expenditure, and fat/glucose metabolism.</li>
+      </ul>
+      <h2>Unified short- &amp; long-term circuit <small>p. 32</small></h2>
+      <ul>
+        <li>Short-term signals (fasting ghrelin, vagal GI stretch, intestinal CCK) relay through <span class="k">NTS</span> to arcuate nucleus; absorbed nutrients modulate <span class="k">glucose-sensitive neurons</span> (VMN/LHA).</li>
+        <li>Long-term adipocyte lipid storage releases adipokine plus insulin → activates ARC POMC/CART (+) and suppresses AgRP/NPY (−) → PVN, DMN, VMN, LHA → cortical eating behavior.</li>
+      </ul>
+      <div class="aid">
+        <p><b>x.)</b> Not congenital deficiency (absent hormone, rare): most obese patients have <b>resistance</b> with elevated circulating hormone levels.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>เด็กผู้ชายมีรูปร่างอ้วน ตอนแรกเกิดน้ำหนักปกติ แต่มักรู้สึกหิวตลอดเวลา กินจุมาก <span class="gloss">(Obese boy, normal birth weight, always hungry and overeats)</span> What is the congenital deficiency in this case? <span class="opts"><span>A. Leptin</span><span>B. Insulin</span><span>C. Motilin</span><span>D. Gastrin</span><span>E. Ghrelin</span></span> <span class="src">AC70 · AC71</span></li>
+      <li>7-year-old kid comes to the hospital with uncontrollable hunger and obesity. Doctor found that he has leptin receptor mutation. What is the most likely found in the patient? <span class="opts"><span>A. Ghrelin excess</span><span>B. Decrease serum leptin level</span><span>C. Increase sympathetic activities</span><span>D. Decrease signal to NPY/AgRP</span><span>E. Decrease signal to POMC/CART</span></span> <span class="src">AC74</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Key</h3>
+    <p><b>1. A</b> — Congenital leptin deficiency removes satiety signaling, causing early severe hyperphagia (p. 31); ghrelin deficiency (E) would reduce hunger.</p>
+    <p><b>2. E</b> — Receptor mutation blocks leptin activation of POMC/CART (p. 29, 31); serum leptin (B) stays high/normal and sympathetic activity (C) decreases.</p>
+  </div></div>
+</section>
+
+<!-- ==================== PAGE 12: TOPIC 11 ==================== -->
+<section class="page">
+  <div class="top"><span>Control of food intake · <b>Topic 11 of 11</b></span><span>Pages 34–35 · p. 12</span></div>
+  <h1>Pathophysiology &amp; treatment of obesity</h1>
+  <div class="slides">
+    <figure class="slide" data-page="34"><img src="15-control-food-intake-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="15-control-food-intake-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>Management ladder by BMI cut-off and drug mechanism</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  DX["Obesity BMI<br/>Asian over 27.5 /<br/>Other over 30"] --> LIFE["Lifestyle:<br/>-500 kcal/d + exercise"]
+  LIFE -->|"add pharmacotherapy"| MED["Medications"]
+  MED -->|"appetite down"| APP["Phentermine,<br/>Phentermine-topiramate,<br/>GLP-1 agonist"]
+  MED -->|"fat block"| FAT["Orlistat<br/>lipase inhibitor"]
+  DX -->|"BMI over 40 or<br/>over 35 + comorbidity"| SURG["Bariatric surgery"]
+  class DX,SURG dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Diagnostic cut-offs &amp; multifactorial causes <small>p. 34</small></h2>
+      <ul>
+        <li>Diagnostic threshold: \(\text{BMI} >\) <span class="k">27.5</span> kg/m² for Asians<br>* whereas \(\text{BMI} >\) <span class="k">30</span> kg/m² for other ethnicities.</li>
+        <li>Genetics: <span class="k">MC4R mutation</span>, congenital leptin deficiency, leptin receptor mutation.</li>
+        <li>Physiological (higher feeding-center set-point, leptin resistance), environmental (high-energy food, sedentary life), and psychological (stress, depression) factors.</li>
+      </ul>
+      <h2>Lifestyle, drugs &amp; surgical criteria <small>p. 35</small></h2>
+      <ul>
+        <li>Caloric deficit of <span class="k">500</span> kcal/d yields \(1\text{ lb/wk}\) weight loss (overweight/moderate); \(\downarrow\) <span class="k">500–1000</span> kcal/d for \(\text{BMI} > 35\), plus physical activity.</li>
+        <li>Appetite suppressants: sympathomimetics (<span class="k">phentermine</span>, alone or with topiramate) and GLP-1 agonists (<span class="k">liraglutide, semaglutide</span>).</li>
+        <li>Fat-absorption blocker: <span class="k">orlistat</span> (⟨lipase⟩ inhibitor) reduces {fat absorption}.</li>
+        <li><span class="k">Bariatric surgery</span> criteria: \(\text{BMI} >\) <span class="k">40</span>, or \(\text{BMI} >\) <span class="k">35</span> with medical conditions.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 5-year-old child presents with early-onset obesity and excessive hunger (hyperphagia). Genetic testing reveals a single-gene mutation. Most likely diagnosis? <span class="opts"><span>A. MC4R mutation</span><span>B. Ghrelin deficiency</span><span>C. Leptin deficiency</span><span>D. Prader-Willi Syndrome</span><span>E. Metabolic Syndrome</span></span> <span class="src">AC80</span></li>
+      <li>A 58-year-old woman with hypertension, unrestricted eating, hyperglycemia, hyperlipidemia, and fatty liver is given liraglutide (GLP-1 analog). Most desired effect? <span class="opts"><span>A. Hypoglycemia effect</span><span>B. Cardiovascular effect</span><span>C. Increase insulin sensitivity</span><span>D. Inhibit electrolyte secretion</span><span>E. Inhibit triglyceride absorption</span></span> <span class="src">AC75 · AC77 · AC80 · AC81</span></li>
+      <li>Bariatric surgery is typically performed at which part of the gastrointestinal tract? <span class="opts"><span>A. Duodenum</span><span>B. Jejunum</span><span>C. Stomach</span><span>D. Colon</span><span>E. Rectum</span></span> <span class="src">AC79</span></li>
+      <li>Which drug helps facilitate the treatment of obesity in a patient with leptin deficiency? <span class="opts"><span>A. Olanzapine</span><span>B. Mirtazapine</span><span>C. Phentermine</span><span>D. Acetylcholine</span><span>E. Cyproheptadine</span></span> <span class="src">AC68</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>On screen · Grey's Anatomy S6E21 “How Insensitive”</b> (morbid obesity): Doctors care for Bobby Corso, a nearly 700-lb patient with morbid obesity who has not walked in over a year.</p>
+  <div class="foot"><div class="key">
+    <h3>Key</h3>
+    <p><b>1. C (or A)</b> — Recall note: AC80 long key explains congenital leptin deficiency (severe monogenic hyperphagia), though MC4R is also single-gene (p. 34); Prader–Willi is chromosomal.</p>
+    <p><b>2. C</b> — AC75/77 keyed insulin sensitivity; AC80/81 in T2DM+obesity keyed ↑ insulin secretion; in obesity liraglutide also decreases appetite via GLP-1 signaling (p. 35).</p>
+    <p><b>3. C</b> — Bariatric surgery primarily modifies the stomach to restrict food intake (not in handout; indications on p. 35).</p>
+    <p><b>4. C</b> — Phentermine is a sympathomimetic appetite suppressant (p. 35); olanzapine, mirtazapine, and cyproheptadine promote weight gain.</p>
+  </div></div>
+</section>
+
+<!-- ==================== PAGE 13: SUMMARY 1 ==================== -->
+<section class="page">
+  <div class="top"><span>Control of food intake · <b>Summary 1 of 2</b></span><span>Pages 3, 5–25 · p. 13</span></div>
+  <h1>Summary 1 · Neural centers &amp; short-term regulation</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Hypothalamic architecture &amp; arcuate opposition <small>p. 3, 5–15</small></h2>
+      <ul>
+        <li>Human body weight defends a <span class="k">set weight</span> against starvation and force-feeding.</li>
+        <li>LHA is the feeding center (lesion → <span class="k">aphagia, adipsia</span>)<br>* whereas VMH is the satiety center (lesion → <span class="k">hyperphagia, hyperdipsia</span>).</li>
+        <li>Arcuate POMC/CART neurons release <span class="k">α-MSH</span> onto MC4R (stimulating VMN/PVN, inhibiting LHA) → ↓ food intake and ↑ {energy expenditure}.</li>
+        <li>Arcuate NPY/AgRP neurons signal via <span class="k">Y1r/Y5r</span> to stimulate LHA, block MC4R via AgRP, and directly inhibit POMC/CART via <span class="k">GABA</span> → ↑ food intake and ↓ {energy expenditure}.</li>
+        <li>Anorexigenic signals include leptin, serotonin, norepinephrine, CRH, insulin, CCK, GLP, CART, and PYY<br>* whereas orexigenic signals include MCH, orexins, endorphins, galanin, glutamate, cortisol, ghrelin, and endocannabinoids.</li>
+        <li>Brain stem controls <span class="k">feeding mechanics</span> (licking, chewing, swallowing); amygdala and prefrontal cortex control appetite (bilateral amygdala lesion → <span class="k">psychic blindness</span> in food choice); NTS integrates visceral vagal afferents.</li>
+      </ul>
+      <h2>Meal-to-meal satiety &amp; hunger signals <small>p. 17–25</small></h2>
+      <ul>
+        <li>Meal-phase control prevents overeating via GI stretch (stomach/duodenum → vagus), oral receptors (weak, brief), and GI hormones.</li>
+        <li>CCK (<span class="k">duodenal fat and protein</span> → vagus → short-lived), PYY (<span class="k">ileum and colon</span>; high fat strongest), insulin (high glucose), and GLP-1 (hyperglycemia + gut food) all inhibit intake.</li>
+        <li>Ghrelin (28-aa, n-octanoyl on 3rd serine; gastric fundus <span class="k">parietal cells</span>; binds <span class="k">GHS-R1a</span>) rises fasting, peaks pre-meal, falls post-meal (CHO &gt; fat), drives NPY/AgRP feeding, {gastric emptying}, ↑ GH, ↓ somatostatin, anti-inflammatory and bone anabolic effects.</li>
+        <li>Ghrelin ↑ with GHRH, testosterone, sleep loss, cachexia; ↓ with insulin, glucose, somatostatin, food intake, obesity.</li>
+        <li>Prader–Willi syndrome (<span class="k">chromosome 15</span> defect): neonatal hypotonia, poor sucking, developmental delay, hyperphagia, obesity linked to <span class="k">high ghrelin</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Self-check</h3>
+    <ol class="qs">
+      <li><b>Quiz:</b> Name the primary arcuate receptor activated by α-MSH and the neurotransmitter by which NPY/AgRP neurons directly inhibit POMC/CART neurons. <span class="src">Check</span></li>
+      <li><b>Think:</b> Why does a patient with bilateral amygdala damage eat unusual types and amounts of food yet swallow normally? <span class="src">Check</span></li>
+      <li><b>Think:</b> How do a high-carbohydrate meal and a high-fat meal differ in suppressing ghrelin versus stimulating PYY? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Key</h3>
+    <p><b>1.</b> MC4R (melanocortin-4 receptor) is activated by α-MSH; GABA mediates direct NPY/AgRP inhibition of POMC/CART neurons (p. 12).</p>
+    <p><b>2.</b> Bilateral amygdala lesions cause psychic blindness in food choice, whereas swallowing mechanics are governed separately by the intact brainstem (p. 14).</p>
+    <p><b>3.</b> Carbohydrate decreases ghrelin more strongly than fat (p. 22), whereas high fat content is the strongest stimulator of distal-gut PYY (p. 21).</p>
+  </div></div>
+</section>
+
+<!-- ==================== PAGE 14: SUMMARY 2 ==================== -->
+<section class="page">
+  <div class="top"><span>Control of food intake · <b>Summary 2 of 2</b></span><span>Pages 27–35 · p. 14</span></div>
+  <h1>Summary 2 · Long-term regulation, leptin &amp; obesity</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Four classical regulatory theories <small>p. 27</small></h2>
+      <ul>
+        <li><span class="k">Lipostatic</span>: adipose lipid stores → ↑ adipokine → ↑ {energy output} and ↓ food intake.</li>
+        <li><span class="k">Aminostatic</span>: amino acids inhibit food intake via CCK and PYY.</li>
+        <li><span class="k">Glucostatic</span>: brain glucosensitive neurons trigger hunger on ↓ glucose and satiety on ↑ glucose.</li>
+        <li><span class="k">Thermostatic</span>: temperature above set point ↓ intake; below set point ↑ intake.</li>
+      </ul>
+      <h2>Adipocyte signaling &amp; pathway defects <small>p. 28–32</small></h2>
+      <ul>
+        <li>Secreted mainly by <span class="k">adipocytes</span> (minor gastric chief cells), reflects total body fat, and acts via <span class="k">⟨JAK⟩-STAT</span>.</li>
+        <li>Actions: inhibits NPY/AgRP and activates POMC/CART (↓ intake), ↑ <span class="k">sympathetic activity</span> (↑ metabolic rate and {energy expenditure}), and ↓ insulin secretion (↑ {lipolysis}, ↓ {glycogen synthesis}).</li>
+        <li>Weight loss drops circulating levels (↑ intake, ↓ expenditure); weight gain elevates them (↓ intake, ↑ expenditure).</li>
+        <li>Pathogenesis of excess adiposity: <span class="k">resistance</span> (high levels) is the majority<br>* whereas congenital deficiency (absent hormone) and receptor gene mutations are rare.</li>
+      </ul>
+      <h2>Clinical criteria &amp; management <small>p. 34–35</small></h2>
+      <ul>
+        <li>Cut-offs: \(\text{BMI} >\) <span class="k">27.5</span> kg/m² (Asians) vs \(\text{BMI} >\) <span class="k">30</span> kg/m² (other ethnicities); driven by genetic (MC4R, adipokine/receptor mutations), physiological, environmental, and psychological factors.</li>
+        <li>Lifestyle: \(\downarrow\) <span class="k">500</span> kcal/d (\(\approx 1\text{ lb/wk}\)), or \(\downarrow\) <span class="k">500–1000</span> kcal/d if \(\text{BMI} > 35\), plus exercise.</li>
+        <li>Drugs: appetite suppressants (<span class="k">phentermine</span>, alone or with topiramate; <span class="k">liraglutide/semaglutide</span> as GLP-1 agonists) and <span class="k">orlistat</span> (⟨lipase⟩ inhibitor reducing {fat absorption}).</li>
+        <li><span class="k">Bariatric surgery</span>: \(\text{BMI} >\) <span class="k">40</span>, or \(\text{BMI} >\) <span class="k">35</span> with medical conditions.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Self-check</h3>
+    <ol class="qs">
+      <li><b>Quiz:</b> What caloric reduction per day produces roughly 1 lb/week weight loss, and what are the two BMI thresholds for bariatric surgery? <span class="src">Check</span></li>
+      <li><b>Think:</b> Why does a leptin-deficient mouse fed a high-fat diet develop decreased insulin sensitivity instead of decreased insulin secretion? <span class="src">Check</span></li>
+      <li><b>Think:</b> Contrast the expected serum leptin level in common human obesity versus congenital leptin deficiency. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Key</h3>
+    <p><b>1.</b> A 500 kcal/d reduction yields ~1 lb/week; bariatric surgery is indicated for BMI &gt; 40, or BMI &gt; 35 with medical conditions (p. 35).</p>
+    <p><b>2.</b> Normally leptin decreases insulin secretion (p. 29); absent leptin permits unopposed hyperinsulinemia, promoting insulin resistance and lower insulin sensitivity.</p>
+    <p><b>3.</b> Common obesity features high leptin (leptin resistance, the majority), whereas rare congenital leptin deficiency has absent serum leptin (p. 28, 31).</p>
+  </div></div>
+</section>
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

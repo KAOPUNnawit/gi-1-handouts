@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Upper GI tract, pancreas and spleen · lecture handout</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.legend { margin-top: auto; font-size: .84em; color: var(--muted); border-top: .8pt solid var(--rule); padding-top: 1.5mm }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm; color: var(--ink) }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+</style>
+</head>
+<body data-subject="gi">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>3000268 Alimentary System I · GI Block</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Upper GI tract, pancreas and spleen</h1>
+  <p class="meta">นพ. พรเทพ อังศุวัชรากร · Department of Anatomy, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 02 Upper GI tract and pancreas.pdf (65 pages; the slides print no numbers, so PDF page numbers are used)</p>
+  <p class="meta">17 topics · 28 past-paper items from AC68–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/gi-1-handouts/02-upper-gi-tract-and-pancreas-handout.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h3m1 0h3m2 0h2m3 0h1m2 0h2m3 0h1m3 0h7m-41 1h1m5 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2m1 0h2m2 0h2m2 0h1m1 0h1m2 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h8m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m3 0h1m2 0h1m1 0h2m1 0h1m1 0h1m5 0h1m4 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m2 0h2m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m3 0h2m1 0h1m1 0h4m4 0h4m3 0h1m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m1 0h1m2 0h3m3 0h5m2 0h1m-32 1h1m2 0h7m4 0h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h2m3 0h1m2 0h1m1 0h3m-36 1h1m2 0h1m4 0h2m1 0h1m2 0h1m2 0h2m2 0h2m1 0h3m3 0h2m2 0h1m-38 1h2m1 0h3m1 0h1m2 0h2m1 0h3m2 0h1m2 0h1m3 0h4m4 0h1m2 0h1m-38 1h1m3 0h1m2 0h1m1 0h1m2 0h2m1 0h2m2 0h1m1 0h3m1 0h1m2 0h4m1 0h4m1 0h2m-41 1h1m3 0h1m1 0h1m3 0h3m1 0h3m2 0h2m1 0h1m4 0h2m3 0h1m1 0h2m4 0h1m-41 1h1m1 0h1m1 0h2m3 0h1m2 0h1m1 0h1m2 0h1m1 0h1m4 0h2m2 0h1m1 0h3m1 0h4m2 0h1m-41 1h1m2 0h6m1 0h1m1 0h2m2 0h2m3 0h2m2 0h1m2 0h1m1 0h2m1 0h3m4 0h1m-40 1h5m3 0h1m2 0h4m2 0h2m4 0h1m2 0h1m4 0h2m1 0h5m-39 1h2m3 0h2m3 0h1m7 0h2m1 0h4m2 0h1m3 0h2m-34 1h1m2 0h1m1 0h1m1 0h8m3 0h3m4 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m-39 1h3m1 0h4m1 0h3m3 0h1m3 0h6m2 0h1m1 0h5m1 0h2m1 0h1m1 0h1m-40 1h3m3 0h1m1 0h1m1 0h1m3 0h1m1 0h4m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h3m1 0h1m-41 1h2m1 0h4m1 0h2m1 0h1m2 0h1m1 0h1m3 0h3m2 0h2m1 0h1m1 0h2m1 0h3m1 0h2m-38 1h2m2 0h1m1 0h3m1 0h4m3 0h2m1 0h1m1 0h5m3 0h2m2 0h4m-39 1h3m1 0h1m1 0h2m3 0h1m1 0h2m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m-36 1h1m4 0h1m1 0h1m1 0h2m1 0h1m1 0h1m4 0h1m6 0h1m3 0h3m3 0h1m-38 1h2m2 0h1m1 0h1m4 0h1m5 0h1m4 0h1m2 0h1m3 0h2m1 0h1m2 0h1m2 0h1m-38 1h2m2 0h1m1 0h1m3 0h1m4 0h1m2 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h3m1 0h3m-41 1h1m1 0h1m2 0h4m2 0h2m2 0h7m3 0h4m1 0h3m3 0h2m2 0h1m-40 1h3m4 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h7m-37 1h2m1 0h1m1 0h1m3 0h3m1 0h1m1 0h2m2 0h4m1 0h2m2 0h2m2 0h1m1 0h1m2 0h1m-41 1h1m3 0h2m3 0h2m2 0h6m4 0h1m1 0h2m1 0h1m1 0h1m5 0h3m-39 1h2m4 0h1m2 0h3m2 0h1m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m3 0h3m6 0h1m-41 1h2m1 0h3m3 0h3m1 0h3m2 0h3m1 0h2m1 0h2m3 0h2m2 0h2m1 0h3m-40 1h2m1 0h2m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h2m2 0h4m2 0h7m-31 1h1m1 0h2m2 0h2m2 0h2m1 0h3m2 0h7m3 0h2m-38 1h7m1 0h2m1 0h1m1 0h1m1 0h4m3 0h2m2 0h2m3 0h2m1 0h1m1 0h4m-40 1h1m5 0h1m1 0h1m3 0h2m3 0h1m2 0h3m1 0h1m1 0h1m3 0h3m3 0h2m-38 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h7m1 0h6m2 0h2m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h6m1 0h1m5 0h3m1 0h4m4 0h1m3 0h1m-40 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h2m2 0h2m4 0h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m-41 1h1m5 0h1m2 0h1m5 0h1m7 0h2m2 0h1m3 0h1m1 0h1m2 0h3m1 0h1m-41 1h7m1 0h2m1 0h1m1 0h4m3 0h1m1 0h2m1 0h1m2 0h1m3 0h1m3 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1XiE_8BaZB8J7R1h4j9fPtBGT4YKh0kFP"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h4m4 0h1m1 0h2m2 0h1m3 0h1m3 0h7m-37 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h6m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h5m1 0h3m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h3m1 0h4m3 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m2 0h1m2 0h1m3 0h1m3 0h3m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m1 0h3m3 0h3m3 0h1m2 0h2m-29 1h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m-37 1h1m1 0h1m2 0h1m5 0h3m2 0h1m1 0h1m3 0h1m1 0h4m1 0h2m3 0h3m-37 1h2m1 0h4m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m1 0h2m1 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m1 0h2m9 0h2m4 0h2m-34 1h1m2 0h4m1 0h3m1 0h2m2 0h1m2 0h2m3 0h1m3 0h1m1 0h2m1 0h2m1 0h1m-37 1h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h4m1 0h2m1 0h3m2 0h5m1 0h1m1 0h2m-31 1h3m2 0h2m2 0h2m2 0h5m1 0h4m1 0h1m2 0h4m-37 1h2m2 0h1m4 0h1m1 0h4m2 0h1m1 0h2m2 0h2m2 0h7m1 0h2m-37 1h2m1 0h1m2 0h4m7 0h1m1 0h2m7 0h1m1 0h3m-33 1h1m2 0h3m1 0h2m2 0h2m1 0h1m5 0h1m3 0h1m1 0h4m1 0h1m3 0h2m-37 1h2m2 0h3m8 0h1m1 0h1m2 0h1m1 0h3m2 0h7m2 0h1m-37 1h1m2 0h2m4 0h1m1 0h4m3 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-34 1h2m4 0h1m3 0h1m4 0h1m4 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m4 0h2m3 0h1m1 0h1m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m4 0h1m-35 1h3m1 0h7m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m1 0h1m1 0h2m3 0h2m7 0h3m1 0h2m4 0h1m1 0h4m1 0h1m-35 1h7m1 0h3m3 0h4m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-34 1h1m3 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-37 1h2m1 0h1m2 0h2m5 0h1m2 0h1m1 0h8m1 0h3m1 0h1m2 0h1m1 0h1m-33 1h2m3 0h2m4 0h2m5 0h1m1 0h1m4 0h1m3 0h1m-34 1h7m1 0h1m2 0h1m2 0h1m4 0h2m2 0h2m3 0h5m1 0h2m-28 1h2m1 0h2m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m-33 1h7m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m6 0h1m1 0h3m2 0h1m2 0h2m2 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h2m4 0h1m1 0h3m3 0h1m1 0h6m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h3m8 0h1m1 0h1m3 0h2m2 0h1m1 0h1m-35 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h3m2 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m4 0h2m1 0h1m3 0h1m4 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h9m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1"/></svg><span>All GI I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about"><b>How to use this handout:</b> Built for GoodNotes during first-contact lectures. Every page shows the lecturer's own slides whole at the top as your primary source, paired with concise tape-ready bullets, optional AI diagrams, a 5 mm dotted notes margin, tagged past-paper questions, an upside-down answer key, and matching medical drama episodes.</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>The GI tract and its two classifications</td><td>4–7</td><td>2</td></tr>
+    <tr><td>2</td><td>Upper esophagus, its sphincter and constrictions</td><td>9–12</td><td>3</td></tr>
+    <tr><td>3</td><td>Lower sphincter and the esophagus by region</td><td>13–15</td><td>4</td></tr>
+    <tr><td>4</td><td>Blood supply and vagal trunks of the esophagus</td><td>16–18</td><td>5</td></tr>
+    <tr><td>5</td><td>GERD, pill esophagitis and hiatal hernia</td><td>19–21</td><td>6</td></tr>
+    <tr><td>6</td><td>Stomach: location, parts and ligaments</td><td>23–25</td><td>7</td></tr>
+    <tr><td>7</td><td>Stomach: arteries, veins and lymph</td><td>26–28</td><td>8</td></tr>
+    <tr><td>8</td><td>Stomach: nerves, visceral pain and ulcer</td><td>29–31</td><td>9</td></tr>
+    <tr><td>9</td><td>Duodenum: course, first and second parts</td><td>33–36</td><td>10</td></tr>
+    <tr><td>10</td><td>Duodenum: third and fourth parts and blood supply</td><td>37–40</td><td>11</td></tr>
+    <tr><td>11</td><td>Duodenum: lymph, nerves and two clinical problems</td><td>41–44</td><td>12</td></tr>
+    <tr><td>12</td><td>ERCP and the pancreas: parts and ducts</td><td>45–49</td><td>13</td></tr>
+    <tr><td>13</td><td>Pancreas: arteries, lymph and nerves</td><td>50–52</td><td>14</td></tr>
+    <tr><td>14</td><td>Pancreatic cancer and gallstone pancreatitis</td><td>53–54</td><td>15</td></tr>
+    <tr><td>15</td><td>Spleen: position, surfaces and ligaments</td><td>56–58</td><td>16</td></tr>
+    <tr><td>16</td><td>Splenic vessels and splenomegaly</td><td>59–60</td><td>17</td></tr>
+    <tr><td>17</td><td>Celiac trunk: level, territory and branches</td><td>62–64</td><td>18</td></tr>
+    <tr><td></td><td>Summary 1: GI divisions, esophagus and stomach</td><td>4–31</td><td>19</td></tr>
+    <tr><td></td><td>Summary 2: duodenum, pancreas, spleen and celiac trunk</td><td>33–64</td><td>20</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Topic 1 of 17</span><span><b>Pages 4–7</b> · p. 2</span></div>
+  <h1>The GI tract and its two classifications</h1>
+  <div class="slides">
+    <figure class="slide" data-page="4"><img src="02-upper-gi-tract-and-pancreas-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="02-upper-gi-tract-and-pancreas-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="02-upper-gi-tract-and-pancreas-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="02-upper-gi-tract-and-pancreas-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two ways to divide it <small>p. 4–6</small></h2>
+      <ul>
+        <li>The alimentary system ingests, digests, absorbs and discharges residual waste.</li>
+        <li>Clinical: upper GI runs from esophagus to <span class="k">duodenum</span>; lower GI from jejunum to anus.</li>
+        <li>Some split off a mid GI tract (<span class="k">jejunum–ileum</span>), leaving cecum to anus as lower GI.</li>
+        <li>Embryological: foregut, midgut and hindgut.</li>
+      </ul>
+      <h2>Primitive gut <small>p. 7</small></h2>
+      <ul>
+        <li>Foregut → <span class="k">celiac trunk</span>; midgut → superior mesenteric artery; hindgut → inferior mesenteric artery.</li>
+        <li>Foregut ends at the <span class="k">major duodenal papilla</span>; midgut ends at the proximal 2/3 of the transverse colon.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following organs is NOT a part of the foregut? <span class="src">AC75</span>
+        <div class="opts"><span>A. Jejunum</span><span>B. Stomach</span><span>C. Esophagus</span><span>D. Duodenum</span><span>E. Pancreas</span></div></li>
+      <li>Where does the clinical upper GI tract end? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The jejunum is midgut, beyond the major duodenal papilla (p. 7).</p>
+    <p><b>2.</b> At the end of the duodenum; the jejunum starts the lower GI tract (p. 6).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Topic 2 of 17</span><span><b>Pages 9–12</b> · p. 3</span></div>
+  <h1>Upper esophagus, its sphincter and constrictions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="02-upper-gi-tract-and-pancreas-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="02-upper-gi-tract-and-pancreas-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="02-upper-gi-tract-and-pancreas-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="02-upper-gi-tract-and-pancreas-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Where the pharynx ends <small>p. 9–10</small></h2>
+      <ul>
+        <li>The laryngopharynx narrows into the esophagus at the <span class="k">pharyngoesophageal junction</span>, the narrowest part of the pharynx.</li>
+        <li>Superior, middle and inferior constrictors overlap from above down.</li>
+      </ul>
+      <h2>Upper esophageal sphincter <small>p. 11</small></h2>
+      <ul>
+        <li>Striated muscle: the <span class="k">cricopharyngeus</span> (part of the inferior pharyngeal constrictor) and cervical esophageal muscle.</li>
+        <li>Under <span class="k">voluntary</span> control.</li>
+      </ul>
+      <h2>Four narrowings <small>p. 12</small></h2>
+      <ul>
+        <li>Cricopharyngeal: <span class="k">cricoid cartilage</span>, C6.</li>
+        <li>Aortic: aortic arch, T3.</li>
+        <li>Bronchial: <span class="k">left main bronchus</span>, T4.</li>
+        <li>Diaphragmatic: esophageal hiatus, <span class="k">T10</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 2-year-old boy accidentally swallowed a coin. Plain film shows the coin at the level of the disc of the sixth cervical spine. Which anatomical structure is the coin most likely to be located? <span class="src">AC77</span>
+        <div class="opts"><span>A. Vocal cords</span><span>B. Cricoid cartilage</span><span>C. Left main bronchus</span><span>D. Right main bronchus</span><span>E. Pharyngoesophageal junction</span></div></li>
+      <li>Difficulty swallowing, with the sensation of food sticking at the level of dT3, is most likely caused by which of the following? <span class="src">AC79</span>
+        <div class="opts"><span>A. Aortic arch</span><span>B. Right main bronchus</span><span>C. Cricopharyngeal muscle</span><span>D. Esophageal diaphragmatic hiatus</span><span>E. Left atrium</span></div></li>
+      <li>Which of the following is not the esophageal constriction? <span class="src">AC74</span>
+        <div class="opts"><span>A. Aortic constriction</span><span>B. Pharyngoesophageal constriction</span><span>C. Right main bronchus constriction</span><span>D. Upper esophageal sphincter</span><span>E. Lower esophageal sphincter</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> C6 is the cricopharyngeal narrowing at the cricoid cartilage (p. 12). E names the same spot; the key takes the cartilage the slide lists.</p>
+    <p><b>2. A</b> The aortic arch narrows the esophagus at T3 (p. 12).</p>
+    <p><b>3. C</b> The bronchial narrowing comes from the left main bronchus (p. 12); the sphincters sit at the top and bottom narrowings.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Topic 3 of 17</span><span><b>Pages 13–15</b> · p. 4</span></div>
+  <h1>Lower sphincter and the esophagus by region</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="02-upper-gi-tract-and-pancreas-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="02-upper-gi-tract-and-pancreas-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="02-upper-gi-tract-and-pancreas-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Lower end <small>p. 13–14</small></h2>
+      <ul>
+        <li>Smooth muscle: a thickening of the <span class="k">circular layer</span> of esophageal muscle.</li>
+        <li>Under <span class="k">involuntary</span> control.</li>
+        <li>The <span class="k">squamocolumnar junction</span> lies at this sphincter, where esophagus meets stomach.</li>
+      </ul>
+      <h2>Three portions <small>p. 15</small></h2>
+      <ul>
+        <li>Cervical: <span class="k">inferior thyroid</span> artery and vein (also vertebral vein); inferior deep cervical nodes; recurrent laryngeal nerve and cervical sympathetic trunk.</li>
+        <li>Thoracic: bronchial arteries and branches of the thoracic aorta; <span class="k">azygos</span>, hemiazygos and accessory hemiazygos veins; paratracheal, tracheobronchial and posterior mediastinal nodes; right vagus and left recurrent laryngeal nerves → esophageal plexus.</li>
+        <li>Abdominal: left gastric and left inferior phrenic arteries; the left gastric vein drains to the <span class="k">portal</span> system; left gastric and celiac nodes; vagal trunks and celiac plexus.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Bleeding of muscles at gastroesophageal junction. Which artery is involved? <span class="src">AC81</span>
+        <div class="opts"><span>A. Left gastric a.</span><span>B. Splenic a.</span><span>C. Right gastric a.</span><span>D. Short gastric a.</span></div></li>
+      <li>Which structure is not adjacent to the esophagus. <span class="src">AC81</span>
+        <div class="opts"><span>A. Heart</span><span>B. Pharynx</span><span>C. Vagus nerve</span><span>D. Trachea</span><span>E. Right bronchus</span></div></li>
+      <li>Compare the muscle and control of the upper and lower esophageal sphincters. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The abdominal esophagus takes the left gastric artery (p. 15). No official key.</p>
+    <p><b>2. E</b> The left main bronchus crosses the esophagus, not the right (p. 12). No official key.</p>
+    <p><b>3.</b> Upper: striated, voluntary. Lower: smooth, involuntary (p. 11, 13).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Topic 4 of 17</span><span><b>Pages 16–18</b> · p. 5</span></div>
+  <h1>Blood supply and vagal trunks of the esophagus</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="02-upper-gi-tract-and-pancreas-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="02-upper-gi-tract-and-pancreas-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="02-upper-gi-tract-and-pancreas-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Arteries by level <small>p. 16</small></h2>
+      <ul>
+        <li>Upper part: inferior thyroid arteries.</li>
+        <li>Middle part: bronchial arteries and <span class="k">esophageal branches</span> of the thoracic aorta.</li>
+        <li>Lower part: left gastric and left inferior phrenic arteries.</li>
+      </ul>
+      <h2>Venous return <small>p. 17</small></h2>
+      <ul>
+        <li>Right-sided thoracic veins drain to the azygos, left-sided ones to the <span class="k">hemiazygos</span>.</li>
+        <li>Abdominal veins drain to the left gastric vein, so the lower esophagus is a <span class="k">portocaval</span> meeting point.</li>
+      </ul>
+      <h2>Rotation turns the vagi <small>p. 18</small></h2>
+      <ul>
+        <li>The stomach rotates 90° clockwise (days 27–56), so the left vagus becomes the <span class="k">anterior</span> trunk and the right vagus the posterior.</li>
+        <li>The vagi form the esophageal plexus, then leave it as two trunks through the hiatus.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In upper GI bleeding due to esophageal varices, which vein is primarily involved? <span class="src">AC79 · AC81</span>
+        <div class="opts"><span>A. Gastric vein</span><span>B. Splenic vein</span><span>C. Azygos vein</span><span>D. Paraumbilical vein</span><span>E. Inferior vena cava</span></div></li>
+      <li>Which vagus nerve becomes the posterior vagal trunk, and why? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The left gastric vein carries portal pressure into the lower esophageal veins (p. 15, 17). AC81 asked it as retrograde pressure; no key.</p>
+    <p><b>2.</b> The right vagus, because the stomach rotates 90° clockwise (p. 18).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Topic 5 of 17</span><span><b>Pages 19–21</b> · p. 6</span></div>
+  <h1>GERD, pill esophagitis and hiatal hernia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="19"><img src="02-upper-gi-tract-and-pancreas-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="02-upper-gi-tract-and-pancreas-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="02-upper-gi-tract-and-pancreas-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Reflux <small>p. 19</small></h2>
+      <ul>
+        <li>Endoscopy grades reflux injury by the <span class="k">Los Angeles</span> classification, A (mild) to D (severe).</li>
+        <li>Higher grades mean longer and more confluent mucosal breaks.</li>
+      </ul>
+      <h2>Pills <small>p. 20</small></h2>
+      <ul>
+        <li>A tablet that lodges, often where the esophagus narrows, releases drug onto the mucosa and leaves <span class="k">discrete ulcers</span>.</li>
+      </ul>
+      <h2>Two hernia types <small>p. 21</small></h2>
+      <ul>
+        <li>Sliding: the <span class="k">gastroesophageal junction</span> slides up through the hiatus.</li>
+        <li>Paraesophageal: the junction stays below and the <span class="k">fundus</span> rolls up beside the esophagus.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is the pathophysiology of hiatal hernia? <span class="src">AC76</span>
+        <div class="opts"><span>A. Increased tone of upper esophageal sphincter</span><span>B. Decreased tone of upper esophageal sphincter</span><span>C. Increased tone of lower esophageal sphincter</span><span>D. Decreased tone of lower esophageal sphincter</span><span>E. Normal tone of both upper and lower esophageal sphincters</span></div></li>
+      <li>A 35-year-old woman develops acute retrosternal chest pain and odynophagia after swallowing doxycycline without enough water. EGD shows a mid-esophageal ulcer, consistent with pill-induced esophagitis at a site of external compression. Which anatomical structure most commonly causes this esophageal constriction? <span class="src">AC80</span>
+        <div class="opts"><span>A. Left atrium</span><span>B. Cricoid cartilage</span><span>C. Left main bronchus</span><span>D. Esophageal hiatus</span><span>E. Left subclavian artery</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S6E9 “Broken or Not” (esophageal rupture): after an honest conversation between the brothers ends in a fallout, Teddy has an esophageal rupture in the hospital's toilet.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> The hernia lifts the lower sphincter above the diaphragm and its tone falls (p. 21), which favours reflux.</p>
+    <p><b>2. C</b> The left main bronchus compresses the mid-esophagus at T4 (p. 12).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Topic 6 of 17</span><span><b>Pages 23–25</b> · p. 7</span></div>
+  <h1>Stomach: location, parts and ligaments</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="02-upper-gi-tract-and-pancreas-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="02-upper-gi-tract-and-pancreas-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="02-upper-gi-tract-and-pancreas-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Where it lies <small>p. 23</small></h2>
+      <ul>
+        <li>Mainly in the <span class="k">epigastric</span> region and left hypochondrium.</li>
+        <li>The <span class="k">omental bursa</span> lies behind it.</li>
+      </ul>
+      <h2>Regions <small>p. 24</small></h2>
+      <ul>
+        <li>Cardia, fundus, body, pyloric antrum and pyloric canal; lesser and greater curvatures.</li>
+        <li>The <span class="k">cardial notch</span> separates esophagus from fundus; the <span class="k">angular incisure</span> marks body from antrum.</li>
+        <li>The pyloric sphincter guards the outlet.</li>
+      </ul>
+      <h2>Four peritoneal attachments <small>p. 25</small></h2>
+      <ul>
+        <li><span class="k">Lesser omentum</span>: the gastrohepatic ligament, to the liver.</li>
+        <li><span class="k">Greater omentum</span>: the gastrophrenic, gastrolienal (gastrosplenic) and gastrocolic ligaments.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Peritoneal fold ใดพับมาติดกับกระเพาะ <span class="gloss">(Which peritoneal fold attaches to the stomach?)</span> <span class="src">AC75</span>
+        <div class="opts"><span>A. lienorenal</span><span>B. greater omentum</span><span>C. mesentery proper</span><span>D. falciform ligament</span><span>E. median umbilical fold</span></div></li>
+      <li>Bariatric surgery is typically performed at which part of the gastrointestinal tract? <span class="src">AC79</span>
+        <div class="opts"><span>A. Duodenum</span><span>B. Jejunum</span><span>C. Stomach</span><span>D. Colon</span><span>E. Rectum</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> The greater omentum hangs from the greater curvature (p. 25); the lienorenal ligament joins spleen and kidney.</p>
+    <p><b>2. C</b> Bariatric operations reshape the stomach to limit intake (key; not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Topic 7 of 17</span><span><b>Pages 26–28</b> · p. 8</span></div>
+  <h1>Stomach: arteries, veins and lymph</h1>
+  <div class="slides">
+    <figure class="slide" data-page="26"><img src="02-upper-gi-tract-and-pancreas-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="02-upper-gi-tract-and-pancreas-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="02-upper-gi-tract-and-pancreas-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two arcades <small>p. 26</small></h2>
+      <ul>
+        <li>Lesser curvature: <span class="k">left gastric</span> (celiac trunk) and right gastric.</li>
+        <li>Greater curvature: left gastro-omental (splenic) and right gastro-omental (from the <span class="k">gastroduodenal</span>).</li>
+        <li>Fundus: <span class="k">short gastric</span> arteries from the splenic.</li>
+      </ul>
+      <h2>Venous return <small>p. 27</small></h2>
+      <ul>
+        <li>Veins match the arteries: the gastric veins join the <span class="k">portal</span> vein, fundal and left gastro-omental veins the splenic vein, the right gastro-omental the SMV.</li>
+      </ul>
+      <h2>Lymph <small>p. 28</small></h2>
+      <ul>
+        <li>First stops follow the arteries: gastric, gastro-omental, pyloric and pancreaticosplenic nodes.</li>
+        <li>All drain finally to the <span class="k">celiac nodes</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Bleeding at the greater curvature, near the antrum of the stomach, is most likely from which artery? <span class="src">AC70 · AC79</span>
+        <div class="opts"><span>A. Right gastro-epiploic artery</span><span>B. Left gastro-epiploic artery</span><span>C. Gastroduodenal artery</span><span>D. Common hepatic artery</span><span>E. Splenic artery</span></div></li>
+      <li>A woman presented to the ER room with upper GI bleeding and the history of NSAIDs used. Her ulcer exposes submucosal vessels at the upper greater curvature of the gastric body. Which vessel should be approached? <span class="src">AC72</span>
+        <div class="opts"><span>A. Left gastric artery</span><span>B. Right gastric artery</span><span>C. Short gastric artery</span><span>D. Left gastroepiploic artery</span><span>E. Right gastroepiploic artery</span></div></li>
+      <li>Peptic ulcer at lesser curvature on gastric antrum. Which artery is likely damaged? <span class="src">AC78</span>
+        <div class="opts"><span>A. Left gastric artery</span><span>B. Right gastric artery</span><span>C. Left gastroepiploic artery</span><span>D. Right gastroepiploic artery</span><span>E. Gastroduodenal artery</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The right gastro-omental runs along the lower greater curvature (p. 26). AC70 asked for the distal stomach, same answer.</p>
+    <p><b>2. D</b> The left gastro-omental, from the splenic artery, supplies the upper greater curvature (p. 26). AC77's key accepted either gastro-omental for the body.</p>
+    <p><b>3. B</b> The right gastric runs along the lower lesser curvature (p. 26); the left gastric serves the upper part.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Topic 8 of 17</span><span><b>Pages 29–31</b> · p. 9</span></div>
+  <h1>Stomach: nerves, visceral pain and ulcer</h1>
+  <div class="slides">
+    <figure class="slide" data-page="29"><img src="02-upper-gi-tract-and-pancreas-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="02-upper-gi-tract-and-pancreas-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="02-upper-gi-tract-and-pancreas-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two inputs <small>p. 29</small></h2>
+      <ul>
+        <li>Sympathetic: <span class="k">greater splanchnic</span> nerve (T5–T9) through the celiac plexus.</li>
+        <li>Parasympathetic: anterior and posterior <span class="k">vagal trunks</span>, giving gastric branches.</li>
+      </ul>
+      <h2>Referred <small>p. 30</small></h2>
+      <ul>
+        <li>Stomach pain travels with T6–T9 sympathetic fibres and is felt in the <span class="k">epigastric</span> region.</li>
+      </ul>
+      <h2>Gastric ulcer <small>p. 31</small></h2>
+      <ul>
+        <li>Endoscopy reveals white-based ulcers in the stomach.</li>
+        <li>Ulcers favour the <span class="k">lesser curvature</span>; one that erodes an artery bleeds from the left or right gastric (p. 26).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which spinal segments carry the stomach's sympathetic supply, and in which nerve? <span class="src">Check</span></li>
+      <li>Where is stomach pain felt, and why there? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S2E8 “The Mistake” (Behçet's disease, perforated ulcer): a lawsuit is brought against Chase and House over the death of Kayla McGinley, a mother who came in with stomach pain.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> T5–T9, in the greater splanchnic nerve (p. 29).</p>
+    <p><b>2.</b> In the epigastric region, because its pain fibres enter the cord at T6–T9 (p. 30).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Topic 9 of 17</span><span><b>Pages 33–36</b> · p. 10</span></div>
+  <h1>Duodenum: course, first and second parts</h1>
+  <div class="slides">
+    <figure class="slide" data-page="33"><img src="02-upper-gi-tract-and-pancreas-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="02-upper-gi-tract-and-pancreas-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="02-upper-gi-tract-and-pancreas-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="02-upper-gi-tract-and-pancreas-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Course <small>p. 33</small></h2>
+      <ul>
+        <li>A C-shaped loop around the pancreatic head, from <span class="k">L1</span> to L3.</li>
+        <li>Parts: superior, descending, inferior (horizontal) and ascending.</li>
+      </ul>
+      <h2>Superior part <small>p. 34</small></h2>
+      <ul>
+        <li>Proximal 2 cm: intraperitoneal with a mesentery, the duodenal <span class="k">bulb</span> (ampulla, cap).</li>
+        <li>Distal 3 cm: <span class="k">retroperitoneal</span>.</li>
+        <li>Relations: quadrate lobe of the liver above, <span class="k">portal triad</span> behind, head of pancreas below.</li>
+      </ul>
+      <h2>Descending part <small>p. 35–36</small></h2>
+      <ul>
+        <li>From beside the gallbladder neck to the lower border of L3; right kidney, renal vessels and IVC behind.</li>
+        <li>Major papilla: main pancreatic duct (Wirsung) and common bile duct, through the <span class="k">hepatopancreatic ampulla</span>.</li>
+        <li>Minor papilla, above it: the <span class="k">accessory</span> pancreatic duct (Santorini).</li>
+        <li>The major papilla marks the junction of foregut and midgut.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which part of duodenum is the opening of the main pancreatic duct and common bile duct? <span class="src">AC77 · AC78</span>
+        <div class="opts"><span>A. Descending part</span><span>B. Ascending part</span><span>C. Horizontal part</span><span>D. Superior part</span><span>E. Inferior part</span></div></li>
+      <li>Which structure relates to the first part of duodenum? <span class="src">AC71</span>
+        <div class="opts"><span>A. Ligament of treitz</span><span>B. Ampulla of Vater</span><span>C. Gastroduodenal artery</span><span>D. Duct of santorini</span><span>E. Superior mesenteric vein</span></div></li>
+      <li>A 61 year-old man with a history of chronic pancreatitis presented with abdominal discomfort nausea and steatorrhea imaging showed a functioning accessory pancreatic duct. Where does the accessory duct most likely drain? <span class="src">AC80</span>
+        <div class="opts"><span>A. Into the ampulla of Vater at the inferior part of the duodenum</span><span>B. Into the major duodenal papilla in the descending duodenum</span><span>C. Into the minor duodenal papilla in the superior duodenum</span><span>D. Into the minor duodenal papilla in the descending duodenum</span><span>E. Directly into the jejunum via an ectopic ductal opening</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Both ducts open at the major papilla of the descending part (p. 35). AC77 asked for the bile duct alone.</p>
+    <p><b>2. C</b> The gastroduodenal artery runs behind the first part (textbook; the slide lists the portal triad, p. 34). AC71 asked it twice.</p>
+    <p><b>3. D</b> The accessory duct opens at the minor papilla of the descending part (p. 35).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Topic 10 of 17</span><span><b>Pages 37–40</b> · p. 11</span></div>
+  <h1>Duodenum: third and fourth parts and blood supply</h1>
+  <div class="slides">
+    <figure class="slide" data-page="37"><img src="02-upper-gi-tract-and-pancreas-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+    <figure class="slide" data-page="38"><img src="02-upper-gi-tract-and-pancreas-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="02-upper-gi-tract-and-pancreas-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="02-upper-gi-tract-and-pancreas-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Crossing the midline <small>p. 37</small></h2>
+      <ul>
+        <li>Runs left across the IVC and vertebral column at L3, squeezed between the SMA in front and the <span class="k">aorta</span> behind.</li>
+      </ul>
+      <h2>Rising to the jejunum <small>p. 38</small></h2>
+      <ul>
+        <li>Rises to the <span class="k">duodenojejunal flexure</span>, held by the <span class="k">ligament of Treitz</span> (suspensory muscle of the duodenum).</li>
+      </ul>
+      <h2>Arteries and veins <small>p. 39–40</small></h2>
+      <ul>
+        <li>Above the major papilla: superior pancreaticoduodenal arteries from the <span class="k">gastroduodenal</span> (celiac trunk).</li>
+        <li>Below it: inferior pancreaticoduodenal arteries from the SMA; anterior and posterior arcades join the two.</li>
+        <li>Veins drain to the SMV and the <span class="k">portal vein</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which part of duodenum crosses the vertebral body and abdominal aorta but underneath the superior mesenteric vessel? <span class="src">AC68</span>
+        <div class="opts"><span>A. First part</span><span>B. Second part</span><span>C. Third part</span><span>D. Forth part</span></div></li>
+      <li>Where is the Ligament of Treitz located? <span class="src">AC74 · AC75</span>
+        <div class="opts"><span>A. Ileum - Cecum</span><span>B. Rectum - Anus</span><span>C. Duodenum - Jejunum</span><span>D. Pylorus - Duodenum</span><span>E. Esophagus - Cardia</span></div></li>
+      <li>Which arteries supply the duodenum below the major papilla, and from which trunk? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> The horizontal part crosses the aorta beneath the superior mesenteric vessels (p. 37).</p>
+    <p><b>2. C</b> It suspends the duodenojejunal flexure (p. 38). AC75 asked it twice.</p>
+    <p><b>3.</b> The inferior pancreaticoduodenal arteries, from the SMA (p. 39).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Topic 11 of 17</span><span><b>Pages 41–44</b> · p. 12</span></div>
+  <h1>Duodenum: lymph, nerves and two clinical problems</h1>
+  <div class="slides">
+    <figure class="slide" data-page="41"><img src="02-upper-gi-tract-and-pancreas-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="02-upper-gi-tract-and-pancreas-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="02-upper-gi-tract-and-pancreas-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="02-upper-gi-tract-and-pancreas-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Lymph <small>p. 41</small></h2>
+      <ul>
+        <li>Front: <span class="k">pyloric</span> and pancreaticoduodenal nodes; back: superior mesenteric nodes.</li>
+        <li>All reach the <span class="k">celiac nodes</span>.</li>
+      </ul>
+      <h2>Nerves <small>p. 42</small></h2>
+      <ul>
+        <li>Sympathetic: greater (T5–T9) and <span class="k">lesser</span> (T10–T11) splanchnic nerves.</li>
+        <li>Parasympathetic: celiac branch of the <span class="k">posterior</span> vagal trunk.</li>
+      </ul>
+      <h2>Bleeding ulcer <small>p. 43</small></h2>
+      <ul>
+        <li>A bleeding duodenal ulcer can be treated through the endoscope, for example by injection.</li>
+      </ul>
+      <h2>A narrow angle <small>p. 44</small></h2>
+      <ul>
+        <li>The SMA normally leaves the aorta at <span class="k">25–60</span>°; a narrower angle traps the third part (SMA syndrome).</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Ulcers on the back wall of the duodenum erode the gastroduodenal artery and bleed; ulcers on the front wall perforate.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A woman presents to the ER with acute epigastric pain. The patient reports abdominal pain over the past weeks, but today the pain acutely worsened after breakfast. She reports passing out in the bathroom after passing a large volume of dark stool. The patient undergoes upper endoscopy which reveals active bleeding just distal to the pylorus. Which of the following vascular structures is most likely affected in this patient? <span class="src">AC76</span>
+        <div class="opts"><span>A. Gastroduodenal artery</span><span>B. Left gastroepiploic artery</span><span>C. Right gastroepiploic artery</span><span>D. Left gastric artery</span><span>E. Splenic artery</span></div></li>
+      <li>What is the normal angle between the SMA and the aorta? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The gastroduodenal artery runs behind the first part, just past the pylorus (p. 39).</p>
+    <p><b>2.</b> 25–60° (p. 44).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Topic 12 of 17</span><span><b>Pages 45–49</b> · p. 13</span></div>
+  <h1>ERCP and the pancreas: parts and ducts</h1>
+  <div class="slides">
+    <figure class="slide" data-page="45"><img src="02-upper-gi-tract-and-pancreas-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="02-upper-gi-tract-and-pancreas-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="02-upper-gi-tract-and-pancreas-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="02-upper-gi-tract-and-pancreas-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Endoscopic route <small>p. 45</small></h2>
+      <ul>
+        <li>Endoscopic retrograde cholangiopancreatography: a duodenoscope cannulates the <span class="k">major papilla</span> to image and clear the bile and pancreatic ducts.</li>
+      </ul>
+      <h2>Gland at a glance <small>p. 47–48</small></h2>
+      <ul>
+        <li>Head (with the <span class="k">uncinate process</span>), neck, body and tail; the head sits in the duodenal C-loop.</li>
+        <li>Exocrine and endocrine; <span class="k">retroperitoneal</span>, between duodenum and spleen; 12–15 cm, about 85 g.</li>
+      </ul>
+      <h2>Two buds <small>p. 49</small></h2>
+      <ul>
+        <li>The ventral bud rotates behind the duodenum and fuses with the dorsal bud.</li>
+        <li>Main duct (<span class="k">Wirsung</span>): the ventral duct plus the distal dorsal duct; accessory duct (Santorini): the rest of the dorsal duct.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 64-year-old man with 3 months of weight loss, epigastric pain, and postprandial fullness is found on contrast CT to have a mass in the uncinate process of the pancreas, compressing a structure anterior to it. Which structure is most likely being compressed? <span class="src">AC80</span>
+        <div class="opts"><span>A. Main pancreatic duct</span><span>B. Superior mesenteric artery (SMA)</span><span>C. Splenic artery</span><span>D. Inferior vena cava (IVC)</span><span>E. Common hepatic artery</span></div></li>
+      <li>Which organ is completely retroperitoneal? <span class="src">AC79</span>
+        <div class="opts"><span>A. Stomach</span><span>B. Pancreas</span><span>C. Colon</span><span>D. Duodenum</span><span>E. Esophagus</span></div></li>
+      <li>A patient is involved in a car accident and experiences retroperitoneal hemorrhage. Which structure is most likely to be injured? <span class="src">AC77</span>
+        <div class="opts"><span>A. Liver</span><span>B. Pancreas</span><span>C. Spleen</span><span>D. Gallbladder</span><span>E. Kidney</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> The uncinate process lies behind the superior mesenteric vessels, so a mass there presses on them (p. 47).</p>
+    <p><b>2. B</b> Peer key: the pancreas is retroperitoneal (p. 48). A peer note says no option fits, as the tail reaches the splenorenal ligament (p. 58).</p>
+    <p><b>3. E</b> Peer key E (edited): the kidney is wholly retroperitoneal, while the pancreatic tail is not (p. 58). Recall note: B is defensible.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Topic 13 of 17</span><span><b>Pages 50–52</b> · p. 14</span></div>
+  <h1>Pancreas: arteries, lymph and nerves</h1>
+  <div class="slides">
+    <figure class="slide" data-page="50"><img src="02-upper-gi-tract-and-pancreas-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="02-upper-gi-tract-and-pancreas-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="02-upper-gi-tract-and-pancreas-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Head versus body and tail <small>p. 50</small></h2>
+      <ul>
+        <li>Head: superior pancreaticoduodenal arteries from the <span class="k">gastroduodenal</span> and inferior ones from the <span class="k">SMA</span>.</li>
+        <li>Body and tail: dorsal, greater and caudal pancreatic branches of the <span class="k">splenic</span> artery.</li>
+      </ul>
+      <h2>Lymph <small>p. 51</small></h2>
+      <ul>
+        <li>Head → pyloric, pancreaticoduodenal and superior mesenteric nodes.</li>
+        <li>Neck, body and tail → <span class="k">pancreaticosplenic</span> nodes; all end at the celiac nodes.</li>
+      </ul>
+      <h2>Nerves <small>p. 52</small></h2>
+      <ul>
+        <li>As for the duodenum: greater (T5–T9) and lesser (T10–T11) splanchnic nerves, and the celiac branch of the posterior <span class="k">vagal trunk</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Ligation of which of the following arteries alone can lead to necrosis of the body of pancreas? <span class="src">AC77</span>
+        <div class="opts"><span>A. Splenic artery</span><span>B. Hepatic artery</span><span>C. Gastroduodenal artery</span><span>D. Superior mesenteric artery</span><span>E. Left gastric artery</span></div></li>
+      <li>During pancreatectomy, the surgeon ligate all of the following arteries EXCEPT? <span class="src">AC74</span>
+        <div class="opts"><span>A. Splenic artery</span><span>B. Left gastric artery</span><span>C. Gastroduodenal artery</span><span>D. Dorsal pancreatic artery</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The body and tail depend on splenic artery branches (p. 50); the gastroduodenal and SMA reach only the head.</p>
+    <p><b>2. B</b> The left gastric runs to the lesser curvature of the stomach (p. 26); the others feed the pancreas (p. 50).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Topic 14 of 17</span><span><b>Pages 53–54</b> · p. 15</span></div>
+  <h1>Pancreatic cancer and gallstone pancreatitis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="53"><img src="02-upper-gi-tract-and-pancreas-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="02-upper-gi-tract-and-pancreas-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Tumour <small>p. 53</small></h2>
+      <ul>
+        <li>Most arise in the <span class="k">head</span>, which the bile duct passes through, so obstructive jaundice can come early.</li>
+      </ul>
+      <h2>Blocked outflow <small>p. 54</small></h2>
+      <ul>
+        <li>A gallstone passes down the <span class="k">common bile duct</span> and lodges at the hepatopancreatic ampulla.</li>
+        <li>It blocks the main pancreatic duct, so pancreatic juice <span class="k">backs up</span> and the gland inflames.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the most common site pf pancreatic cancer <span class="src">AC75</span>
+        <div class="opts"><span>A. head</span><span>B. neck</span><span>C. uncinate process</span><span>D. tail</span><span>E. none of the above</span></div></li>
+      <li>Why does a gallstone at the ampulla inflame the pancreas? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S2E2 “Middle Ground” (pancreatic cancer): Shaun thinks the hospital janitor, Paul, might have pancreatic cancer; Neil tells him to run tests on Paul without saying why.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Most pancreatic cancers arise in the head (p. 53, textbook).</p>
+    <p><b>2.</b> The bile duct and main pancreatic duct share the ampulla, so the stone blocks pancreatic outflow too (p. 54).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Topic 15 of 17</span><span><b>Pages 56–58</b> · p. 16</span></div>
+  <h1>Spleen: position, surfaces and ligaments</h1>
+  <div class="slides">
+    <figure class="slide" data-page="56"><img src="02-upper-gi-tract-and-pancreas-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+    <figure class="slide" data-page="57"><img src="02-upper-gi-tract-and-pancreas-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="02-upper-gi-tract-and-pancreas-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Position and size <small>p. 56</small></h2>
+      <ul>
+        <li>Intraperitoneal, in the <span class="k">left hypochondriac</span> region, at the level of the 9th–11th ribs (the slide says T9–T11).</li>
+        <li>About 7 × 12 cm and 75–100 g; its long axis runs parallel to the <span class="k">posterior ribs</span>.</li>
+      </ul>
+      <h2>Medial view <small>p. 57</small></h2>
+      <ul>
+        <li>Upper and lower poles, a smooth diaphragmatic surface, and a visceral surface with the <span class="k">hilum</span>.</li>
+      </ul>
+      <h2>Four peritoneal folds <small>p. 58</small></h2>
+      <ul>
+        <li><span class="k">Gastrosplenic</span> (gastrolienal): to the greater curvature of the stomach.</li>
+        <li>Splenorenal (lienorenal): to the left kidney, carrying the splenic vessels and the <span class="k">tail of the pancreas</span>.</li>
+        <li>Phrenicosplenic and splenocolic: to the diaphragm and the left colic flexure.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which structure receives blood from the foregut vessel but does NOT involve in digestion? <span class="src">AC72</span>
+        <div class="opts"><span>A. Spleen</span><span>B. Stomach</span><span>C. Pancreas</span><span>D. Esophagus</span><span>E. Duodenum</span></div></li>
+      <li>Which splenic ligament carries the tail of the pancreas? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S6E9 “Ignorance is Bliss” (thrombotic thrombocytopenic purpura and multiple accessory spleens): on the eve of Thanksgiving, the team takes the case of James Sidas, a brilliant physicist who became a courier.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The spleen takes the splenic artery from the celiac trunk (p. 63) but has no digestive role.</p>
+    <p><b>2.</b> The splenorenal (lienorenal) ligament (p. 58).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Topic 16 of 17</span><span><b>Pages 59–60</b> · p. 17</span></div>
+  <h1>Splenic vessels and splenomegaly</h1>
+  <div class="slides">
+    <figure class="slide" data-page="59"><img src="02-upper-gi-tract-and-pancreas-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+    <figure class="slide" data-page="60"><img src="02-upper-gi-tract-and-pancreas-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Artery and drainage <small>p. 59</small></h2>
+      <ul>
+        <li>The splenic artery, from the celiac trunk, winds along the <span class="k">upper border</span> of the pancreas to the hilum.</li>
+        <li>The splenic vein runs behind the pancreas and joins the SMV to form the <span class="k">portal</span> vein.</li>
+      </ul>
+      <h2>Enlargement <small>p. 60</small></h2>
+      <ul>
+        <li>An enlarged spleen grows down and toward the <span class="k">right iliac fossa</span>, from under the left costal margin.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Where does the splenic vein end? <span class="src">Check</span></li>
+      <li>In which direction does an enlarged spleen extend? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> It joins the superior mesenteric vein behind the pancreatic neck to form the portal vein (p. 59).</p>
+    <p><b>2.</b> Down and medially, toward the right iliac fossa (p. 60).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Topic 17 of 17</span><span><b>Pages 62–64</b> · p. 18</span></div>
+  <h1>Celiac trunk: level, territory and branches</h1>
+  <div class="slides">
+    <figure class="slide" data-page="62"><img src="02-upper-gi-tract-and-pancreas-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure>
+    <figure class="slide" data-page="63"><img src="02-upper-gi-tract-and-pancreas-slides/063.jpg" alt=""><figcaption>p. 63</figcaption></figure>
+    <figure class="slide" data-page="64"><img src="02-upper-gi-tract-and-pancreas-slides/064.jpg" alt=""><figcaption>p. 64</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Origin and reach <small>p. 62</small></h2>
+      <ul>
+        <li>Leaves the aorta at the lower border of <span class="k">L1</span> (as the slide gives it).</li>
+        <li>Supplies the abdominal esophagus, stomach, liver and gallbladder, pancreas, spleen, and the duodenum down to the <span class="k">major duodenal papilla</span>.</li>
+      </ul>
+      <h2>Three branches <small>p. 63–64</small></h2>
+      <ul>
+        <li><span class="k">Left gastric</span>: the lesser curvature, with an esophageal branch.</li>
+        <li>Splenic: short gastric, left gastro-omental and pancreatic branches.</li>
+        <li><span class="k">Common hepatic</span>: hepatic artery proper (with the cystic artery), right gastric and gastroduodenal.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>When doctor clamps the celiac trunk, which organ will not have ischemia <span class="src">AC73 · AC78</span>
+        <div class="opts"><span>A. Stomach</span><span>B. Duodenum</span><span>C. Liver</span><span>D. Gallbladder</span><span>E. Spleen</span></div></li>
+      <li>Name the three branches of the celiac trunk. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Below the papilla the duodenum also gets the SMA through the inferior pancreaticoduodenal arcade (p. 39, 62). Peer key; AC73 offered the pancreas for the same reason.</p>
+    <p><b>2.</b> Left gastric, splenic and common hepatic arteries (p. 63).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Summary 1 of 2</span><span><b>Pages 4–31</b> · p. 19</span></div>
+  <h1>Summary 1: GI divisions, esophagus and stomach</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Divisions <small>p. 4–7</small></h2>
+      <ul>
+        <li>Foregut → celiac trunk, down to the <span class="k">major duodenal papilla</span>.</li>
+      </ul>
+      <h2>Esophagus <small>p. 9–21</small></h2>
+      <ul>
+        <li>Narrowings at C6 (cricoid), T3 (aortic arch), T4 (left main bronchus) and T10 (hiatus).</li>
+        <li>Upper sphincter striated and voluntary; lower sphincter smooth and <span class="k">involuntary</span>.</li>
+        <li>The left gastric vein links the lower esophagus to the portal system; the left vagus becomes the <span class="k">anterior</span> trunk.</li>
+      </ul>
+      <h2>Stomach <small>p. 23–31</small></h2>
+      <ul>
+        <li>Lesser curvature: left and right gastric; greater: left and right gastro-omental; fundus: short gastric.</li>
+        <li>Sympathetic: greater splanchnic, T5–T9; pain felt in the <span class="k">epigastric</span> region.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: A coin sticks at C6. Which structure narrows the esophagus there? <span class="src">Check</span></li>
+      <li>Think: Why can a sliding hiatal hernia cause reflux? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The cricoid cartilage, at the cricopharyngeal narrowing (p. 12).</p>
+    <p><b>2.</b> The lower sphincter moves above the diaphragm and loses tone (p. 21).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Upper GI tract and pancreas · Summary 2 of 2</span><span><b>Pages 33–64</b> · p. 20</span></div>
+  <h1>Summary 2: duodenum, pancreas, spleen and celiac trunk</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Duodenum <small>p. 33–45</small></h2>
+      <ul>
+        <li>First part: intraperitoneal bulb; second: both papillae; third: between the SMA and the <span class="k">aorta</span>; fourth: ligament of Treitz.</li>
+        <li>Above the papilla: gastroduodenal branches; below it: SMA branches.</li>
+      </ul>
+      <h2>Pancreas <small>p. 47–54</small></h2>
+      <ul>
+        <li>Retroperitoneal; head and <span class="k">uncinate process</span> in the C-loop; body and tail fed by the splenic artery.</li>
+        <li>Cancer mostly in the head; a stone at the ampulla causes pancreatitis.</li>
+      </ul>
+      <h2>Spleen and celiac trunk <small>p. 56–64</small></h2>
+      <ul>
+        <li>Spleen at ribs 9–11; the <span class="k">splenorenal</span> ligament holds the pancreatic tail.</li>
+        <li>Celiac trunk: left gastric, splenic and common hepatic arteries.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which artery feeds the body and tail of the pancreas? <span class="src">Check</span></li>
+      <li>Think: Why does a narrow SMA–aortic angle obstruct the duodenum but not the jejunum? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The splenic artery (p. 50).</p>
+    <p><b>2.</b> Only the third part of the duodenum passes between the SMA and the aorta (p. 37, 44).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

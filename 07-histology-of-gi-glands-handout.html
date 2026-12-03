@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Histology and Cell Biology of Accessory Digestive Glands · lecture handout</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.legend { margin-top: auto; font-size: .84em; color: var(--muted); border-top: .8pt solid var(--rule); padding-top: 1.5mm }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+</style>
+</head>
+<body data-subject="gi">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3000268 Alimentary System I · Faculty of Medicine, Chulalongkorn University</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Histology and Cell Biology of Accessory Digestive Glands</h1>
+  <p class="meta">Asst. Prof. Amornpun Sereemaspun, M.D., Ph.D. · Department of Anatomy</p>
+  <p class="meta">Source: 07 Histology of GI glands.pdf (37 pages; PDF page numbers used because slides print no numbers)</p>
+  <p class="meta">12 topics · 25 past-paper items from AC68–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/gi-1-handouts/07-histology-of-gi-glands-handout.html"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m2 0h2m1 0h3m2 0h1m3 0h2m2 0h2m3 0h7m-37 1h1m5 0h1m1 0h2m2 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h6m1 0h1m4 0h4m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m5 0h3m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m3 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h3m1 0h1m1 0h1m4 0h1m1 0h1m1 0h3m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m1 0h1m2 0h3m1 0h1m1 0h1m3 0h1m2 0h2m-29 1h1m5 0h1m1 0h1m1 0h1m2 0h3m1 0h4m1 0h4m3 0h2m2 0h3m-34 1h1m2 0h1m2 0h3m1 0h1m1 0h1m2 0h3m3 0h1m2 0h2m3 0h2m1 0h2m-35 1h2m1 0h1m1 0h1m2 0h4m7 0h1m4 0h4m4 0h1m1 0h2m-36 1h1m3 0h1m1 0h2m4 0h1m1 0h2m2 0h2m3 0h1m1 0h1m1 0h2m1 0h1m4 0h1m-32 1h7m2 0h1m5 0h1m1 0h3m3 0h1m1 0h2m4 0h1m-36 1h1m1 0h2m5 0h4m1 0h5m3 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m-34 1h2m2 0h2m2 0h3m2 0h3m2 0h1m3 0h1m1 0h2m1 0h1m1 0h3m2 0h1m-37 1h5m3 0h1m3 0h1m5 0h1m1 0h1m6 0h1m1 0h1m1 0h1m1 0h3m-35 1h1m2 0h4m1 0h2m1 0h4m1 0h1m1 0h1m4 0h3m2 0h4m1 0h2m-36 1h1m4 0h1m3 0h1m1 0h1m5 0h5m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m-36 1h1m1 0h1m3 0h2m1 0h1m2 0h2m1 0h6m2 0h5m1 0h2m5 0h1m-37 1h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3m3 0h1m1 0h1m5 0h1m2 0h2m5 0h1m-37 1h1m1 0h2m1 0h4m1 0h1m1 0h1m2 0h3m4 0h2m1 0h2m2 0h2m1 0h3m-35 1h1m3 0h1m2 0h5m1 0h3m1 0h3m1 0h3m3 0h1m4 0h1m1 0h1m-35 1h1m1 0h1m2 0h3m2 0h1m3 0h3m1 0h1m1 0h3m2 0h5m1 0h3m2 0h1m-37 1h1m1 0h4m3 0h1m4 0h3m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h1m-35 1h2m3 0h9m1 0h1m2 0h2m3 0h1m2 0h1m2 0h1m4 0h2m-37 1h1m1 0h3m2 0h1m1 0h1m1 0h4m4 0h3m1 0h1m3 0h2m2 0h1m1 0h2m-35 1h1m1 0h1m1 0h3m7 0h2m2 0h1m2 0h1m4 0h4m1 0h1m3 0h2m-37 1h1m2 0h3m1 0h1m6 0h1m4 0h1m3 0h1m2 0h2m1 0h1m3 0h2m-35 1h1m1 0h6m1 0h3m1 0h2m2 0h1m1 0h1m2 0h1m1 0h2m1 0h8m1 0h1m-29 1h2m1 0h6m1 0h4m1 0h1m1 0h1m1 0h2m3 0h1m2 0h1m-36 1h7m2 0h3m1 0h5m1 0h1m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m4 0h1m4 0h1m1 0h3m2 0h1m2 0h3m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m4 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h6m1 0h3m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m1 0h3m1 0h3m1 0h2m1 0h3m4 0h2m-37 1h1m1 0h3m1 0h1m4 0h2m1 0h4m2 0h1m1 0h1m2 0h3m1 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h1m3 0h1m5 0h2m2 0h2m2 0h1m-37 1h7m1 0h2m2 0h2m2 0h1m2 0h2m1 0h1m1 0h1m3 0h1m2 0h1m1 0h1m2 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1XiE_8BaZB8J7R1h4j9fPtBGT4YKh0kFP"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h4m4 0h1m1 0h2m2 0h1m3 0h1m3 0h7m-37 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h6m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h5m1 0h3m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h3m1 0h4m3 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m2 0h1m2 0h1m3 0h1m3 0h3m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m1 0h3m3 0h3m3 0h1m2 0h2m-29 1h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m-37 1h1m1 0h1m2 0h1m5 0h3m2 0h1m1 0h1m3 0h1m1 0h4m1 0h2m3 0h3m-37 1h2m1 0h4m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m1 0h2m1 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m1 0h2m9 0h2m4 0h2m-34 1h1m2 0h4m1 0h3m1 0h2m2 0h1m2 0h2m3 0h1m3 0h1m1 0h2m1 0h2m1 0h1m-37 1h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h4m1 0h2m1 0h3m2 0h5m1 0h1m1 0h2m-31 1h3m2 0h2m2 0h2m2 0h5m1 0h4m1 0h1m2 0h4m-37 1h2m2 0h1m4 0h1m1 0h4m2 0h1m1 0h2m2 0h2m2 0h7m1 0h2m-37 1h2m1 0h1m2 0h4m7 0h1m1 0h2m7 0h1m1 0h3m-33 1h1m2 0h3m1 0h2m2 0h2m1 0h1m5 0h1m3 0h1m1 0h4m1 0h1m3 0h2m-37 1h2m2 0h3m8 0h1m1 0h1m2 0h1m1 0h3m2 0h7m2 0h1m-37 1h1m2 0h2m4 0h1m1 0h4m3 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-34 1h2m4 0h1m3 0h1m4 0h1m4 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m4 0h2m3 0h1m1 0h1m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m4 0h1m-35 1h3m1 0h7m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m1 0h1m1 0h2m3 0h2m7 0h3m1 0h2m4 0h1m1 0h4m1 0h1m-35 1h7m1 0h3m3 0h4m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-34 1h1m3 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-37 1h2m1 0h1m2 0h2m5 0h1m2 0h1m1 0h8m1 0h3m1 0h1m2 0h1m1 0h1m-33 1h2m3 0h2m4 0h2m5 0h1m1 0h1m4 0h1m3 0h1m-34 1h7m1 0h1m2 0h1m2 0h1m4 0h2m2 0h2m3 0h5m1 0h2m-28 1h2m1 0h2m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m-33 1h7m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m6 0h1m1 0h3m2 0h1m2 0h2m2 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h2m4 0h1m1 0h3m3 0h1m1 0h6m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h3m8 0h1m1 0h1m3 0h2m2 0h1m1 0h1m-35 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h3m2 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m4 0h2m1 0h1m3 0h1m4 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h9m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1"/></svg><span>All GI I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about"><b>How to use this handout:</b> Built for GoodNotes during first-contact lectures. Every page shows the lecturer's own slides whole at the top as your primary source, paired with concise tape-ready bullets, optional AI diagrams, a 5 mm dotted notes margin, tagged past-paper questions, an upside-down answer key, and matching medical drama episodes.</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Liver capsule, parenchyma and stroma</td><td>3–4</td><td>2</td></tr>
+    <tr><td>2</td><td>Hepatic lobules: blood supply, central veins and portal triads</td><td>5–8</td><td>3</td></tr>
+    <tr><td>3</td><td>Hepatocytes and bile canaliculi</td><td>9–10</td><td>4</td></tr>
+    <tr><td>4</td><td>Hepatic sinusoids, LSECs and perisinusoidal space</td><td>11–13</td><td>5</td></tr>
+    <tr><td>5</td><td>Kupffer cells and hepatic stellate cells</td><td>14–15</td><td>6</td></tr>
+    <tr><td>6</td><td>Zonal liver cell injury, cirrhosis and liver summary</td><td>16–17</td><td>7</td></tr>
+    <tr><td>7</td><td>Gallbladder histology</td><td>19–20</td><td>8</td></tr>
+    <tr><td>8</td><td>Pancreas overview and exocrine serous acinar cells</td><td>22–24</td><td>9</td></tr>
+    <tr><td>9</td><td>Acinar ultrastructure (EM) and Islets of Langerhans</td><td>25–27</td><td>10</td></tr>
+    <tr><td>10</td><td>Salivary glands: general architecture and secretory cells</td><td>28–30</td><td>11</td></tr>
+    <tr><td>11</td><td>Major salivary glands: parotid, submandibular and sublingual</td><td>31–33</td><td>12</td></tr>
+    <tr><td>12</td><td>Salivary excretory ducts and striated duct function</td><td>34–35</td><td>13</td></tr>
+    <tr><td></td><td>Summary: liver and gallbladder</td><td>3–20</td><td>14</td></tr>
+    <tr><td></td><td>Summary: pancreas and salivary glands</td><td>22–35</td><td>15</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOPIC 1 -->
+<section class="page">
+  <div class="top"><span>Histology of Accessory Digestive Glands · Topic 1 of 12</span><span><b>Pages 3–4</b> · p. 2</span></div>
+  <h1>Liver capsule, parenchyma and stroma</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="07-histology-of-gi-glands-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="07-histology-of-gi-glands-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Outer covering and low-power view <small>p. 3</small></h2>
+      <ul>
+        <li>Appears as a <span class="k">dark-stained solid mass</span> filled with numerous pale spots (blood vessels).</li>
+        <li>Covered by a thin <span class="k">Glisson’s capsule</span> composed of <span class="k">dense connective tissue</span> invading into the organ mass.</li>
+      </ul>
+      <h2>Functional mass, connective framework and lobules <small>p. 4</small></h2>
+      <ul>
+        <li>Functional mass is arranged into <span class="k">cords</span> punctuated by pale spots (blood vessels) and pale canals (capillaries).</li>
+        <li>Interlobular septum (connective tissue framework) is <span class="k">poorly developed</span> in humans<br>* whereas pig sections show prominent interlobular septa outlining lobules.</li>
+        <li>Classic lobules are poorly demarcated and <span class="k">polygonal</span> in shape, with a <span class="k">central vein</span> at the center and portal areas at the periphery.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Practice checks</h3>
+    <ol class="qs">
+      <li>Which tissue forms Glisson’s capsule covering the liver? <span class="src">Check</span></li>
+      <li>Why are classic hepatic lobules less clearly demarcated in human liver than in pig liver? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Thin dense connective tissue (p. 3) that covers the organ and invades inward into the hepatic mass.</p>
+    <p><b>2.</b> The interlobular connective tissue septum (stroma) is poorly developed in human liver compared with pig liver (p. 4).</p>
+  </div></div>
+</section>
+
+<!-- TOPIC 2 -->
+<section class="page">
+  <div class="top"><span>Histology of Accessory Digestive Glands · Topic 2 of 12</span><span><b>Pages 5–8</b> · p. 3</span></div>
+  <h1>Hepatic lobules: blood supply, central veins and portal triads</h1>
+  <div class="slides">
+    <figure class="slide" data-page="5"><img src="07-histology-of-gi-glands-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="07-histology-of-gi-glands-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="07-histology-of-gi-glands-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="07-histology-of-gi-glands-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Dual blood flow pathway <small>p. 5</small></h2>
+      <ul>
+        <li>Blood enters via the <span class="k">hepatic artery</span> (from abdominal aorta) and <span class="k">portal vein</span> (from GI tract) into intrahepatic branches.</li>
+        <li>Both drain into <span class="k">sinusoids</span> → central vein → sublobular vein → hepatic vein → inferior vena cava.</li>
+      </ul>
+      <h2>Central vein (terminal hepatic vein) <small>p. 6, 8</small></h2>
+      <ul>
+        <li>Sits at the center of classic lobules, surrounded intimately by <span class="k">hepatocytes</span> with radiating cords.</li>
+        <li>Collects blood from sinusoidal capillaries and is the area of <span class="k">lowest oxygen tension</span>.</li>
+      </ul>
+      <h2>Portal area (triad) <small>p. 7–8</small></h2>
+      <ul>
+        <li>Located at the lobule <span class="k">periphery</span> inside stromal connective tissue, containing four branches: arterial, portal venous, biliary, and lymphatic.</li>
+        <li>Arterial branch shows a <span class="k">round lumen</span> and thick smooth-muscle wall<br>* whereas the venous branch has a thin wall and <span class="k">irregular lumen</span> of variable size.</li>
+        <li>Bile duct is lined by <span class="k">simple cuboidal</span> cells surrounded by dense connective tissue; lymphatics appear flattened with thin walls.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is not the characteristics of classic liver lobule? <span class="src">AC72</span>
+        <div class="opts"><span>A. Central axis consists of central vein</span><span>B. Central axis consists of portal triad</span><span>C. Peripheral area is surrounded by bundle of hepatic artery, hepatic vein and bile ductule</span><span>D. Polygonal shape</span><span>E. The blood drains from peripheral area through hepatic sinusoid and to the central vein</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Classic lobules center on the central vein with portal triads at the periphery (p. 4–7); a central portal triad defines a portal lobule.</p>
+  </div></div>
+</section>
+
+<!-- TOPIC 3 -->
+<section class="page">
+  <div class="top"><span>Histology of Accessory Digestive Glands · Topic 3 of 12</span><span><b>Pages 9–10</b> · p. 4</span></div>
+  <h1>Hepatocytes and bile canaliculi</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="07-histology-of-gi-glands-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="07-histology-of-gi-glands-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Liver cell morphology <small>p. 9</small></h2>
+      <ul>
+        <li><span class="k">Polygonal</span> cells arranged into branching cords, plates, or sheets separated by adjacent sinusoids.</li>
+        <li>Contain 1–2 large, round centric nuclei (<span class="k">polyploidy</span>) with a distinct nucleolus.</li>
+        <li>Display grainy <span class="k">eosinophilic cytoplasm</span>.</li>
+      </ul>
+      <h2>Biliary secretory channels <small>p. 10</small></h2>
+      <ul>
+        <li>Intercellular secretory channels walled directly by <span class="k">hepatocyte plasma membrane</span><br>* whereas endothelial cells are completely absent.</li>
+        <li>Sealed along their margins by <span class="k">tight junctions</span> (zonula occludens).</li>
+        <li>Electron microscopy reveals <span class="k">microvilli</span> projecting into the lumen.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) Unlike rER-packed exocrine pancreatic acinar cells, liver cells contain abundant smooth ER (bile synthesis and {detoxification}, highest in zone 3) and peroxisomes.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which is the characteristic of hepatocyte? <span class="src">AC70</span>
+        <div class="opts"><span>A. One or more vesicular nucleus</span><span>B. Contains cilia at perisinusoidal space</span><span>D. Contains few mitochondria at basal surface</span><span>E. Circular shape surrounded by other hepatocytes</span></div></li>
+      <li>ข้อใดถูกเกี่ยวกับลักษณะของเซลล์ตับ <span class="gloss">(Which statement is correct regarding hepatocyte features?)</span> <span class="src">AC75</span>
+        <div class="opts"><span>A. มี microvilli ตามขอบเมมเบรน canaliculi</span><span>B. มี reduction activity (ex. detoxification) ที่ zone 3 มากที่สุด</span></div></li>
+      <li>Which organelle is present in hepatocytes in greater quantity compared to exocrine acinar pancreatic cells? <span class="src">AC79</span>
+        <div class="opts"><span>A. Glycogen endosome</span><span>B. Peroxisome</span><span>C. RER</span><span>D. Golgi apparatus</span><span>E. Mitochondria</span></div></li>
+      <li>What produces bile? <span class="src">AC81</span>
+        <div class="opts"><span>A. Canaliculi</span><span>B. SER of hepatocytes</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Hepatocytes are polygonal with 1–2 round centric nuclei (p. 9) and microvilli (not cilia) in Space of Disse; option C was not recalled.</p>
+    <p><b>2. B (both A &amp; B true)</b> Zone 3 maximizes {detoxification}; recall note: AC75 key chose B claiming microvilli are only on free sides, but p. 10 confirms microvilli in canaliculi.</p>
+    <p><b>3. B</b> Hepatocytes carry abundant peroxisomes for lipid metabolism and {detoxification}, whereas pancreatic acinar cells are packed with rER and Golgi (not in the handout).</p>
+    <p><b>4. B</b> Smooth ER of hepatocytes synthesizes bile; canaliculi are intercellular channels that only collect and conduct bile (not in the handout).</p>
+  </div></div>
+</section>
+
+<!-- TOPIC 4 -->
+<section class="page">
+  <div class="top"><span>Histology of Accessory Digestive Glands · Topic 4 of 12</span><span><b>Pages 11–13</b> · p. 5</span></div>
+  <h1>Hepatic sinusoids, LSECs and perisinusoidal space</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="07-histology-of-gi-glands-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="07-histology-of-gi-glands-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="07-histology-of-gi-glands-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Sinusoidal capillaries and lining cells <small>p. 11–12</small></h2>
+      <ul>
+        <li>Pale canals running adjacent to hepatic cords, lined by flattened, <span class="k">fenestrated</span> endothelial cells.</li>
+        <li>Backed by a <span class="k">leaky basement membrane</span> (discontinuous/sieve-plate type), allowing direct plasma access.</li>
+        <li>This sinusoidal capillary type occurs in the liver, <span class="k">spleen</span>, and <span class="k">bone marrow</span>.</li>
+        <li>On high-power histology, endothelial cells appear as elongated, flattened dark nuclei bordering the lumen beside RBCs.</li>
+      </ul>
+      <h2>Space of Disse <small>p. 13</small></h2>
+      <ul>
+        <li>Narrow compartment lying between the <span class="k">LSEC basement membrane</span> and <span class="k">hepatocyte microvilli</span> (hepatic cords).</li>
+        <li>Contains <span class="k">lymph</span> and <span class="k">reticular collagen fibrils</span>, and is occupied by hepatic stellate (Ito) cells.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What are the characteristics of sinusoidal capillaries? <span class="src">AC70 · AC74 · AC79</span>
+        <div class="opts"><span>A. Continuous endothelium with continuous basement membrane</span><span>B. Discontinuous endothelium with sieve plate basement membrane</span><span>C. Continuous endothelium with sieve plate basement membrane</span><span>D. Discontinuous endothelium with continuous basement membrane</span><span>E. Continuous endothelium with fenestrated basement membrane</span></div></li>
+      <li>Perisinusoidal space อยู่ระหว่างอะไร <span class="gloss">(What does the perisinusoidal space lie between?)</span> <span class="src">AC75</span>
+        <div class="opts"><span>A. Hepatic cord กับ sinusoid</span><span>B. Hepatic portal v. กับ central v.</span></div></li>
+      <li>Where does nutrient exchange between hepatocyte and blood occur? <span class="src">AC70</span>
+        <div class="opts"><span>A. Perisinusoidal space</span><span>B. Sinusoidal space</span><span>C. Portal vein</span><span>D. Lymphatic vessel</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Sinusoids have fenestrated/discontinuous LSECs and a leaky/discontinuous basement membrane (p. 11); AC74 phrased the correct option as discontinuous endothelium and discontinuous basal membrane.</p>
+    <p><b>2. A</b> Space of Disse lies directly between LSECs of the sinusoid and hepatocyte cords (p. 13); remaining options were not recalled.</p>
+    <p><b>3. A</b> Plasma filters through fenestrated LSECs into the perisinusoidal space to contact hepatocyte microvilli for bidirectional exchange (p. 11, 13).</p>
+  </div></div>
+</section>
+
+<!-- TOPIC 5 -->
+<section class="page">
+  <div class="top"><span>Histology of Accessory Digestive Glands · Topic 5 of 12</span><span><b>Pages 14–15</b> · p. 6</span></div>
+  <h1>Kupffer cells and hepatic stellate cells</h1>
+  <div class="slides">
+    <figure class="slide" data-page="14"><img src="07-histology-of-gi-glands-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="07-histology-of-gi-glands-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Resident liver macrophages <small>p. 14–15</small></h2>
+      <ul>
+        <li>Located inside the <span class="k">sinusoidal space</span>; difficult to identify on routine H&amp;E staining.</li>
+        <li>Digest <span class="k">old RBCs</span> and cell debris via {phagocytosis}, and capture <span class="k">bacteria</span> in portal blood.</li>
+      </ul>
+      <h2>Ito cells (HSCs) <small>p. 14–15</small></h2>
+      <ul>
+        <li>Reside in the <span class="k">perisinusoidal space</span> (Space of Disse); not visible on routine H&amp;E staining.</li>
+        <li>Normal role: store <span class="k">vitamin A</span> (retinyl esters) and lipids.</li>
+        <li>During liver injury: activate to synthesize <span class="k">collagen type 1</span> (extracellular matrix), driving {fibrosis}.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) Hepatocytes (not HSCs) synthesize clotting factors and store iron as ferritin and hemosiderin; retinoids are stored in HSCs, not hepatocytes.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Chronic alcohol consumption can lead to fibrosis of the liver. Which of the following cells in the liver is responsible for this process? <span class="src">AC77</span>
+        <div class="opts"><span>A. Hepatic stellate cell</span><span>B. Sinusoidal endothelial cell</span><span>C. Hepatocyte</span><span>D. Kupffer cell</span><span>E. Bile duct epithelial cell</span></div></li>
+      <li>Function of the hepatic stellate cell include all of the following except? <span class="src">AC72</span>
+        <div class="opts"><span>A. Production of extracellular fluid protein</span><span>B. Secretion of growth factor</span><span>C. Synthesis of coagulation factor</span><span>D. Control of vascular tone</span><span>E. Storage of vitamin A</span></div></li>
+      <li>An unknown antibody in the patient suddenly attacks stellate cells. What is expected to happen? <span class="src">AC81</span>
+        <div class="opts"><span>A. Decrease in ECM production</span><span>B. Fat storage in parenchyma</span><span>C. Increase vit. storage</span></div></li>
+      <li>Which choice is correct? <span class="src">AC75</span>
+        <div class="opts"><span>A. Vit A is stored in hepatocyte</span><span>B. Vit D is stored in HSC</span><span>C. The most common vit B stored in liver is B1</span><span>D. Most lipid stored in liver is cholesterol</span><span>E. Iron stored in liver is ferritin and hemosiderin</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Injured liver activates hepatic stellate (Ito) cells to deposit collagen type 1, causing {fibrosis} (p. 14); Kupffer cells are macrophages.</p>
+    <p><b>2. C</b> Coagulation factors are synthesized by hepatocytes, not HSCs (not in the handout). Recall note: option A is a recall typo for ECM protein.</p>
+    <p><b>3. A</b> Destroying HSCs reduces ECM/collagen synthesis (p. 14) and impairs (not increases) vitamin A storage; remaining options were not recalled.</p>
+    <p><b>4. E</b> HSCs store vitamin A (ruling out A, B; p. 14); liver stores B12 and iron as ferritin/hemosiderin (not in the handout). Merges Thai AC75 Q4.</p>
+  </div></div>
+</section>
+
+<!-- TOPIC 6 -->
+<section class="page">
+  <div class="top"><span>Histology of Accessory Digestive Glands · Topic 6 of 12</span><span><b>Pages 16–17</b> · p. 7</span></div>
+  <h1>Zonal liver cell injury, cirrhosis and liver summary</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="07-histology-of-gi-glands-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="07-histology-of-gi-glands-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Hepatic acinus zones and clinical injury <small>p. 16</small></h2>
+      <ul>
+        <li>Parenchyma spans three metabolic zones from portal tract to terminal hepatic vein: <span class="k">Zone 1</span> (periportal), Zone 2 (mid-zonal), and <span class="k">Zone 3</span> (centrilobular/pericentral).</li>
+        <li>Bile drains toward the portal tract via bile ductules and the <span class="k">Canal of Hering</span>.</li>
+        <li><span class="k">Paracetamol poisoning</span> ($\ge$ <span class="k">150</span> mg/kg) and <span class="k">heart failure</span> (hypoxia/ischemia) injure the pericentral region first, where $\ce{O2}$ tension is lowest.</li>
+      </ul>
+      <h2>Organizational hierarchy and fibrotic remodeling <small>p. 14, 17</small></h2>
+      <ul>
+        <li>Histological compartments progress from capsule → parenchyma &amp; lobules → central veins &amp; portal areas → hepatocytes &amp; canaliculi → sinusoids, Space of Disse, Kupffer cells, and HSCs.</li>
+        <li>Chronic injury activates HSC collagen type 1 synthesis → <span class="k">increased stroma</span> and reduced parenchyma, narrowing sinusoids and lowering <span class="k">sinusoidal blood flow</span>.</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Pericentral hepatocytes have the highest CYP450 activity and lowest $\ce{O2}$ delivery, making them first to undergo necrosis in acetaminophen overdose and ischemic shock.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>บริเวณใดที่ได้รับผลกระทบมากที่สุด เมื่อเกิด prolonged hypotension? <span class="gloss">(Which area is most affected in prolonged hypotension?)</span> <span class="src">AC68 · AC81</span>
+        <div class="opts"><span>A. Portal triad</span><span>B. Midzonal area</span><span>C. Hepatic acinus cell</span><span>D. Periportal area</span><span>E. Centrilobular area</span></div></li>
+      <li>In case of paracetamol intoxication, which structure/cell would be the least affected by the drug? <span class="src">AC79</span>
+        <div class="opts"><span>A. Hepatocyte</span><span>B. Perisinusoidal space</span><span>C. Stellate cell</span><span>D. Kupffer cell</span><span>E. Bile canaliculi</span></div></li>
+      <li>Cirrhosis มองผ่านกล้องจุลทรรศน์จะเห็นเป็นยังไง <span class="gloss">(What is seen microscopically in cirrhosis?)</span> <span class="src">AC78</span>
+        <div class="opts"><span>A. เห็น stroma เพิ่มขึ้น</span><span>B. Normal ต้องย้อมพิเศษถึงจะเห็น</span><span>C. Hepatic parenchyma disappeared</span><span>D. Increased sinusoidal and perisinusoidal space</span><span>E. Necrosis of hepatocytes</span></div></li>
+      <li>Which of the following histological findings in cirrhosis is incorrect? <span class="src">AC80</span>
+        <div class="opts"><span>A. Decrease in liver parenchyma</span><span>B. Increase sinusoidal blood flow</span><span>C. Decrease in bile canaliculi</span><span>D. Increase in liver stroma</span><span>E. Requires special staining</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Zone 3 (centrilobular/pericentral) has the lowest $\ce{O2}$ tension (p. 6, 16); AC81 asked the same concept as “hepatocyte around central vein.”</p>
+    <p><b>2. Answer uncertain</b> Paracetamol ($\ge$ 150 mg/kg) targets Zone 3 hepatocytes (p. 16); AC79 peer keys disagree between D (Kupffer cell) and E (bile canaliculi).</p>
+    <p><b>3. A</b> HSC collagen type 1 deposition expands fibrous connective tissue stroma (p. 4, 14); parenchyma decreases rather than disappearing completely.</p>
+    <p><b>4. B</b> Fibrosis in Space of Disse compresses sinusoids and causes capillarization, decreasing—not increasing—sinusoidal blood flow (AC80 key).</p>
+  </div></div>
+</section>
+
+<!-- TOPIC 7 -->
+<section class="page">
+  <div class="top"><span>Histology of Accessory Digestive Glands · Topic 7 of 12</span><span><b>Pages 19–20</b> · p. 8</span></div>
+  <h1>Gallbladder histology</h1>
+  <div class="slides">
+    <figure class="slide" data-page="19"><img src="07-histology-of-gi-glands-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="07-histology-of-gi-glands-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>Gallbladder wall layers from lumen outward</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  M["Mucosa<br/>Simple columnar + microvilli<br/>Irregular folds"] --> ABS["Absent layers<br/>No muscularis mucosae<br/>No submucosa"]
+  ABS --> MUS["Muscular layer<br/>3 irregular smooth<br/>muscle layers"]
+  MUS -->|"peritoneal side"| SER["Serosa"]
+  MUS -->|"hepatic side"| FIB["Fibrosa"]
+  class ABS dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Wall layers and key features <small>p. 19–20</small></h2>
+      <ul>
+        <li>Luminal organ with very <span class="k">irregular mucosal folds</span> lined by <span class="k">simple columnar epithelium</span> with microvilli and well-ordered basal nuclei (slide p. 19 prints “numerous goblet cells”).</li>
+        <li>Deep mucosal diverticula extending into the wall are <span class="k">Rokitansky-Aschoff sinuses</span>.</li>
+        <li>Lacks both <span class="k">muscularis mucosae</span> and <span class="k">submucosa</span>.</li>
+        <li>Thick muscular layer consists of three <span class="k">irregular smooth muscle</span> layers.</li>
+        <li>Outer covering is <span class="k">serosa</span> on the peritoneal surface<br>* whereas the surface facing the liver is <span class="k">fibrosa</span> (adventitia).</li>
+      </ul>
+      <div class="aid">
+        <p>x.) Unlike small intestine (villi, crypts, goblet cells, thin mucosal muscle layer), normal gallbladder mucosa holds only columnar lining over lamina propria, without goblet cells.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Although the gallbladder lining superficially resembles the mucosa of the small intestine, the gallbladder lacks some basic intestinal structures. Which structure exists in the normal gallbladder? <span class="src">AC71 · AC78 · AC80</span>
+        <div class="opts"><span>A. Lamina propria</span><span>B. Goblet cells</span><span>C. Villi</span><span>D. Crypt of Lieberkühn</span><span>E. Muscularis mucosae</span></div></li>
+      <li>Which is not the key characteristic of gallbladder histology? <span class="src">AC74</span>
+        <div class="opts"><span>A. No submucosal layer</span><span>B. Irregular muscular layer</span><span>C. Irregular mucosal fold</span><span>D. Simple columnar epithelium with microvilli</span><span>E. No connective tissue beneath mucosal layer</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Normal gallbladder has lamina propria, without villi, crypts, goblet cells, or muscularis mucosae. Slide note: p. 19 errs in printing “numerous goblet cells.”</p>
+    <p><b>2. E</b> Lamina propria connective tissue lies beneath the epithelium (p. 19–20); options A–D are all true identifying hallmarks of gallbladder.</p>
+  </div></div>
+</section>
+
+<!-- TOPIC 8 -->
+<section class="page">
+  <div class="top"><span>Histology of Accessory Digestive Glands · Topic 8 of 12</span><span><b>Pages 22–24</b> · p. 9</span></div>
+  <h1>Pancreas overview and exocrine serous acinar cells</h1>
+  <div class="slides">
+    <figure class="slide" data-page="22"><img src="07-histology-of-gi-glands-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="07-histology-of-gi-glands-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="07-histology-of-gi-glands-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Exocrine vs endocrine compartments <small>p. 22–23</small></h2>
+      <ul>
+        <li>Exocrine compartment forms a darker-stained <span class="k">compound tubuloacinar</span> (compound acinar) gland secreting <span class="k">proteolytic enzymes</span> into the intestine.</li>
+        <li>Endocrine compartment consists of pale-stained clusters of small cells (<span class="k">Islets of Langerhans</span>) secreting hormones into the bloodstream.</li>
+      </ul>
+      <h2>Serous acinar cell histology <small>p. 24</small></h2>
+      <ul>
+        <li><span class="k">Pyramidal</span> cell shape with a round nucleus situated at the base.</li>
+        <li>Shows <span class="k">basophilic cytoplasm</span> at the base<br>* whereas the apex holds eosinophilic <span class="k">zymogen granules</span>.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) Exocrine pancreas resembles parotid (both pure serous), but pancreas uniquely has centroacinar cells and endocrine islets, and lacks striated ducts, mucous cells, and serous demilunes.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which is a characteristic of exocrine pancreas? <span class="src">AC75</span>
+        <div class="opts"><span>A. Contain many striated ducts</span><span>B. Contain many islet of Langerhans</span><span>C. Contain many mixed sero-mucous acinar cells</span><span>D. Contain many serous demilune</span><span>E. Contain many centroacinar cells</span></div></li>
+      <li>An autopsy is performed to determine the cause of death. Histological examination of the pancreatic tissue shows widespread parenchymal disruption. Which of the following cellular components is responsible for this destructive process? <span class="src">AC80</span>
+        <div class="opts"><span>A. Striated duct</span><span>B. Serous acinar cell</span><span>C. Zymogen granules</span><span>D. Peroxisome</span><span>E. Islet of Langerhans</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Exocrine pancreas uniquely features centroacinar cells (not in the handout); islets are endocrine, while striated ducts and demilunes belong to salivary glands.</p>
+    <p><b>2. C</b> Apical zymogen granules store proteolytic proenzymes (p. 23–24); premature activation drives pancreatic {autodigestion} and parenchymal disruption.</p>
+  </div></div>
+</section>
+
+<!-- TOPIC 9 -->
+<section class="page">
+  <div class="top"><span>Histology of Accessory Digestive Glands · Topic 9 of 12</span><span><b>Pages 25–27</b> · p. 10</span></div>
+  <h1>Acinar ultrastructure (EM) and Islets of Langerhans</h1>
+  <div class="slides">
+    <figure class="slide" data-page="25"><img src="07-histology-of-gi-glands-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="07-histology-of-gi-glands-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="07-histology-of-gi-glands-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Serous acinar electron microscopy <small>p. 25–26</small></h2>
+      <ul>
+        <li>Basal cytoplasmic basophilia reflects abundant <span class="k">rough ER</span> (rER; identified by Keith R. Porter).</li>
+        <li>Organelle polarity from base to apex: basal nucleus and abundant rER → large <span class="k">supranuclear Golgi</span> complex → <span class="k">condensing vacuoles</span> above nucleus → apical zymogen granules.</li>
+      </ul>
+      <h2>Endocrine pancreas cell types <small>p. 27</small></h2>
+      <ul>
+        <li>Aggregated clusters of <span class="k">pale-stained small cells</span> dispersed throughout the pancreas and supplied by small vessels.</li>
+        <li>Beta (B) cells secrete <span class="k">insulin</span>; Alpha (A) cells secrete <span class="k">glucagon</span>.</li>
+        <li>Delta (D) cells secrete <span class="k">somatostatin</span>; Gamma (F) cells secrete pancreatic polypeptide.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following organelles is abundant in acinar cells of the exocrine pancreas? <span class="src">AC77</span>
+        <div class="opts"><span>A. Rough endoplasmic reticulum</span><span>B. Smooth endoplasmic reticulum</span><span>C. Golgi body</span><span>D. Mitochondria</span><span>E. Lysosomes</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey’s Anatomy S7E17 “This Is How We Do It” (islet cell transplantation): The Chief conducts a clinical trial using pancreatic islet cell transplants to treat type I diabetes.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Abundant basal rER creates the intense cytoplasmic basophilia of serous pancreatic acinar cells for heavy enzyme synthesis (p. 25–26); sER is far less prominent.</p>
+  </div></div>
+</section>
+
+<!-- TOPIC 10 -->
+<section class="page">
+  <div class="top"><span>Histology of Accessory Digestive Glands · Topic 10 of 12</span><span><b>Pages 28–30</b> · p. 11</span></div>
+  <h1>Salivary glands: general architecture and secretory cells</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="07-histology-of-gi-glands-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="07-histology-of-gi-glands-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="07-histology-of-gi-glands-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Classification and overall structure <small>p. 28–29</small></h2>
+      <ul>
+        <li>Organized as <span class="k">compound tubuloacinar</span> glands with capsule, stroma, and parenchyma (secretory + excretory parts).</li>
+        <li>Major glands: parotid, submandibular, and sublingual; minor glands include <span class="k">von Ebner’s</span> and mixed sero-mucous glands.</li>
+        <li>Serous cells secrete <span class="k">⟨amylase⟩</span><br>* whereas mucous cells secrete <span class="k">mucin</span>.</li>
+      </ul>
+      <h2>Cells of the secretory portion <small>p. 30</small></h2>
+      <ul>
+        <li>Serous cells are <span class="k">pyramidal</span>, form a spherical acinus, and hold round nuclei with secretory granules.</li>
+        <li>Mucous cells are organized as a <span class="k">tubule</span> with <span class="k">oval nuclei pressed basally</span>.</li>
+        <li><span class="k">Myoepithelial cells</span> receive <span class="k">parasympathetic</span> innervation and contract to facilitate saliva excretion.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ต่อมไหนสร้างเอนไซม์ที่ใช้ในการย่อยในปากมากที่สุด <span class="gloss">(Which gland produces the most digestive enzymes in the mouth?)</span> <span class="src">AC75</span>
+        <div class="opts"><span>A. Submandibular</span><span>B. Parotid</span><span>C. Sublingual</span><span>D. Minor oral salivary gland</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> AC75 key selects submandibular (90% serous, largest saliva volume); recall note: parotid is 100% serous (⟨amylase⟩-rich, p. 29), making B a common distractor.</p>
+  </div></div>
+</section>
+
+<!-- TOPIC 11 -->
+<section class="page">
+  <div class="top"><span>Histology of Accessory Digestive Glands · Topic 11 of 12</span><span><b>Pages 31–33</b> · p. 12</span></div>
+  <h1>Major salivary glands: parotid, submandibular and sublingual</h1>
+  <div class="slides">
+    <figure class="slide" data-page="31"><img src="07-histology-of-gi-glands-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="07-histology-of-gi-glands-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="07-histology-of-gi-glands-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Parotid identifying features <small>p. 29, 31</small></h2>
+      <ul>
+        <li>Secretory portion is purely <span class="k">100% serous acini</span> (no mucous tubules).</li>
+        <li>Distinctive stromal <span class="k">fat deposition</span> (adipocytes) plus a compound tubuloacinar duct system.</li>
+      </ul>
+      <h2>Submandibular identifying features <small>p. 29, 32</small></h2>
+      <ul>
+        <li>Mixed gland composed of <span class="k">90% serous</span> acini with a minority of mucous tubules.</li>
+        <li>Hallmark <span class="k">serous demilune</span>: serous cells capping mucous cells like a crescent.</li>
+      </ul>
+      <h2>Sublingual identifying features <small>p. 29, 33</small></h2>
+      <ul>
+        <li>Mixed gland composed of <span class="k">90% mucus</span> (predominantly pale mucous cells) with a compound tubuloacinar duct system.</li>
+        <li>Secretory acini and intercalated ducts are surrounded by <span class="k">myoepithelial cells</span> facilitating excretion.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) Parotid vs pancreas: both are 100% serous, but parotid shows adipocyte deposition and striated ducts, whereas pancreas shows centroacinar cells and Islets of Langerhans.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is the morphological characteristic that is distinct in the parotid gland but not in pancreatic tissue? <span class="src">AC71 · AC78</span>
+        <div class="opts"><span>A. Existence of adipocyte deposition</span><span>B. Existence of centroacinar nuclei</span><span>C. Amount of serous and mucous secretory cells</span><span>D. Amount of serous demilunes in the secretory portion</span><span>E. Amount of myoepithelial cells</span></div></li>
+      <li>What are the characteristics of sublingual salivary gland? <span class="src">AC70</span>
+        <div class="opts"><span>A. Absence of striated duct of excretory portion</span><span>B. Cell shape is polygonal, and is arranged as branching cord</span><span>C. Secretory portion is covered by folded simple columnar epithelium</span><span>D. Abundant myoepithelial cells around acini and intercalated ducts</span><span>E. Centroacinar cells at the center of secretory portion</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Normal parotid shows adipocyte deposition (p. 31); pancreas has centroacinar cells. Recall note: AC78 peer key wrongly listed D (parotid has no demilunes).</p>
+    <p><b>2. D</b> Myoepithelial cells surround salivary acini and intercalated ducts (p. 30); B describes liver, C gallbladder, and E pancreas.</p>
+  </div></div>
+</section>
+
+<!-- TOPIC 12 -->
+<section class="page">
+  <div class="top"><span>Histology of Accessory Digestive Glands · Topic 12 of 12</span><span><b>Pages 34–35</b> · p. 13</span></div>
+  <h1>Salivary excretory ducts and striated duct function</h1>
+  <div class="slides">
+    <figure class="slide" data-page="34"><img src="07-histology-of-gi-glands-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="07-histology-of-gi-glands-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>Salivary duct epithelial progression and ion transport</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  INT["Intercalated duct<br/>Intralobular<br/>Simple cuboidal"] --> STR["Striated duct<br/>Intralobular · Simple columnar<br/>Basal infoldings · Reabsorb Na+<br/>Add K+ and HCO3-"]
+  STR --> LOB["Interlobular &amp; interlobar<br/>Simple columnar"]
+  LOB --> MAIN["Main duct<br/>Stratified columnar"]
+  class STR dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Duct epithelial hierarchy <small>p. 34</small></h2>
+      <ul>
+        <li>Intralobular ducts begin as <span class="k">intercalated ducts</span> lined by <span class="k">simple cuboidal</span> cells.</li>
+        <li>Intralobular striated ducts, interlobular ducts, and interlobar ducts are lined by <span class="k">simple columnar</span> cells.</li>
+        <li>The main duct transitions to <span class="k">stratified columnar</span> epithelium.</li>
+      </ul>
+      <h2>Basal striations and saliva modification <small>p. 35</small></h2>
+      <ul>
+        <li>Striations represent prominent <span class="k">basal folding</span> of the plasma membrane.</li>
+        <li>Actively <span class="k">reabsorb $\ce{Na+}$</span> from primary saliva while adding <span class="k">$\ce{K+}$ and $\ce{HCO3-}$</span> → hypotonic, alkaline final saliva.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following structures is responsible for hypotonicity and high bicarbonate content of the saliva? <span class="src">AC77</span>
+        <div class="opts"><span>A. Striated duct</span><span>B. Ductal cell</span><span>C. Acinar cell</span><span>D. Serous demilune</span><span>E. Myoepithelial cell</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Striated ducts actively reabsorb $\ce{Na+}$ and secrete $\ce{K+}$ and $\ce{HCO3-}$ via basal plasma membrane infoldings (p. 35), rendering saliva hypotonic and bicarbonate-rich.</p>
+  </div></div>
+</section>
+
+<!-- SUMMARY 1 -->
+<section class="page">
+  <div class="top"><span>Histology of Accessory Digestive Glands · Summary 1 of 2</span><span><b>Pages 3–20</b> · p. 14</span></div>
+  <h1>Summary: liver and gallbladder</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Liver organization and vessels <small>p. 3–8</small></h2>
+      <ul>
+        <li>Thin dense connective tissue <span class="k">Glisson’s capsule</span>; poorly developed interlobular stroma in human sections.</li>
+        <li>Classic polygonal lobule: <span class="k">portal triad</span> (hepatic artery, portal vein, bile duct, lymphatic) at periphery → sinusoids → <span class="k">central vein</span> (lowest $\ce{O2}$ tension).</li>
+      </ul>
+      <h2>Hepatocytes, canaliculi and sinusoidal compartments <small>p. 9–15</small></h2>
+      <ul>
+        <li>Polygonal hepatocytes with 1–2 centric nuclei (<span class="k">polyploidy</span>) form cords; intercellular <span class="k">bile canaliculi</span> lack endothelium, have microvilli, and seal via tight junctions.</li>
+        <li>Sinusoids use fenestrated LSECs and a <span class="k">leaky basement membrane</span>, permitting plasma access into <span class="k">Space of Disse</span> (lymph, reticular fibrils, HSCs).</li>
+        <li><span class="k">Kupffer cells</span> (sinusoidal lumen) clear old RBCs, debris, and bacteria<br>* whereas <span class="k">hepatic stellate cells</span> (perisinusoidal space) store vitamin A/lipids and make <span class="k">collagen type 1</span> in injury.</li>
+      </ul>
+      <h2>Zonal injury and cirrhosis <small>p. 14, 16–17</small></h2>
+      <ul>
+        <li><span class="k">Zone 3</span> (pericentral) suffers first in <span class="k">paracetamol poisoning</span> ($\ge$ <span class="k">150</span> mg/kg) and heart failure/hypotension.</li>
+        <li>HSC-driven {fibrosis} expands stroma, reduces parenchyma, and decreases sinusoidal blood flow.</li>
+      </ul>
+      <h2>Gallbladder hallmarks <small>p. 19–20</small></h2>
+      <ul>
+        <li>Irregular mucosal folds (<span class="k">Rokitansky-Aschoff sinuses</span>), simple columnar epithelium with microvilli, <span class="k">no muscularis mucosae</span>, and <span class="k">no submucosa</span>.</li>
+        <li>Thick irregular 3-layer smooth muscle; outer <span class="k">serosa</span> (peritoneal side) vs <span class="k">fibrosa</span> (hepatic side).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which three organs contain sinusoidal capillaries with fenestrated endothelium and a leaky basement membrane? <span class="src">Check</span></li>
+      <li>Think: Why does chronic liver injury reduce sinusoidal blood flow even before hepatocytes disappear? <span class="src">Check</span></li>
+      <li>Think: A luminal GI slide shows irregular mucosal folds with simple columnar epithelium, no submucosa, and thick disorganized smooth muscle. Which organ is it? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Liver, spleen, and bone marrow (p. 11).</p>
+    <p><b>2.</b> Activated hepatic stellate cells deposit collagen type 1 inside the Space of Disse (p. 14), compressing sinusoids and increasing vascular resistance.</p>
+    <p><b>3.</b> Gallbladder—distinguished from small intestine by absence of muscularis mucosae and submucosa plus thick irregular smooth muscle (p. 19–20).</p>
+  </div></div>
+</section>
+
+<!-- SUMMARY 2 -->
+<section class="page">
+  <div class="top"><span>Histology of Accessory Digestive Glands · Summary 2 of 2</span><span><b>Pages 22–35</b> · p. 15</span></div>
+  <h1>Summary: pancreas and salivary glands</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Exocrine vs endocrine pancreas <small>p. 22–27</small></h2>
+      <ul>
+        <li>Exocrine compound tubuloacinar gland: pyramidal serous cells with basal nucleus, basal <span class="k">rough ER</span> (basophilia), supranuclear Golgi, condensing vacuoles, and apical <span class="k">zymogen granules</span>.</li>
+        <li>Endocrine <span class="k">Islets of Langerhans</span> (pale clusters with small vessels): B → <span class="k">insulin</span>, A → <span class="k">glucagon</span>, D → <span class="k">somatostatin</span>, F (gamma) → pancreatic polypeptide.</li>
+      </ul>
+      <h2>Comparative major salivary glands <small>p. 28–33</small></h2>
+      <ul>
+        <li><span class="k">Parotid</span>: <span class="k">100% serous</span> acini (⟨amylase⟩) + <span class="k">fat deposition</span> (distinguishes it from pancreas).</li>
+        <li><span class="k">Submandibular</span>: mixed <span class="k">90% serous</span> + <span class="k">serous demilunes</span> capping mucous tubules.</li>
+        <li><span class="k">Sublingual</span>: mixed <span class="k">90% mucus</span> (oval basal nuclei in mucous tubules).</li>
+        <li><span class="k">Myoepithelial cells</span> (parasympathetic) contract around secretory units to expel saliva.</li>
+      </ul>
+      <h2>Salivary excretory ducts <small>p. 34–35</small></h2>
+      <ul>
+        <li>Epithelium steps up: intercalated (<span class="k">simple cuboidal</span>) → striated, interlobular, interlobar (<span class="k">simple columnar</span>) → main duct (<span class="k">stratified columnar</span>).</li>
+        <li>Striated ducts use prominent <span class="k">basal folding</span> to actively reabsorb <span class="k">$\ce{Na+}$</span> and secrete <span class="k">$\ce{K+}$ and $\ce{HCO3-}$</span> → hypotonic, alkaline saliva.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Match the pancreatic islet cell types (A, B, D, F) to their secreted hormones. <span class="src">Check</span></li>
+      <li>Think: Two purely serous compound acinar glands sit side by side on a histology exam. What two features let you separate parotid gland from exocrine pancreas? <span class="src">Check</span></li>
+      <li>Think: If striated duct ion transport failed, how would final salivary $\ce{Na+}$ and $\ce{HCO3-}$ concentrations change? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> A (alpha) → glucagon; B (beta) → insulin; D (delta) → somatostatin; F (gamma) → pancreatic polypeptide (p. 27).</p>
+    <p><b>2.</b> Parotid shows stromal adipocyte deposition and striated ducts (p. 31, 35); pancreas shows Islets of Langerhans (p. 23, 27) and centroacinar cells.</p>
+    <p><b>3.</b> $\ce{Na+}$ would stay high (less hypotonic) and $\ce{HCO3-}$ (plus $\ce{K+}$) would drop because striated ducts normally reabsorb $\ce{Na+}$ and add $\ce{K+}$/$\ce{HCO3-}$ (p. 35).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Basic of gut microbiota · lecture handout</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.legend { margin-top: auto; font-size: .84em; color: var(--muted); border-top: .8pt solid var(--rule); padding-top: 1.5mm }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+</style>
+</head>
+<body data-subject="gi">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3000268 Alimentary System I · 2026</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Basic of gut microbiota</h1>
+  <p class="meta">Asst. Prof. Natthaya Chuaypen, Ph.D. · Department of Biochemistry, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 09 Basic of Gut Microbiota.pdf (22 pages · 19 content slides; skipped: p. 1 title, p. 2 objectives, p. 22 thank-you)</p>
+  <p class="meta">9 topics · 7 past-paper items from AC79–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/gi-1-handouts/09-basic-of-gut-microbiota-handout.html"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m3 0h1m2 0h3m3 0h3m1 0h1m2 0h1m1 0h1m1 0h7m-37 1h1m5 0h1m3 0h4m1 0h1m2 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h1m3 0h4m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m1 0h4m1 0h2m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h1m4 0h1m1 0h2m3 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h6m2 0h1m3 0h1m1 0h1m1 0h1m1 0h2m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m1 0h1m3 0h2m3 0h3m1 0h1m3 0h1m-29 1h1m1 0h5m2 0h2m2 0h2m2 0h1m1 0h1m2 0h4m2 0h1m1 0h5m-32 1h3m3 0h1m2 0h4m1 0h1m1 0h5m4 0h1m2 0h1m1 0h1m1 0h1m-34 1h3m1 0h1m1 0h1m2 0h2m2 0h1m8 0h5m2 0h1m1 0h1m1 0h2m-36 1h5m2 0h4m1 0h3m4 0h2m1 0h2m1 0h1m1 0h2m2 0h2m2 0h1m-37 1h3m2 0h4m1 0h8m6 0h4m1 0h2m1 0h1m1 0h3m-36 1h3m3 0h6m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m3 0h1m-36 1h2m3 0h2m1 0h1m2 0h2m2 0h2m3 0h3m1 0h1m1 0h2m2 0h4m2 0h1m-37 1h2m1 0h1m1 0h1m3 0h1m1 0h2m1 0h3m1 0h1m2 0h1m4 0h1m1 0h2m1 0h2m2 0h1m-34 1h1m2 0h4m1 0h2m2 0h2m1 0h3m2 0h1m1 0h3m3 0h1m1 0h1m1 0h2m-36 1h2m2 0h2m2 0h6m1 0h1m1 0h4m2 0h1m1 0h1m2 0h1m2 0h1m1 0h3m-35 1h2m1 0h1m1 0h6m1 0h3m2 0h1m3 0h1m4 0h2m1 0h3m2 0h2m-34 1h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h4m1 0h1m2 0h5m2 0h1m2 0h1m-37 1h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m2 0h2m1 0h2m2 0h2m1 0h3m-34 1h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h6m1 0h1m1 0h2m1 0h1m4 0h1m-34 1h3m1 0h4m2 0h1m1 0h1m2 0h3m2 0h2m4 0h4m1 0h3m2 0h1m-35 1h2m1 0h1m1 0h3m2 0h2m2 0h1m1 0h5m1 0h1m1 0h7m2 0h1m-36 1h2m1 0h2m1 0h1m2 0h3m1 0h1m3 0h1m5 0h5m1 0h4m1 0h1m1 0h1m-37 1h1m1 0h1m1 0h2m2 0h2m2 0h3m1 0h1m1 0h3m2 0h1m7 0h1m2 0h1m-35 1h1m2 0h5m1 0h2m4 0h2m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m3 0h2m-37 1h1m8 0h1m5 0h2m4 0h4m3 0h2m5 0h1m-36 1h1m5 0h3m8 0h1m4 0h1m1 0h2m1 0h8m1 0h1m-29 1h1m3 0h2m2 0h5m2 0h1m1 0h1m2 0h1m3 0h2m1 0h1m-36 1h7m2 0h1m1 0h1m1 0h3m2 0h1m1 0h3m5 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h3m2 0h1m1 0h2m1 0h6m2 0h1m1 0h1m3 0h2m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h6m1 0h1m1 0h1m2 0h1m2 0h8m1 0h3m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h3m1 0h2m1 0h2m2 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h2m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m4 0h1m2 0h3m1 0h1m3 0h4m-37 1h1m5 0h1m2 0h1m4 0h3m1 0h1m2 0h4m2 0h3m2 0h1m3 0h1m-37 1h7m1 0h1m1 0h1m2 0h3m1 0h1m1 0h1m4 0h3m2 0h1m2 0h5"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1XiE_8BaZB8J7R1h4j9fPtBGT4YKh0kFP"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h4m4 0h1m1 0h2m2 0h1m3 0h1m3 0h7m-37 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h6m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h5m1 0h3m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h3m1 0h4m3 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m2 0h1m2 0h1m3 0h1m3 0h3m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m1 0h3m3 0h3m3 0h1m2 0h2m-29 1h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m-37 1h1m1 0h1m2 0h1m5 0h3m2 0h1m1 0h1m3 0h1m1 0h4m1 0h2m3 0h3m-37 1h2m1 0h4m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m1 0h2m1 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m1 0h2m9 0h2m4 0h2m-34 1h1m2 0h4m1 0h3m1 0h2m2 0h1m2 0h2m3 0h1m3 0h1m1 0h2m1 0h2m1 0h1m-37 1h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h4m1 0h2m1 0h3m2 0h5m1 0h1m1 0h2m-31 1h3m2 0h2m2 0h2m2 0h5m1 0h4m1 0h1m2 0h4m-37 1h2m2 0h1m4 0h1m1 0h4m2 0h1m1 0h2m2 0h2m2 0h7m1 0h2m-37 1h2m1 0h1m2 0h4m7 0h1m1 0h2m7 0h1m1 0h3m-33 1h1m2 0h3m1 0h2m2 0h2m1 0h1m5 0h1m3 0h1m1 0h4m1 0h1m3 0h2m-37 1h2m2 0h3m8 0h1m1 0h1m2 0h1m1 0h3m2 0h7m2 0h1m-37 1h1m2 0h2m4 0h1m1 0h4m3 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-34 1h2m4 0h1m3 0h1m4 0h1m4 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m4 0h2m3 0h1m1 0h1m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m4 0h1m-35 1h3m1 0h7m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m1 0h1m1 0h2m3 0h2m7 0h3m1 0h2m4 0h1m1 0h4m1 0h1m-35 1h7m1 0h3m3 0h4m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-34 1h1m3 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-37 1h2m1 0h1m2 0h2m5 0h1m2 0h1m1 0h8m1 0h3m1 0h1m2 0h1m1 0h1m-33 1h2m3 0h2m4 0h2m5 0h1m1 0h1m4 0h1m3 0h1m-34 1h7m1 0h1m2 0h1m2 0h1m4 0h2m2 0h2m3 0h5m1 0h2m-28 1h2m1 0h2m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m-33 1h7m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m6 0h1m1 0h3m2 0h1m2 0h2m2 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h2m4 0h1m1 0h3m3 0h1m1 0h6m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h3m8 0h1m1 0h1m3 0h2m2 0h1m1 0h1m-35 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h3m2 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m4 0h2m1 0h1m3 0h1m4 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h9m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1"/></svg><span>All GI I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about"><b>How to use this handout:</b> Built for GoodNotes during first-contact lectures. Every page shows the lecturer's own slides whole at the top as your primary source, paired with concise tape-ready bullets, optional AI diagrams, a 5 mm dotted notes margin, tagged past-paper questions, an upside-down answer key, and matching medical drama episodes.</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Slides</th><th>Page</th></tr>
+    <tr><td>1</td><td>Distribution &amp; regional heterogeneity of gut microbiota</td><td>4–5</td><td>2</td></tr>
+    <tr><td>2</td><td>Core functions &amp; immune-metabolic crosstalk</td><td>6–7</td><td>3</td></tr>
+    <tr><td>3</td><td>Regional mucus architecture &amp; community balance</td><td>9, 11</td><td>4</td></tr>
+    <tr><td>4</td><td>Host–environment factors &amp; impact of diet</td><td>12–13</td><td>5</td></tr>
+    <tr><td>5</td><td>Dysbiosis in organ axes, IBD &amp; colorectal cancer</td><td>14, 17–18</td><td>6</td></tr>
+    <tr><td>6</td><td>Clostridioides difficile infection &amp; fecal transplantation</td><td>19–20</td><td>7</td></tr>
+    <tr><td>7</td><td>Gut–liver axis &amp; gut vascular barrier damage</td><td>21, 23</td><td>8</td></tr>
+    <tr><td>8</td><td>Alcohol-related liver disease &amp; PPI-induced progression</td><td>24–25</td><td>9</td></tr>
+    <tr><td>9</td><td>Improving gut health: diet, fiber &amp; fermented foods</td><td>26–27</td><td>10</td></tr>
+    <tr><td></td><td>Summary I: Normal microbiota, functions &amp; influencing factors</td><td>4–13</td><td>11</td></tr>
+    <tr><td></td><td>Summary II: Dysbiosis, GI–liver diseases &amp; gut health</td><td>14–27</td><td>12</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Basic of gut microbiota · Topic 1 of 9</span><span><b>Slides 4–5</b> · p. 2</span></div>
+  <h1>Distribution &amp; regional heterogeneity of gut microbiota</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="09-basic-of-gut-microbiota-slides/003.jpg" alt=""><figcaption>s4</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="09-basic-of-gut-microbiota-slides/004.jpg" alt=""><figcaption>s5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Microbiome habitats <small>s4</small></h2>
+      <ul>
+        <li>The Human Microbiome Project estimates <span class="k">100 trillion</span> microscopic life forms inhabit the human body.</li>
+        <li>Resident communities occupy the mouth, skin, hands, living spaces, and <span class="k">gastrointestinal tract</span>.</li>
+      </ul>
+      <h2>Longitudinal &amp; radial GI gradients <small>s5</small></h2>
+      <ul>
+        <li>Moving distally from small to large intestine, simple nutrients and \(p\text{O}_2\) ↓<br>* whereas luminal pH and <span class="k">bacterial load</span> ↑ sharply.</li>
+        <li>Stomach (\(\text{pH } 1\text{–}3\), \(p\text{O}_2 = 77\text{ mmHg}\)) and duodenum (\(p\text{O}_2 = 33\text{ mmHg}\)) carry <span class="k">\(10^{1}\text{–}10^{3}\)</span> CFU/mL (<em>Lactobacillus</em>, <em>Streptococcus</em>, <em>Staphylococcus</em>, Enterobacteriaceae).</li>
+        <li>Jejunum and ileum (small intestine \(\text{pH } 6\text{–}7\), \(p\text{O}_2 = 33\text{ mmHg}\)) hold \(10^{4}\text{–}10^{7}\) CFU/mL, adding <em>Bifidobacterium</em> and <em>Bacteroides</em>.</li>
+        <li>Colon (\(\text{pH } 7\), <span class="k">\(p\text{O}_2 < 33\)</span> mmHg) reaches <span class="k">\(10^{10}\text{–}10^{11}\)</span> CFU/mL, rich in <span class="k">strict anaerobes</span> (<em>Bacteroides</em>, <em>Clostridium</em>, <em>Fusobacterium</em>, <em>Peptostreptococcus</em>, <em>Eubacterium</em>) plus Lachnospiraceae and Ruminococcaceae.</li>
+        <li>Oxygen drops radially from mucosal wall toward the center; inner/outer mucus harbors Bacteroidaceae, Coriobacteriaceae, <em>Desulfovibrio</em>, and lactic acid bacteria.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Check</h3>
+    <ol class="qs">
+      <li>Which GI segment exhibits the highest bacterial load (\(10^{10}\text{–}10^{11}\) CFU/mL), neutral \(\text{pH } 7\), and lowest oxygen tension (\(p\text{O}_2 < 33\) mmHg)? <span class="src">Check</span></li>
+      <li>How do simple nutrient availability, \(p\text{O}_2\), luminal pH, and microbial density shift from the duodenum to the large intestine? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Colon (large intestine), where neutral pH and low oxygen support dense anaerobic populations.</p>
+    <p><b>2.</b> Simple nutrients and \(p\text{O}_2\) decrease distally, whereas pH and bacterial load increase markedly.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Basic of gut microbiota · Topic 2 of 9</span><span><b>Slides 6–7</b> · p. 3</span></div>
+  <h1>Core functions &amp; immune-metabolic crosstalk</h1>
+  <div class="slides">
+    <figure class="slide" data-page="5"><img src="09-basic-of-gut-microbiota-slides/005.jpg" alt=""><figcaption>s6</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="09-basic-of-gut-microbiota-slides/006.jpg" alt=""><figcaption>s7</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Physiologic roles of gut microbiota <small>s6</small></h2>
+      <ul>
+        <li>Maintain <span class="k">epithelial cell integrity</span> via tight junctions, modify pH, and stimulate {mucus secretion}.</li>
+        <li>Limit pathogen colonization by releasing <span class="k">antimicrobial substances</span> and aiding {protection against infections}.</li>
+        <li>Support {nutrition} (carbohydrates → single sugars; polypeptides → amino acids), {drug metabolism}, and <span class="k">vitamin production</span> (folate, K, B12).</li>
+        <li>Provide short-chain fatty acids (SCFAs) as an energy source for {glucose and lipid metabolism} while training dendritic and T cells.</li>
+      </ul>
+      <h2>Mucosal immune &amp; SCFA signaling <small>s7</small></h2>
+      <ul>
+        <li>Ileal <span class="k">segmented filamentous bacteria</span> (SFB, first identified in mouse ileum) trigger SAA → dendritic cells → {Th17 differentiation} and plasma-cell IgA.</li>
+        <li>Tryptophan (TRP) forms AhR ligands → ILC3 secrete <span class="k">IL-22</span> → {mucosal healing} and Paneth-cell antimicrobials.</li>
+        <li>{Bacterial fermentation} of dietary fibers yields acetate, propionate, and <span class="k">butyrate</span> → goblet-cell {mucus production}, epithelial barrier via GPR41/43 and GPR109A, GLP-2, and 5-HT/GLP-1 driving {colonic transit}.</li>
+        <li>SCFAs suppress macrophage/DC pro-inflammatory cytokines and inhibit <span class="k">⟨HDAC⟩</span> → <span class="k">Treg</span> induction; secondary bile acids act via TGR5, and <em>Akkermansia muciniphila</em> promotes {enterocyte proliferation} and {wound healing}.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the effect of short-chain fatty acids (SCFA) from dietary fiber on the body? <span class="src">AC79 · AC81</span>
+        <div class="opts"><span>A. Strengthen the gut barrier</span><span>B. Increase the pH of the intestine</span><span>C. Decrease beneficial bacteria</span><span>D. Increase intestinal motility</span><span>E. Reduce inflammation in the intestine</span></div></li>
+      <li>Which of the following is true about the effect of short chain fatty acid on gut microbiome? <span class="src">AC80</span>
+        <div class="opts"><span>A. Increase intestinal motility by enteric smooth muscle directly</span><span>B. Decrease beneficial bacteria by altering colonic anaerobic gradient</span><span>C. Increase pH of the intestinal lumen</span><span>D. Made by bacterial fermentation of dietary fibers</span><span>E. Increase nutrients absorption</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> SCFAs strengthen epithelial barrier and mucus via GPR41/43 (s7); B–C oppose this. Recall note: E also true (AC81 variant: “Stabilize mucosal lining and immune system”).</p>
+    <p><b>2. D</b> Colonic microbes synthesize SCFAs via bacterial fermentation of dietary fibers (s7); SCFAs acidify rather than alkalinize the lumen (C).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Basic of gut microbiota · Topic 3 of 9</span><span><b>Slides 9, 11</b> · p. 4</span></div>
+  <h1>Regional mucus architecture &amp; community balance</h1>
+  <div class="slides">
+    <figure class="slide" data-page="7"><img src="09-basic-of-gut-microbiota-slides/007.jpg" alt=""><figcaption>s9</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="09-basic-of-gut-microbiota-slides/008.jpg" alt=""><figcaption>s11</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Spatial niches &amp; dominant phyla <small>s9</small></h2>
+      <ul>
+        <li>Five dominant lower-gut phyla are <span class="k">Bacteroidetes</span>, <span class="k">Firmicutes</span>, Verrucomicrobia, Proteobacteria, and Actinobacteria.</li>
+        <li>Ileal mucosa contains Peyer's patches, Paneth cells secreting antimicrobial peptides (AMPs), and epithelial-adherent SFB.</li>
+        <li>Proximal colon harbors <span class="k">crypt-resident microbes</span> sheltered within transverse folds.</li>
+        <li>Distal colon builds a two-tiered <span class="k">Muc2 mucus layer</span> (inner dense barrier, outer loose layer) colonized by <em>Akkermansia muciniphila</em> with luminal <span class="k">sIgA</span>.</li>
+      </ul>
+      <h2>Microbial richness &amp; disease <small>s11</small></h2>
+      <ul>
+        <li><span class="k">Higher microbiome diversity</span> is associated with good host health.</li>
+        <li><span class="k">Decreased microbiome diversity</span>, especially with <span class="k">pathogen overgrowth</span>, contributes to many human diseases.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Check</h3>
+    <ol class="qs">
+      <li>Which five bacterial phyla dominate the lower gut, and which mucin builds the inner and outer protective layers of the distal colon? <span class="src">Check</span></li>
+      <li>How does the ileal mucosal defense niche differ from that of the proximal and distal colon? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Bacteroidetes, Firmicutes, Verrucomicrobia, Proteobacteria, and Actinobacteria; Muc2 forms the dual distal colonic mucus barrier.</p>
+    <p><b>2.</b> Ileum relies on Peyer's patches, Paneth-cell AMPs, and SFB; proximal colon hosts crypt microbes in folds, and distal colon adds dual Muc2 layers with sIgA.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Basic of gut microbiota · Topic 4 of 9</span><span><b>Slides 12–13</b> · p. 5</span></div>
+  <h1>Host–environment factors &amp; impact of diet</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="09-basic-of-gut-microbiota-slides/009.jpg" alt=""><figcaption>s12</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="09-basic-of-gut-microbiota-slides/010.jpg" alt=""><figcaption>s13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Determinants of microbial composition <small>s12</small></h2>
+      <ul>
+        <li>Host and early-life determinants include genetics, age, <span class="k">mode of delivery</span> (alongside neonatal feeding), gastric secretion, gastric motility, and antimicrobial peptides/IgA.</li>
+        <li>Lifestyle and external modifiers include eating pattern, <span class="k">antibiotics</span>, <span class="k">stress</span>, exercise, and geographical location (gender is not a primary determinant).</li>
+      </ul>
+      <h2>Dietary patterns &amp; colon cancer risk <small>s13</small></h2>
+      <ul>
+        <li>A <span class="k">Mediterranean</span> pattern (fruits, vegetables, whole grains, seafood) sustains microbiome diversity, intact barrier permeability, and immune <span class="k">tolerance</span> (↑ Treg, ↓ Th17).</li>
+        <li>A <span class="k">Western</span> pattern (red/processed meat, refined sugar, saturated fat) induces dysbiosis, impaired permeability, and loss of Treg balance (↑ Th17, ↓ Treg).</li>
+        <li>Rural South Africans (55 g fiber/day, 16% fat) have <span class="k">&lt;5:100,000</span> colon cancer risk<br>* whereas African Americans (12 g fiber/day, 52% fat) reach 65:100,000 (stated as 100× risk on slide).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following has the least impact on gut health and diseases? <span class="src">AC79</span>
+        <div class="opts"><span>A. High sugar and high fat diet</span><span>B. Antibiotic usage</span><span>C. Gender</span><span>D. Stress and health conditions</span><span>E. Exercise</span></div></li>
+      <li>What is the most important for neonatal acquired gut microbiota? <span class="src">AC81</span>
+        <div class="opts"><span>A. Type of infant feeding</span><span>B. Exposure to antibiotic during adolescence</span><span>C. Fiber consumption</span></div></li>
+      <li>Why is mediterranean diet one of the most beneficial diet to the human body? <span class="src">AC81</span>
+        <div class="opts"><span>A. Improve microbiota diversity</span><span>B. Increase intestinal pH</span><span>C. Reintroduce beneficial viruses</span><span>D. Increases LPS in intestinal muscosa</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Diet, antibiotics, stress, and exercise strongly shape gut microbiota (s6, s12); gender is not listed as a major driver.</p>
+    <p><b>2. A</b> Infant feeding acts immediately in neonates alongside delivery mode, unlike adolescent antibiotics (B) or adult fiber (C). Recall note: only 3 options recalled.</p>
+    <p><b>3. A</b> Mediterranean foods foster microbiome diversity and barrier tolerance (s13, s26) while lowering, not raising, LPS (D).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Basic of gut microbiota · Topic 5 of 9</span><span><b>Slides 14, 17–18</b> · p. 6</span></div>
+  <h1>Dysbiosis in organ axes, IBD &amp; colorectal cancer</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="09-basic-of-gut-microbiota-slides/011.jpg" alt=""><figcaption>s14</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="09-basic-of-gut-microbiota-slides/012.jpg" alt=""><figcaption>s17</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="09-basic-of-gut-microbiota-slides/013.jpg" alt=""><figcaption>s18</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Eubiosis vs. dysbiosis &amp; systemic links <small>s14</small></h2>
+      <ul>
+        <li>Eubiosis preserves equilibrium<br>* whereas <span class="k">microbial imbalance</span> pairs <span class="k">pathogen increase</span> with ↓ beneficial bacteria.</li>
+        <li>Altered flora links to multi-organ axes: gut–brain, gut–heart, gut–lung, gut–liver, gut–pancreas, gut–bone, gut–muscle, gut–skin, gut–reproductive, gut–kidney, and gut–bladder.</li>
+      </ul>
+      <h2>Inflammatory bowel disease &amp; barrier failure <small>s17</small></h2>
+      <ul>
+        <li>Host mutations (<span class="k">NOD2</span>, IL23R, ATG16L, IGRM), diet, stress, early colonization, and antibiotics drive <span class="k">pathobiont expansion</span>.</li>
+        <li>Loss of SCFA-producing microbes → ↓ SCFAs, ↓ mucin, ↓ AMPs, {bacterial translocation}, ↓ Treg, ↑ Teff, and <span class="k">chronic inflammation</span> (necrotizing enterocolitis similarly shows mucus depletion and epithelial apoptosis).</li>
+      </ul>
+      <h2>Tumorigenic microbiota shift <small>s18</small></h2>
+      <ul>
+        <li>Western diet, alcohol, smoking, and sedentary lifestyle advance mucosa from inflammation → adenoma → carcinoma via Th1/Th2/macrophage/Th17 cytokines.</li>
+        <li>Procarcinogenic flora shows ↑ <span class="k">Fusobacterium nucleatum</span>, <em>Escherichia coli</em>, <em>Acinetobacter</em>, and <em>Enterococcus faecalis</em> with ↓ <em>Bifidobacterium</em> and <span class="k">Faecalibacterium prausnitzii</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which choice best explains the relationship between gut dysbiosis and inflammation? <span class="src">AC80</span>
+        <div class="opts"><span>A. High-fat diet always lead to gut dysbiosis</span><span>B. It prevents inflammation by killing immune cell</span><span>C. Dysbiosis improves gut microbiome diversity</span><span>D. Dysbiosis increases vitamin production, leading to intestinal lining protection</span><span>E. Overgrowth of bad bacteria</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S6E8 “Teamwork” (Crohn's disease): After regaining his medical license, House returns as Head of Diagnostics to treat Hank Hardwick, an adult film star admitted for pulsating eye pain.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Pathogen/bad-bacteria overgrowth with loss of commensals breaks the mucosal barrier and sparks inflammation (s14, s17); A overgeneralizes (“always”) and C–D reverse the effect.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Basic of gut microbiota · Topic 6 of 9</span><span><b>Slides 19–20</b> · p. 7</span></div>
+  <h1>Clostridioides difficile infection &amp; fecal transplantation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="14"><img src="09-basic-of-gut-microbiota-slides/014.jpg" alt=""><figcaption>s19</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="09-basic-of-gut-microbiota-slides/015.jpg" alt=""><figcaption>s20</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>C. difficile dysbiosis and microbiome restoration pathway</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  ABX["Antibiotic or<br/>hospital exposure"] --> CD["C. difficile<br/>colonization"]
+  CD -->|"toxins A and B"| PMC["Pseudomembranous<br/>colitis"]
+  PMC -->|"recurrent CDI"| FMT["FMT (endoscopy or capsule)<br/>or oral SER-109"]
+  FMT --> REST["Restored healthy<br/>microbiome"]
+  class CD,PMC dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Pathogenesis &amp; clinical features <small>s19</small></h2>
+      <ul>
+        <li>Healthcare-associated <em>C. difficile</em> spreads via contaminated surfaces and staff hands, multiplying in a dysbiotic gut.</li>
+        <li>Secretes <span class="k">toxins A and B</span> that injure colonic mucosa → {pseudomembrane formation} and <span class="k">pseudomembranous colitis</span>.</li>
+        <li>Presents with diarrhea, abdominal pain, spasms, fever, bloody feces, and <span class="k">leukocytosis</span>.</li>
+      </ul>
+      <h2>Microbiota restoration therapy <small>s20</small></h2>
+      <ul>
+        <li>Healthy donor stool undergoes mixing, blending, and filtration, then delivery by <span class="k">endoscopy</span> or <span class="k">oral capsule</span> to re-establish commensals.</li>
+        <li>In the North American FMT National Registry (222 patients at 30 days), <span class="k">90</span>% were cured (98% with one dose); 45% had mild post-procedure GI symptoms (6% severe).</li>
+        <li>FDA approved Seres' orally administered pill <span class="k">SER-109</span> for recurrent <em>C. difficile</em> colitis.</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Broad-spectrum antibiotics deplete colonic commensals, enabling <em>C. difficile</em> exotoxins to trigger antibiotic-associated colitis; fecal transplant is indicated for recurrent episodes refractory to standard therapy.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which choice is correct regarding antibiotic use? <span class="src">AC80</span>
+        <div class="opts"><span>A. Kills both good and bad bacteria</span><span>B. Kills harmful bacteria while preserving gut microbiome</span><span>C. Increases microbial diversity</span><span>D. Preferred therapy for restoring microbial balance after dysbiosis</span><span>E. Primarily targets viral replication in the affected epithelial cells</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Antibiotics kill beneficial commensals alongside pathogens, promoting dysbiosis such as CDI (s12, s19); FMT rather than antibiotics (D) restores microbial balance.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Basic of gut microbiota · Topic 7 of 9</span><span><b>Slides 21, 23</b> · p. 8</span></div>
+  <h1>Gut–liver axis &amp; gut vascular barrier damage</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="09-basic-of-gut-microbiota-slides/016.jpg" alt=""><figcaption>s21</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="09-basic-of-gut-microbiota-slides/017.jpg" alt=""><figcaption>s23</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Bidirectional communication <small>s21</small></h2>
+      <ul>
+        <li>The <span class="k">portal vein</span> transports secondary bile acids, dietary metabolites (TMA), microbial-associated molecular patterns (MAMPs), butyrate, ethanol, and acetaldehyde to the liver.</li>
+        <li>The <span class="k">biliary tract</span> delivers primary bile acids, IgA, and antimicrobial molecules back to the gut; systemic circulation carries VLDL, TMAO, acetaldehyde, SCFAs, and inflammatory mediators.</li>
+        <li>In eubiosis, bile acids signal through <span class="k">FXR</span> and <span class="k">GPBR1</span> → regulating {bile acid synthesis}, {glucose and lipid metabolism}, antimicrobial peptides (angiogenin), and anti-inflammatory immunity.</li>
+      </ul>
+      <h2>Intestinal &amp; endothelial barrier breakdown <small>s23</small></h2>
+      <ul>
+        <li>Healthy gut enforces controlled nutrient transfer via mucus, Paneth-cell antibacterial lectins, IgA, <span class="k">tight junctions</span> (claudins, occludins, E-cadherins, desmosomes, JAMs), and vascular endothelium with pericytes and enteric glia.</li>
+        <li>Diet, alcohol, genetics, cholangitis (PBC/PSC), HBV/HCV, antibiotics, and aging induce dysbiosis → {MAMPs translocation}, shifted bile-acid/choline metabolism, and xenobiotic buildup.</li>
+        <li><span class="k">Uncontrolled portal transfer</span> of microbes and products accelerates progression from <span class="k">NAFL/NASH</span> to <span class="k">cirrhosis</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Check</h3>
+    <ol class="qs">
+      <li>Which two bile-acid receptors mediate protective metabolic and anti-inflammatory responses during gut eubiosis? <span class="src">Check</span></li>
+      <li>What liver diseases result when gut dysbiosis damages tight junctions and the gut vascular barrier? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S7E5 “Who At Peace” (fatty liver): Dr. Kaloo notices through the camera that Lucy's liver has diffuse yellow deposits and fibrosis, a symptom of advanced fatty liver.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> FXR and GPBR1 (G-protein-coupled bile acid receptor 1), governing bile acid synthesis, glucose/lipid metabolism, and angiogenin production (s21).</p>
+    <p><b>2.</b> NAFL/NASH progressing to cirrhosis due to uncontrolled portal translocation of microbes and MAMPs (s23).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Basic of gut microbiota · Topic 8 of 9</span><span><b>Slides 24–25</b> · p. 9</span></div>
+  <h1>Alcohol-related liver disease &amp; PPI-induced progression</h1>
+  <div class="slides">
+    <figure class="slide" data-page="18"><img src="09-basic-of-gut-microbiota-slides/018.jpg" alt=""><figcaption>s24</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="09-basic-of-gut-microbiota-slides/019.jpg" alt=""><figcaption>s25</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>Ethanol and PPI dual-hit cascade to liver injury</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  ETOH["Chronic ethanol"] --> LG["Leaky gut · ↓ AMPs<br/>Candida overgrowth"]
+  PPI["PPI therapy<br/>↓ gastric acid"] --> ENT["Enterococcus faecalis<br/>overgrowth"]
+  LG -->|"β-glucan and MAMPs"| PV["Portal vein<br/>translocation"]
+  ENT -->|"MLN and liver"| PV
+  PV -->|"TLR2"| KC["Kupffer cell<br/>↑ IL-1β"]
+  KC --> ALD["Hepatocyte steatosis<br/>inflammation and death"]
+  class LG,ENT,KC,ALD dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Ethanol-driven dysbiosis &amp; hepatic injury <small>s24</small></h2>
+      <ul>
+        <li>Ethanol depletes <em>Lactobacillus</em> and antimicrobial peptides (AMPs), causing <span class="k">Candida overgrowth</span> and <span class="k">leaky gut</span>.</li>
+        <li>Microbial metabolites shift: ↑ <span class="k">β-glucan</span>, ↑ secondary bile acids, ↑ acetaldehyde/acetate, ↓ butyrate and LCFAs, and ↓ FXR signaling.</li>
+        <li>{MAMPs translocation} activates lamina-propria macrophages and reaches the liver via portal vein → ↓ phosphatidylcholine, ↑ primary bile acids, ↑ VLDL, and progressive hepatic inflammation.</li>
+      </ul>
+      <h2>Gastric acid suppression exacerbates ALD <small>s25</small></h2>
+      <ul>
+        <li>{Gastric acid suppression} (<em>Atp4a</em><sup>Sl/Sl</sup> mice or proton-pump inhibitors) drives intestinal <span class="k">Enterococcus faecalis</span> overgrowth and translocation to mesenteric lymph nodes and liver.</li>
+        <li>Portal <em>Enterococcus</em> activates Kupffer-cell <span class="k">TLR2</span> → ↑ <span class="k">IL-1β</span> → worsened steatosis, ↑ ⟨ALT⟩, and hepatocyte death.</li>
+        <li>In chronic alcohol abuse cohorts, active PPI therapy elevates cumulative liver disease risk and fecal <em>Enterococcus</em> levels.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Check</h3>
+    <ol class="qs">
+      <li>How does ethanol alter luminal <em>Candida</em>, butyrate, and FXR signaling to promote hepatic inflammation? <span class="src">Check</span></li>
+      <li>Which overgrown gut bacterium and Kupffer-cell signaling axis mediate PPI-aggravated alcoholic liver disease? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Ethanol lowers AMPs and butyrate/FXR signaling while expanding <em>Candida</em> (β-glucan) and acetaldehyde, driving portal MAMP translocation (s24).</p>
+    <p><b>2.</b> Intestinal <em>Enterococcus faecalis</em> translocates to the liver and activates Kupffer-cell TLR2 → IL-1β, worsening steatosis and hepatocyte death (s25).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Basic of gut microbiota · Topic 9 of 9</span><span><b>Slides 26–27</b> · p. 10</span></div>
+  <h1>Improving gut health: diet, fiber &amp; fermented foods</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="09-basic-of-gut-microbiota-slides/020.jpg" alt=""><figcaption>s26</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="09-basic-of-gut-microbiota-slides/021.jpg" alt=""><figcaption>s27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Levers regulating microbiota &amp; barrier immunity <small>s26</small></h2>
+      <ul>
+        <li>Six modifiable levers regulate gut flora: eating pattern, <span class="k">prebiotics</span>, <span class="k">probiotics</span>, antibiotics, FMT, and physical activity.</li>
+        <li>Mediterranean/high-roughage intake expands beneficial microbes → ↑ SCFAs, ↓ <span class="k">endotoxins</span> (LPS), ↓ secondary bile acids → ↑ <span class="k">MUC2</span>, ↑ glycans, ↑ Treg, and ↓ Th17 → functional barrier and immune homeostasis.</li>
+        <li>Western high-fat intake and <span class="k">emulsifiers</span> enrich barrier-damaging microbes → ↑ LPS, ↓ SCFAs, ↑ secondary bile acids → ↓ Treg and ↑ Th2/Th17 → infection susceptibility and chronic disease.</li>
+      </ul>
+      <h2>Plant substrates vs. live-culture staples <small>s27</small></h2>
+      <ul>
+        <li>Plant-rich staples provide fermentable substrates (fruits, vegetables, whole grains, legumes, nuts).</li>
+        <li>Traditional staples include <span class="k">sauerkraut</span>, <span class="k">kimchi</span>, tempeh, natto, kefir, kombucha, and soy sauce<br>* whereas novel products include kefir/kombucha-starter beverages and <span class="k">lactic fermented vegetables</span>.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) Non-digestible dietary substrates (such as fiber) selectively feed beneficial gut flora, whereas live microbial supplements introduce viable organisms directly.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Check</h3>
+    <ol class="qs">
+      <li>Contrast Mediterranean high-fiber intake versus Western high-fat/emulsifier intake on SCFAs, LPS, MUC2, and Treg/Th17 balance. <span class="src">Check</span></li>
+      <li>Name four traditional fermented foods listed in the lecture and explain how prebiotics differ from probiotics. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Mediterranean/fiber raises SCFAs, MUC2, and Treg while lowering LPS and Th17; Western/emulsifiers reverse every signal toward barrier dysfunction (s26).</p>
+    <p><b>2.</b> Examples: sauerkraut, kimchi, tempeh, natto, kefir, kombucha, soy sauce (s27). Prebiotics feed microbes; probiotics supply live microbes.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Basic of gut microbiota · Summary I</span><span><b>Slides 4–13</b> · p. 11</span></div>
+  <h1>Summary I: Normal microbiota, functions &amp; influencing factors</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Regional GI gradients &amp; mucus niches <small>s4–5, 9</small></h2>
+      <ul>
+        <li>The human body hosts ~100 trillion microbes; colonic load peaks at <span class="k">\(10^{10}\text{–}10^{11}\)</span> CFU/mL (\(\text{pH } 7\), <span class="k">\(p\text{O}_2 < 33\)</span> mmHg).</li>
+        <li>Five dominant phyla are <span class="k">Bacteroidetes</span>, <span class="k">Firmicutes</span>, Verrucomicrobia, Proteobacteria, and Actinobacteria.</li>
+        <li>Distal colon builds a two-layer <span class="k">Muc2 mucus layer</span> (outer colonized by <em>A. muciniphila</em>), while ileum relies on Paneth-cell AMPs, Peyer's patches, and SFB.</li>
+      </ul>
+      <h2>Core metabolic &amp; immune roles <small>s6–7</small></h2>
+      <ul>
+        <li>Preserve tight junctions, block pathogens, synthesize <span class="k">folate, K, and B12</span>, metabolize drugs, and train immunity.</li>
+        <li>{Bacterial fermentation} of dietary fiber produces <span class="k">acetate, propionate, and butyrate</span> (SCFAs) → strengthen epithelial barrier, ↑ {mucus production}, release GLP-1/GLP-2/5-HT, and inhibit <span class="k">⟨HDAC⟩</span> → ↑ Treg.</li>
+        <li>Ileal SFB drives {Th17 differentiation} and IgA; tryptophan/AhR ligands trigger ILC3 <span class="k">IL-22</span> for {mucosal healing}.</li>
+      </ul>
+      <h2>Diversity, early-life determinants &amp; diet <small>s11–13</small></h2>
+      <ul>
+        <li>Higher diversity protects health<br>* whereas <span class="k">reduced diversity</span> with pathogen overgrowth drives disease.</li>
+        <li>Major modifiers are <span class="k">mode of delivery</span>, infant feeding, genetics, age, diet, <span class="k">antibiotics</span>, stress, exercise, and GI motility/secretion (gender has minimal effect).</li>
+        <li>Mediterranean diet fosters diversity and immune <span class="k">tolerance</span><br>* whereas Western high-fat/low-fiber eating impairs permeability and raises colon cancer risk.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which three short-chain fatty acids come from bacterial fiber fermentation, and which enzyme do they inhibit to induce Treg cells? <span class="src">Check</span></li>
+      <li>Quiz: Between high-fat diet, antibiotics, stress, exercise, and gender, which has the least impact on gut health? <span class="src">Check</span></li>
+      <li>Think: Why does colonic bacterial density exceed gastric density by more than seven orders of magnitude? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Acetate, propionate, and butyrate; they inhibit HDAC to drive Treg induction (s7).</p>
+    <p><b>2.</b> Gender; diet, antibiotics, stress, and exercise all directly alter microbiota composition (s6, s12).</p>
+    <p><b>3.</b> Stomach acidity (pH 1–3) and high oxygen (77 mmHg) suppress growth, whereas neutral colonic pH (7) and hypoxia (&lt;33 mmHg) support dense anaerobes (s5).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Basic of gut microbiota · Summary II</span><span><b>Slides 14–27</b> · p. 12</span></div>
+  <h1>Summary II: Dysbiosis, GI–liver diseases &amp; gut health</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Mucosal &amp; neoplastic imbalance <small>s14, 17–18</small></h2>
+      <ul>
+        <li>Impaired microbiota (↑ pathogens, ↓ commensals) impacts systemic organ axes and drives <span class="k">IBD</span> via ↓ SCFAs, ↓ mucin/AMPs, {bacterial translocation}, and ↑ Teff/↓ Treg.</li>
+        <li>Colorectal cancer progression (inflammation → adenoma → carcinoma) features ↑ <span class="k">Fusobacterium nucleatum</span>, <em>E. coli</em>, and <em>E. faecalis</em> with ↓ <em>F. prausnitzii</em> and <em>Bifidobacterium</em>.</li>
+      </ul>
+      <h2>C. difficile &amp; microbiota restoration <small>s19–20</small></h2>
+      <ul>
+        <li>Non-selective antibiotics kill commensals alongside pathogens, letting <em>C. difficile</em> <span class="k">toxins A and B</span> cause <span class="k">pseudomembranous colitis</span>.</li>
+        <li>FMT (endoscopy or capsule; <span class="k">90</span>% 30-day cure) and FDA-approved oral <span class="k">SER-109</span> restore flora in recurrent CDI.</li>
+      </ul>
+      <h2>Gut–liver axis, ALD &amp; PPI risk <small>s21, 23–25</small></h2>
+      <ul>
+        <li>Portal vein carries MAMPs and secondary bile acids to liver; eubiotic bile acids signal via <span class="k">FXR</span> and <span class="k">GPBR1</span>.</li>
+        <li>Tight junction and <span class="k">gut vascular barrier</span> damage permits uncontrolled portal transfer → NAFL/NASH → cirrhosis.</li>
+        <li>Ethanol drives <em>Candida</em> (<span class="k">β-glucan</span>) and leaky gut; PPI {gastric acid suppression} causes <span class="k">Enterococcus faecalis</span> overgrowth → Kupffer TLR2 → IL-1β → steatosis and hepatocyte death.</li>
+      </ul>
+      <h2>Strategies for mucosal resilience <small>s26–27</small></h2>
+      <ul>
+        <li>Mediterranean high-fiber diets (↑ SCFAs, ↑ <span class="k">MUC2</span>, ↓ LPS), prebiotics, probiotics, physical activity, and traditional/novel <span class="k">fermented foods</span> sustain barrier homeostasis.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which FDA-approved oral pill restores gut flora in recurrent <em>Clostridioides difficile</em> infection? <span class="src">Check</span></li>
+      <li>Think: Why does taking a proton-pump inhibitor accelerate liver injury in chronic alcohol abuse? <span class="src">Check</span></li>
+      <li>Think: How do dietary emulsifiers and saturated fat promote chronic inflammation compared with a Mediterranean diet? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> SER-109 (Seres' orally administered microbiome capsule) (s20).</p>
+    <p><b>2.</b> Acid suppression lets <em>Enterococcus faecalis</em> overgrow and translocate to the liver, activating Kupffer-cell TLR2 and IL-1β to worsen ethanol steatosis (s25).</p>
+    <p><b>3.</b> They expand barrier-damaging microbes, raising LPS and Th2/Th17 while cutting SCFAs and Treg, whereas Mediterranean fiber increases SCFAs, MUC2, and Treg (s26).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

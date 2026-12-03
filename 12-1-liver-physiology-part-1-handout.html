@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Liver physiology (part 1) · lecture handout</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.legend { margin-top: auto; font-size: .84em; color: var(--muted); border-top: .8pt solid var(--rule); padding-top: 1.5mm }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+</style>
+</head>
+<body data-subject="gi">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3000268 Alimentary System I · GI Block</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Liver physiology (part 1)</h1>
+  <p class="meta">Maneerat Chayanupatkul, MD · Department of Physiology, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 12.1 Liver physiology part 1.pdf (53 pages; slides carry no printed numbers, so PDF page numbers are used)</p>
+  <p class="meta">15 topics · 32 past-paper items from AC68–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/gi-1-handouts/12-1-liver-physiology-part-1-handout.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h2m1 0h1m1 0h1m2 0h3m3 0h1m1 0h3m3 0h1m3 0h7m-41 1h1m5 0h1m1 0h1m1 0h2m6 0h5m2 0h2m2 0h1m1 0h2m1 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m4 0h2m1 0h1m1 0h9m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m4 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m4 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h5m3 0h1m1 0h1m2 0h2m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m3 0h1m1 0h1m1 0h5m4 0h1m1 0h2m3 0h1m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-32 1h1m1 0h2m1 0h2m2 0h2m4 0h5m2 0h1m-32 1h1m2 0h6m2 0h3m3 0h1m4 0h1m3 0h1m1 0h2m3 0h1m2 0h1m1 0h3m-37 1h2m1 0h1m1 0h1m2 0h1m3 0h2m1 0h1m2 0h2m2 0h2m1 0h3m1 0h1m1 0h2m-37 1h3m3 0h2m3 0h1m2 0h2m1 0h2m1 0h1m2 0h1m3 0h4m3 0h1m1 0h1m1 0h1m-39 1h2m1 0h3m1 0h3m1 0h2m2 0h3m2 0h1m1 0h3m1 0h1m2 0h4m1 0h2m1 0h1m-37 1h2m3 0h3m1 0h1m1 0h2m1 0h2m2 0h2m1 0h1m4 0h2m4 0h3m-36 1h1m1 0h2m4 0h1m5 0h2m1 0h1m1 0h1m1 0h1m2 0h2m2 0h5m2 0h3m2 0h1m-41 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h4m3 0h1m3 0h1m2 0h2m1 0h5m3 0h2m-40 1h1m1 0h1m4 0h2m1 0h1m4 0h1m2 0h1m4 0h1m2 0h1m4 0h2m1 0h4m-38 1h4m1 0h2m1 0h2m1 0h5m2 0h2m1 0h2m1 0h1m2 0h1m3 0h2m5 0h1m-40 1h2m1 0h3m2 0h1m5 0h1m1 0h1m2 0h2m1 0h1m1 0h4m1 0h5m2 0h3m-39 1h1m1 0h1m2 0h2m1 0h3m3 0h3m2 0h5m3 0h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m-37 1h1m8 0h2m2 0h2m3 0h1m3 0h1m1 0h1m4 0h1m2 0h1m1 0h1m1 0h1m-41 1h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m4 0h3m1 0h2m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h3m4 0h5m2 0h1m1 0h2m1 0h1m1 0h5m3 0h2m2 0h2m-37 1h2m2 0h4m1 0h4m2 0h1m1 0h1m4 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h1m1 0h1m-38 1h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h3m2 0h1m1 0h1m6 0h1m3 0h1m3 0h1m1 0h2m-41 1h1m5 0h1m1 0h1m1 0h4m2 0h1m7 0h1m2 0h1m3 0h2m1 0h1m5 0h1m-41 1h2m7 0h2m3 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m-41 1h1m4 0h2m1 0h2m1 0h3m2 0h2m1 0h3m3 0h4m1 0h5m1 0h2m1 0h2m-39 1h1m1 0h1m3 0h1m2 0h4m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m2 0h1m2 0h2m1 0h1m-41 1h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h3m3 0h1m3 0h3m1 0h2m2 0h3m1 0h1m1 0h1m-38 1h3m4 0h3m1 0h3m1 0h4m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h4m-40 1h3m2 0h3m2 0h2m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h2m4 0h2m6 0h1m-41 1h3m4 0h1m2 0h1m1 0h1m1 0h1m4 0h2m2 0h1m1 0h2m7 0h2m1 0h3m-40 1h3m1 0h3m5 0h2m1 0h3m1 0h1m3 0h2m1 0h4m2 0h7m1 0h1m-33 1h1m1 0h1m3 0h1m4 0h1m1 0h4m2 0h3m2 0h1m3 0h1m1 0h1m-39 1h7m1 0h1m4 0h2m1 0h3m3 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m-40 1h1m5 0h1m1 0h2m3 0h1m1 0h1m1 0h1m3 0h3m2 0h1m1 0h1m1 0h3m3 0h2m-38 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m1 0h5m1 0h4m1 0h2m1 0h7m1 0h2m-41 1h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h2m2 0h1m2 0h3m1 0h4m1 0h1m2 0h1m2 0h2m-40 1h1m1 0h3m1 0h1m4 0h1m3 0h6m4 0h1m1 0h3m1 0h3m1 0h3m2 0h1m-41 1h1m5 0h1m2 0h2m2 0h1m2 0h1m1 0h1m1 0h1m2 0h2m2 0h1m3 0h1m1 0h1m2 0h3m1 0h1m-41 1h7m1 0h1m2 0h1m3 0h1m4 0h1m1 0h2m1 0h1m2 0h1m3 0h1m3 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1XiE_8BaZB8J7R1h4j9fPtBGT4YKh0kFP"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h4m4 0h1m1 0h2m2 0h1m3 0h1m3 0h7m-37 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h6m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h5m1 0h3m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h3m1 0h4m3 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m2 0h1m2 0h1m3 0h1m3 0h3m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m1 0h3m3 0h3m3 0h1m2 0h2m-29 1h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m-37 1h1m1 0h1m2 0h1m5 0h3m2 0h1m1 0h1m3 0h1m1 0h4m1 0h2m3 0h3m-37 1h2m1 0h4m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m1 0h2m1 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m1 0h2m9 0h2m4 0h2m-34 1h1m2 0h4m1 0h3m1 0h2m2 0h1m2 0h2m3 0h1m3 0h1m1 0h2m1 0h2m1 0h1m-37 1h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h4m1 0h2m1 0h3m2 0h5m1 0h1m1 0h2m-31 1h3m2 0h2m2 0h2m2 0h5m1 0h4m1 0h1m2 0h4m-37 1h2m2 0h1m4 0h1m1 0h4m2 0h1m1 0h2m2 0h2m2 0h7m1 0h2m-37 1h2m1 0h1m2 0h4m7 0h1m1 0h2m7 0h1m1 0h3m-33 1h1m2 0h3m1 0h2m2 0h2m1 0h1m5 0h1m3 0h1m1 0h4m1 0h1m3 0h2m-37 1h2m2 0h3m8 0h1m1 0h1m2 0h1m1 0h3m2 0h7m2 0h1m-37 1h1m2 0h2m4 0h1m1 0h4m3 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-34 1h2m4 0h1m3 0h1m4 0h1m4 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m4 0h2m3 0h1m1 0h1m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m4 0h1m-35 1h3m1 0h7m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m1 0h1m1 0h2m3 0h2m7 0h3m1 0h2m4 0h1m1 0h4m1 0h1m-35 1h7m1 0h3m3 0h4m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-34 1h1m3 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-37 1h2m1 0h1m2 0h2m5 0h1m2 0h1m1 0h8m1 0h3m1 0h1m2 0h1m1 0h1m-33 1h2m3 0h2m4 0h2m5 0h1m1 0h1m4 0h1m3 0h1m-34 1h7m1 0h1m2 0h1m2 0h1m4 0h2m2 0h2m3 0h5m1 0h2m-28 1h2m1 0h2m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m-33 1h7m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m6 0h1m1 0h3m2 0h1m2 0h2m2 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h2m4 0h1m1 0h3m3 0h1m1 0h6m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h3m8 0h1m1 0h1m3 0h2m2 0h1m1 0h1m-35 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h3m2 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m4 0h2m1 0h1m3 0h1m4 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h9m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1"/></svg><span>All GI I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about"><b>How to use this handout:</b> Built for GoodNotes during first-contact lectures. Every page shows the lecturer's own slides whole at the top as your primary source, paired with concise tape-ready bullets, optional AI diagrams, a 5 mm dotted notes margin, tagged past-paper questions, an upside-down answer key, and matching medical drama episodes.</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Liver lobule, cell types, and functional zones</td><td>4–7</td><td>2</td></tr>
+    <tr><td>2</td><td>Carbohydrate metabolism: glycogen and gluconeogenesis</td><td>9–12</td><td>3</td></tr>
+    <tr><td>3</td><td>MASLD, fructose lipogenesis, and cirrhosis carbohydrate derangement</td><td>13–15</td><td>4</td></tr>
+    <tr><td>4</td><td>Fatty acid β-oxidation, cholesterol synthesis, and lipophagy</td><td>16–19</td><td>5</td></tr>
+    <tr><td>5</td><td>Hepatic lipid export and alcohol metabolism</td><td>20–22</td><td>6</td></tr>
+    <tr><td>6</td><td>Amino acid transamination and deamination</td><td>23–26</td><td>7</td></tr>
+    <tr><td>7</td><td>Urea formation and lactulose in hepatic encephalopathy</td><td>27–28</td><td>8</td></tr>
+    <tr><td>8</td><td>Liver serum proteins and hemostasis</td><td>29–31</td><td>9</td></tr>
+    <tr><td>9</td><td>Hepatic detoxification: gatekeeper role, Phase I, and Phase II</td><td>32–34</td><td>10</td></tr>
+    <tr><td>10</td><td>Cytochrome P450 modulation and drug metabolism in liver disease</td><td>35–37</td><td>11</td></tr>
+    <tr><td>11</td><td>Bile composition, bile acid synthesis, and enterohepatic circulation</td><td>39–42</td><td>12</td></tr>
+    <tr><td>12</td><td>Bile modification in ductules and gallbladder storage</td><td>43–45</td><td>13</td></tr>
+    <tr><td>13</td><td>Cholesterol and pigmented gallstone pathogenesis</td><td>46–47</td><td>14</td></tr>
+    <tr><td>14</td><td>Bilirubin metabolism and enterohepatic handling</td><td>48–49</td><td>15</td></tr>
+    <tr><td>15</td><td>Jaundice thresholds and pathophysiology blocks</td><td>50–51</td><td>16</td></tr>
+    <tr><td></td><td>Summary 1 · Histology, nutrient metabolism, proteins, and hemostasis</td><td>4–31</td><td>17</td></tr>
+    <tr><td></td><td>Summary 2 · Detoxification, bile acids, gallstones, and bilirubin</td><td>32–51</td><td>18</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Liver physiology (part 1) · Topic 1 of 15</span><span><b>Pages 4–7</b> · p. 2</span></div>
+  <h1>Liver lobule, cell types, and functional zones</h1>
+  <div class="slides">
+    <figure class="slide" data-page="4"><img src="12-1-liver-physiology-part-1-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="12-1-liver-physiology-part-1-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="12-1-liver-physiology-part-1-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="12-1-liver-physiology-part-1-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Architecture and cell types <small>p. 4–5</small></h2>
+      <ul>
+        <li>Largest internal organ and essential for life; the basic unit is the hepatic <span class="k">portal triad</span> (portal vein, hepatic artery, bile duct) draining blood inward to the <span class="k">central vein</span><br>* whereas bile flows outward toward the bile duct.</li>
+        <li>Sinusoidal endothelial cells line sinusoids adjacent to the <span class="k">Space of Disse</span>, which drains into the lymphatic system.</li>
+        <li><span class="k">Kupffer cells</span> phagocytize bacteria and foreign materials inside sinusoids.</li>
+        <li><span class="k">Hepatic stellate cells</span> (HSC) store vitamin A and produce <span class="k">extracellular matrix</span> once activated.</li>
+      </ul>
+      <h2>Metabolic zonation <small>p. 6–7</small></h2>
+      <ul>
+        <li>Oxygen gradient falls from <span class="k">60–65</span> mmHg near the periportal triad to <span class="k">30–35</span> mmHg perivenously.</li>
+        <li><span class="k">Zone 1</span> (periportal) is well oxygenated and drives oxidative pathways: {gluconeogenesis}, {urea synthesis}, {fatty acid oxidation}, sulfation, and GSH + ⟨GPX⟩.</li>
+        <li><span class="k">Zone 3</span> (perivenous/centrilobular) is least oxygenated and prone to <span class="k">anoxic/ischemic injury</span>; it mediates {glycolysis}, {lipogenesis}, {ketogenesis}, {bile acid synthesis}, {glucuronidation}, ⟨GST⟩, and ⟨CYP⟩ drug metabolism (including APAP toxicity).</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Zone 3 hepatocytes around the central vein are first to necrose in shock (ischemic hepatitis) and acetaminophen toxicity because of low oxygen tension and high CYP450 activity.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>The urea cycle, which occur in mitochondria and cytosol, is predominant in which part of the liver? <span class="src">AC75</span>
+        <div class="opts"><span>A. Zone 1</span><span>B. Zone 2</span><span>C. Zone 3</span><span>D. Hepatic sinus</span><span>E. Portal triad</span></div></li>
+      <li>การเกิด beta oxidation เกิดขึ้นมากที่สุดที่บริเวณใดของเนื้อเยื่อตับ <span class="gloss">(In which area of the liver does fatty acid β-oxidation occur most?)</span> <span class="src">AC76 · AC77</span>
+        <div class="opts"><span>A. Zone 1</span><span>B. Zone 2</span><span>C. Zone 3</span><span>D. Portal triad</span><span>E. Hepatic sinus</span></div></li>
+      <li>Ischemia effect which zone of liver the most? <span class="src">AC75 · AC77 · AC79 · AC80 · AC81</span>
+        <div class="opts"><span>A. Centrilobular</span><span>B. Midzonal</span><span>C. Periportal</span><span>D. Central vein</span><span>E. Portal triad</span></div></li>
+      <li>An animal model is designed to test novel drug aimed at inhibiting process of liver fibrosis and cirrhosis, which cell type is the target of this drug? <span class="src">AC73</span>
+        <div class="opts"><span>A. Pit cell</span><span>B. Hepatocyte</span><span>C. Sinusoidal endothelial cell</span><span>D. HSC</span><span>E. Kupffer cell</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Zone 1 (periportal) has the highest oxygen tension (60–65 mmHg) and predominates in oxidative pathways including urea synthesis; Zone 3 runs CYP/glycolysis.</p>
+    <p><b>2. A</b> Fatty acid β-oxidation is an oxidative periportal (Zone 1) process; AC77 similarly contrasted periportal β-oxidation against perivenous glycolysis and lipogenesis.</p>
+    <p><b>3. A</b> Centrilobular (Zone 3) hepatocytes receive the lowest oxygen (30–35 mmHg); AC75/AC79–81 also tested low O<sub>2</sub>/ischemia near the central vein.</p>
+    <p><b>4. D</b> Activated hepatic stellate cells (HSC) synthesize extracellular matrix driving fibrosis; Kupffer cells mediate phagocytosis, not fibrogenesis.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Liver physiology (part 1) · Topic 2 of 15</span><span><b>Pages 9–12</b> · p. 3</span></div>
+  <h1>Carbohydrate metabolism: glycogen and gluconeogenesis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="12-1-liver-physiology-part-1-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="12-1-liver-physiology-part-1-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="12-1-liver-physiology-part-1-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="12-1-liver-physiology-part-1-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Blood glucose maintenance and storage <small>p. 9–10</small></h2>
+      <ul>
+        <li>Maintains normal blood glucose by converting <span class="k">galactose and fructose</span> to glucose and running {glycogenesis}, {glycogenolysis}, and {gluconeogenesis}.</li>
+        <li>Hepatocytes store up to <span class="k">5–8</span>% of their weight as glycogen.</li>
+        <li>Monosaccharides convertible to glucose—plus lactic acid, glycerol, pyruvic acid, and some deaminated amino acids—can be stored.</li>
+        <li>Once liver and muscle stores are saturated (slide prints “glucagon”), extra glucose is converted to <span class="k">fat</span>.</li>
+      </ul>
+      <h2>Glycogenesis and glycogenolysis enzymes <small>p. 11</small></h2>
+      <ul>
+        <li>Glucose enters hepatocytes and is phosphorylated by <span class="k">⟨hexokinase⟩</span> (using ATP) to glucose-6-phosphate<br>* whereas <span class="k">⟨glucose-6-phosphatase⟩</span> reverses this step to release free glucose.</li>
+        <li>⟨Phosphoglucomutase⟩ interconverts glucose-6-phosphate and glucose-1-phosphate; ⟨uridyl transferase⟩ forms UDP-glucose, which <span class="k">⟨glycogen synthase⟩</span> polymerizes.</li>
+        <li><span class="k">⟨Glycogen phosphorylase⟩</span> cleaves stored polymer with P<sub>i</sub> back to glucose-1-phosphate.</li>
+      </ul>
+      <h2>Fasting glucose production <small>p. 12</small></h2>
+      <ul>
+        <li>During fasting, <span class="k">25</span>% of hepatic glucose production comes from {gluconeogenesis} using <span class="k">amino acids, glycerol, or lactate</span>.</li>
+        <li><span class="k">Cortisol</span> is a major hormone stimulating this pathway by mobilizing amino acids from peripheral tissues.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What percentage of hepatocyte weight can be stored as glycogen, and what is the fate of excess glucose once liver and muscle stores are saturated? <span class="src">Check</span></li>
+      <li>During fasting, what fraction of hepatic glucose output derives from gluconeogenesis, and which hormone is the major stimulator via amino acid mobilization? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Hepatocytes store up to 5–8% of their weight as glycogen; excess glucose beyond saturated stores is converted into fat.</p>
+    <p><b>2.</b> 25% of fasting hepatic glucose production comes from gluconeogenesis; cortisol is the major stimulator by mobilizing peripheral amino acids.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Liver physiology (part 1) · Topic 3 of 15</span><span><b>Pages 13–15</b> · p. 4</span></div>
+  <h1>MASLD, fructose lipogenesis, and cirrhosis carbohydrate derangement</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="12-1-liver-physiology-part-1-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="12-1-liver-physiology-part-1-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="12-1-liver-physiology-part-1-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>MASLD prevalence and fructose pathway <small>p. 13–14</small></h2>
+      <ul>
+        <li>Metabolic dysfunction-associated steatotic liver disease affects <span class="k">33.07</span>% of South-East Asia (highest in MENA at 36.53%; lowest in Western Europe at 25.10%).</li>
+        <li><span class="k">⟨Fructokinase⟩</span> phosphorylates fructose to fructose-1-phosphate, bypassing glucose's early glycolysis control, and ⟨aldolase⟩ splits it into DHAP and glyceraldehyde-3-phosphate.</li>
+        <li>These triose intermediates generate glycerol and acetyl-CoA → malonyl-CoA (via ⟨acetyl-CoA carboxylase⟩) → fatty acids (via ⟨fatty acid synthase⟩) → <span class="k">triglycerides</span>.</li>
+        <li>Rapid ATP depletion from initial fructose phosphorylation drives \(\text{ATP} \to \text{ADP} \to \text{AMP} \xrightarrow{\text{AMP deaminase}} \text{IMP} \to\) <span class="k">uric acid</span>.</li>
+      </ul>
+      <h2>Carbohydrate changes in cirrhosis <small>p. 15</small></h2>
+      <ul>
+        <li>Increased <span class="k">hyperglycemia and insulin resistance</span> result from ↓ muscle glucose uptake, ↓ liver and muscle glycogen storage, and ↑ <span class="k">glucagon and catecholamine</span>.</li>
+        <li>Increased risk of <span class="k">fasting hypoglycemia</span> occurs because of <span class="k">low glycogen storage</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following carbohydrates is almost entirely metabolized in the liver, where it promotes lipogenesis and the development of fatty liver in case of excessive intake? <span class="src">AC78</span>
+        <div class="opts"><span>A. Glucose</span><span>B. Fructose</span><span>C. Lactose</span><span>D. Starch</span><span>E. Dietary fiber</span></div></li>
+      <li>A 45-year-old man with a known history of metabolic dysfunction-associated fatty liver disease (MAFLD) presents for a routine follow-up. History-taking reveals a high-fructose dietary pattern. Which of the following blood abnormalities is most likely to be found in this patient? <span class="src">AC81</span>
+        <div class="opts"><span>A. Hypernatremia</span><span>B. Hypermagnesemia</span><span>C. Hyperkalemia</span><span>D. Hyperuricemia</span><span>E. Hyperphosphatemia</span></div></li>
+      <li>Why does liver cirrhosis leads to fasting hypoglycemia? <span class="src">AC79</span>
+        <div class="opts"><span>A. Increased insulin</span><span>B. Increased muscle breakdown</span><span>C. Decreased glycogen storage</span><span>D. Decreased gluconeogenesis</span><span>E. Increased adipose tissue breakdown</span></div></li>
+      <li>คนไข้โรคตับ หมอบอกว่าให้กินอาหารถี่ๆ (snacks วันละ 4-6 ครั้ง) แทนที่จะกินเป็น 3 มื้อปกติเพราะ function ใดของตับที่เสียไป? <span class="gloss">(Why is a liver-disease patient advised to eat frequent snacks 4–6 times daily instead of 3 regular meals—which liver function is impaired?)</span> <span class="src">AC71 · AC78 · AC80</span>
+        <div class="opts"><span>A. Gluconeogenesis</span><span>B. Beta oxidation</span><span>C. Ketogenesis</span><span>D. Glycogenesis</span><span>E. Transamination</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S7E5 “Who At Peace” (fatty liver): During surgery, Dr. Kaloo notices through the camera that Lucy's liver has diffuse yellow deposits and fibrosis, indicating advanced fatty liver.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Fructose is phosphorylated by hepatic fructokinase and cleaved by aldolase into trioses driving triglyceride synthesis and fatty liver; glucose has regulated glycolysis.</p>
+    <p><b>2. D</b> Unregulated fructokinase phosphorylation depletes ATP to AMP, which AMP deaminase converts via IMP into uric acid, causing hyperuricemia.</p>
+    <p><b>3. C</b> Cirrhosis causes low hepatic glycogen storage, limiting fasting glucose release; insulin resistance actually elevates postprandial glucose rather than insulin excess.</p>
+    <p><b>4. D</b> Impaired glycogenesis reduces glycogen reserves (AC78/AC80); frequent snacks prevent fasting hypoglycemia and catabolism. Recall note: AC71 keyed glycogenolysis &amp; gluconeogenesis.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Liver physiology (part 1) · Topic 4 of 15</span><span><b>Pages 16–19</b> · p. 5</span></div>
+  <h1>Fatty acid β-oxidation, cholesterol synthesis, and lipophagy</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="12-1-liver-physiology-part-1-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="12-1-liver-physiology-part-1-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="12-1-liver-physiology-part-1-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="12-1-liver-physiology-part-1-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Fatty acid β-oxidation <small>p. 16–17</small></h2>
+      <ul>
+        <li>Hepatic lipid roles comprise {fatty acid oxidation}, synthesis of cholesterol, phospholipids, and lipoproteins, and {lipogenesis} from proteins and carbohydrates.</li>
+        <li>Free fatty acid (FFA) {β-oxidation} is a <span class="k">major source of energy</span> in the liver.</li>
+        <li>Intracellular fatty acid is activated by ⟨FACS⟩ to fatty acyl-CoA, converted to acyl carnitine by <span class="k">⟨CPT1⟩</span>, shuttled across the mitochondrial membrane via ⟨CAT⟩, and reconverted by ⟨CPT2⟩.</li>
+        <li>Mitochondrial {β-oxidation} yields <span class="k">acetyl-CoA</span> → {TCA cycle} → NADH/FADH<sub>2</sub> → electron transport chain → ATP.</li>
+      </ul>
+      <h2>Triglyceride, cholesterol, and lipophagy <small>p. 18–19</small></h2>
+      <ul>
+        <li>During energy demand, adipose tissue releases FFA via <span class="k">⟨hormone-sensitive lipase⟩</span>; FFA bind <span class="k">albumin</span> to reach the liver for TG and phospholipid synthesis.</li>
+        <li>Rate-limiting enzyme of hepatic cholesterol synthesis is <span class="k">⟨HMG-CoA reductase⟩</span>.</li>
+        <li>Hepatic cholesterol has three fates: temporary storage as <span class="k">cholesterol ester</span>, direct excretion in bile, or conversion to <span class="k">bile acids</span>.</li>
+        <li>{Lipophagy} (<span class="k">lysosomal hydrolysis</span> of fat) clears hepatic lipid stores and declines with age → ↑ <span class="k">MASLD</span> risk.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which enzyme is rate-limiting for hepatic cholesterol synthesis, and what are the three fates of cholesterol inside the liver? <span class="src">Check</span></li>
+      <li>How does lipophagy clear hepatic lipid stores, and how does aging alter this process to influence MASLD risk? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> HMG-CoA reductase is rate-limiting; cholesterol is stored as cholesterol ester, excreted directly in bile, or metabolized into bile acids.</p>
+    <p><b>2.</b> Lipophagy is lysosomal hydrolysis of stored liver fat; it decreases with age, increasing lipid accumulation and MASLD risk.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Liver physiology (part 1) · Topic 5 of 15</span><span><b>Pages 20–22</b> · p. 6</span></div>
+  <h1>Hepatic lipid export and alcohol metabolism</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="12-1-liver-physiology-part-1-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="12-1-liver-physiology-part-1-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="12-1-liver-physiology-part-1-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Hepatic lipid trafficking <small>p. 20</small></h2>
+      <ul>
+        <li>Adipose {lipolysis} via ⟨hormone-sensitive lipase⟩ supplies FFA to hepatocytes for {β-oxidation} or TG synthesis.</li>
+        <li>The liver packages synthesized triglycerides into <span class="k">VLDL</span> for export; peripheral <span class="k">⟨lipoprotein lipase⟩</span> hydrolyzes it back into FFA for tissue uptake.</li>
+      </ul>
+      <h2>Ethanol oxidation and lipid derangement <small>p. 21–22</small></h2>
+      <ul>
+        <li>Ethanol is oxidized to acetaldehyde by <span class="k">⟨alcohol dehydrogenase⟩</span> (\(\ce{NAD+ -> NADH}\)) or by <span class="k">⟨CYP2E1⟩</span> (\(\ce{NADP+ -> NADPH}\)).</li>
+        <li><span class="k">⟨Acetaldehyde dehydrogenase⟩</span> oxidizes acetaldehyde to acetate, generating additional NADH:
+          \[\ce{Ethanol + NAD+ ->[\text{ADH}] Acetaldehyde + NADH}, \quad \ce{Acetaldehyde + NAD+ ->[\text{ALDH}] Acetate + NADH}\]
+        </li>
+        <li>Excess NADH causes <span class="k">↓ {β-oxidation}</span> and ↑ fatty acid synthesis → <span class="k">hypertriglyceridemia</span> and fatty liver.</li>
+        <li>Moderate ethanol intake → ↑ <span class="k">HDL</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Lipoproteins ชนิดใดที่สร้างจากเซลล์ตับและทำหน้าที่ช่วยขนส่งไขมันจากเซลล์ตับไปอวัยวะภายนอก <span class="gloss">(Which lipoprotein is synthesized by hepatocytes to transport lipids from the liver to peripheral organs?)</span> <span class="src">AC71</span>
+        <div class="opts"><span>A. Chylomicron</span><span>B. LDL</span><span>C. HDL</span><span>D. VLDL</span><span>E. IDL</span></div></li>
+      <li>Which of the following is elevated due to alcohol consumption? <span class="src">AC79</span>
+        <div class="opts"><span>A. NADH</span><span>B. NAD<sup>+</sup></span><span>C. ATP</span><span>D. Glucose</span><span>E. Acetyl-CoA</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Cells at Work! Code Black S1E2 “The Liver, Alcohol, and Pride” (alcohol metabolism in hepatocytes): Depicts red blood cell AA2153 and liver cells handling alcohol breakdown via ADH and ALDH into acetaldehyde alongside Kupffer cells and cirrhosis stress.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Hepatocytes package triglycerides into VLDL for export to peripheral tissues (cleaved by lipoprotein lipase); chylomicrons come from enterocytes.</p>
+    <p><b>2. A</b> Both alcohol dehydrogenase and acetaldehyde dehydrogenase reduce NAD<sup>+</sup> to NADH, driving fatty acid synthesis and blocking β-oxidation.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Liver physiology (part 1) · Topic 6 of 15</span><span><b>Pages 23–26</b> · p. 7</span></div>
+  <h1>Amino acid transamination and deamination</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="12-1-liver-physiology-part-1-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="12-1-liver-physiology-part-1-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="12-1-liver-physiology-part-1-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="12-1-liver-physiology-part-1-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Hepatic protein roles and amino acid disposal <small>p. 23–24</small></h2>
+      <ul>
+        <li>Key hepatic protein roles: amino acid {deamination}/{transamination}, {urea formation} from ammonia, and synthesis of <span class="k">90</span>% of plasma proteins.</li>
+        <li>Once cellular protein stores are full, extra amino acids are degraded almost entirely in the liver for energy or stored mainly as <span class="k">fat</span> (secondarily as <span class="k">glycogen</span>).</li>
+      </ul>
+      <h2>Transamination and oxidative deamination <small>p. 25–26</small></h2>
+      <ul>
+        <li>⟨Transaminase⟩ transfers an amino group from an amino acid to α-ketoglutarate using <span class="k">pyridoxal phosphate</span> as cofactor, yielding a keto acid and glutamate.</li>
+        <li>Key reversible reactions:
+          \[\text{Alanine} + \alpha\text{-ketoglutarate} \xrightleftharpoons{\text{ALT (GPT)}} \text{Glutamate} + \text{Pyruvate}\]
+          \[\text{Aspartate} + \alpha\text{-ketoglutarate} \xrightleftharpoons{\text{AST (GOT)}} \text{Glutamate} + \text{Oxaloacetate}\]
+        </li>
+        <li>⟨Valine aminotransferase⟩ similarly converts valine + α-ketoglutarate to glutamate + <span class="k">keto-isovalerate</span>.</li>
+        <li><span class="k">⟨Glutamate dehydrogenase⟩</span> removes the amino group from glutamate to regenerate α-ketoglutarate and release <span class="k">NH<sub>3</sub></span> into the <span class="k">{urea cycle}</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which cofactor is required by ALT (GPT) and AST (GOT), and what keto acid product does each enzyme generate from alanine and aspartate respectively? <span class="src">Check</span></li>
+      <li>Which enzyme catalyzes the oxidative deamination of glutamate to release free NH<sub>3</sub> for entry into the urea cycle? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Both require pyridoxal phosphate; ALT converts alanine to pyruvate, and AST converts aspartate to oxaloacetate.</p>
+    <p><b>2.</b> Glutamate dehydrogenase converts glutamate back to α-ketoglutarate while releasing NH<sub>3</sub> into the urea cycle.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Liver physiology (part 1) · Topic 7 of 15</span><span><b>Pages 27–28</b> · p. 8</span></div>
+  <h1>Urea formation and lactulose in hepatic encephalopathy</h1>
+  <div class="slides">
+    <figure class="slide" data-page="27"><img src="12-1-liver-physiology-part-1-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="12-1-liver-physiology-part-1-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Nitrogen disposal and neurotoxicity <small>p. 27</small></h2>
+      <ul>
+        <li>Ammonia released by {deamination} is removed from blood almost entirely by hepatic conversion to urea.</li>
+        <li>All urea is synthesized in the <span class="k">liver</span>, diffuses into body fluids, and is excreted by the <span class="k">kidney</span>.</li>
+        <li>In hepatic dysfunction or portosystemic shunting, accumulating ammonia is highly toxic to the <span class="k">brain</span> → encephalopathy and <span class="k">coma</span>.</li>
+      </ul>
+      <h2>Mechanism of lactulose <small>p. 28</small></h2>
+      <ul>
+        <li>Colonic bacteria metabolize lactulose into <span class="k">organic acids</span> → <span class="k">↓ luminal pH</span>.</li>
+        <li>↑ Ammonia excretion occurs via <span class="k">osmotic diarrhea</span> and <span class="k">↑ NH<sub>4</sub><sup>+</sup> trapping</span> (\(\ce{NH3 + H+ -> NH4+}\), non-absorbable).</li>
+        <li>↓ Ammonia generation occurs via <span class="k">↑ urease-negative bacteria</span> and ↓ ⟨GLS⟩ (glutaminase)-dependent NH<sub>3</sub> production.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ผู้ป่วยตับแข็งที่มีอาการ hepatic encephalopathy เกิดจากผิดปกติของกระบวนการใด <span class="gloss">(Hepatic encephalopathy in cirrhosis results from impairment of which process?)</span> <span class="src">AC70</span>
+        <div class="opts"><span>A. Ketogenesis</span><span>B. Ureagenesis</span><span>C. Glycogenesis</span><span>D. Transamination</span><span>E. Glucogenesis</span></div></li>
+      <li>ต่อ portal vein กับ IVC ผู้ป่วยโรคตับแข็งนี้อาจเกิด hepatic encephalopathy เพราะความผิดปกติของอะไร <span class="gloss">(After shunting the portal vein to the IVC, a cirrhotic patient may develop hepatic encephalopathy due to disordered metabolism of what?)</span> <span class="src">AC68 · AC71</span>
+        <div class="opts"><span>A. Lipid metabolism</span><span>B. Protein metabolism</span><span>C. Mineral metabolism</span><span>D. Vitamin metabolism</span><span>E. Carbohydrate metabolism</span></div></li>
+      <li>Patient with cirrhosis is prescribed lactulose. What is the primary mechanism of lactulose which help alleviate symptoms of cirrhosis? <span class="src">AC79 · AC80 · AC81</span>
+        <div class="opts"><span>A. Higher urea secretion</span><span>B. Decrease ammonia secretion</span><span>C. Increase ammonia production</span><span>D. Increase ammonium trapping in intestine</span><span>E. Increase urease-neg bacteria</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Impaired hepatic ureagenesis prevents ammonia clearance, causing neurotoxic hyperammonemia and encephalopathy; ketogenesis and glycogenesis do not detoxify ammonia.</p>
+    <p><b>2. B</b> Ammonia arises from amino acid/protein metabolism and bypasses hepatic urea conversion through a portocaval shunt to reach the brain.</p>
+    <p><b>3. D</b> Acidification traps NH<sub>3</sub> as NH<sub>4</sub><sup>+</sup> for stool excretion (AC79/AC81). Recall note: p. 28 also supports E (AC80 keyed inhibiting urease-positive bacteria).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Liver physiology (part 1) · Topic 8 of 15</span><span><b>Pages 29–31</b> · p. 9</span></div>
+  <h1>Liver serum proteins and hemostasis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="29"><img src="12-1-liver-physiology-part-1-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="12-1-liver-physiology-part-1-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="12-1-liver-physiology-part-1-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Serum proteins and acute-phase response <small>p. 29</small></h2>
+      <ul>
+        <li>Hepatocytes synthesize albumin (osmotic regulator; ↓ in chronic liver disease), fibrinogen (↓ in CLD), AFP (↑ in <span class="k">hepatocellular carcinoma</span>), α<sub>1</sub>-antitrypsin (missense mutations → liver disease), ceruloplasmin (ferroxidase; ↓ in <span class="k">Wilson disease</span>), ferritin (↑ in hemochromatosis), haptoglobin, transferrin, CRP, and complements C3/C4.</li>
+        <li>Negative acute-phase proteins (↓): <span class="k">albumin, AFP, transferrin</span><br>* whereas CRP, fibrinogen, ferritin, ceruloplasmin, haptoglobin, C3/C4, α<sub>1</sub>-antitrypsin, and serum amyloid A ↑.</li>
+      </ul>
+      <h2>Coagulation, anticoagulation, and fibrinolysis <small>p. 30–31</small></h2>
+      <ul>
+        <li>The liver produces most coagulation, anticoagulation, and {fibrinolysis} factors EXCEPT <span class="k">FVIII, vWF, tPA</span>, thrombomodulin, TFPI (slide prints “TPFI”), and urokinase.</li>
+        <li>Factors <span class="k">II, VII, IX, X</span> plus <span class="k">protein C and protein S</span> require <span class="k">vitamin K</span> for production.</li>
+        <li>Cirrhosis impairs both procoagulant and anticoagulant synthesis, risking both <span class="k">excessive bleeding and clotting</span> (prolonging PT).</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not immunoglobulins (made by plasma cells) and not FVIII/vWF (made by endothelium), which stay preserved in liver failure.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ข้อใดไม่ใช่พลาสมาโปรตีนที่หลั่งมาจากตับ <span class="gloss">(Which is NOT a plasma protein secreted by the liver?)</span> <span class="src">AC68</span>
+        <div class="opts"><span>A. Albumin</span><span>B. Beta-globulin</span><span>C. Alpha-globulin</span><span>D. Complements</span><span>E. Immunoglobulin</span></div></li>
+      <li>Cirrhosis affects which coagulation factors? <span class="src">AC77</span>
+        <div class="opts"><span>A. Factor II, VII</span><span>B. Factor I, III</span><span>C. Factor V, VIII</span></div></li>
+      <li>Which of the following statement about liver failure (loss of liver function) is correct? <span class="src">AC73 · AC77 · AC78</span>
+        <div class="opts"><span>A. Plasma urea is increased</span><span>B. Plasma glucose is elevated</span><span>C. Plasma albumin is increased</span><span>D. Immunoglobulin is decreased</span><span>E. Plasma prothrombin is decreased</span></div></li>
+      <li>A 13-year-old boy with biliary atresia and cirrhosis has biliary tract obstruction and prolonged prothrombin time; IV vitamin K completely corrected his coagulopathy. What is the most likely mechanism? <span class="src">AC79</span>
+        <div class="opts"><span>A. Vitamin K inhibitor</span><span>B. Vitamin K malabsorption</span><span>C. DIC</span><span>D. Impaired liver synthetic function</span><span>E. Increased activity of factor IX</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S1E6 “The Socratic Method” (vitamin K deficiency &amp; Wilson disease): Lucille Palmeiro collapses after a leg clot reaches her heart and then vomits blood, leading House to suspect vitamin K deficiency before uncovering liver disease.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Immunoglobulins are produced by plasma cells; hepatocytes synthesize albumin, α/β-globulins, and complements C3/C4.</p>
+    <p><b>2. A</b> Hepatocytes synthesize vitamin K-dependent factors II and VII; tissue factor (III) and FVIII are extrahepatic exceptions.</p>
+    <p><b>3. E</b> Liver failure reduces clotting factor (prothrombin/II) and albumin synthesis and urea formation (AC77 keyed ↑ bleeding; AC78 keyed ↓ albumin, ↑ PT, ↑ ammonia).</p>
+    <p><b>4. B</b> Biliary obstruction blocks fat-soluble vitamin K absorption; complete correction after IV vitamin K rules out primary synthetic failure.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Liver physiology (part 1) · Topic 9 of 15</span><span><b>Pages 32–34</b> · p. 10</span></div>
+  <h1>Hepatic detoxification: gatekeeper role, Phase I, and Phase II</h1>
+  <div class="slides">
+    <figure class="slide" data-page="32"><img src="12-1-liver-physiology-part-1-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="12-1-liver-physiology-part-1-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="12-1-liver-physiology-part-1-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Gatekeeper defense <small>p. 32</small></h2>
+      <ul>
+        <li>Receiving the <span class="k">portal vein</span> as its major blood supply lets the liver limit toxic substances entering systemic circulation and convert them into less toxic, excretable forms.</li>
+        <li>Eliminates bacteria and toxins via physical clearance (<span class="k">{phagocytosis}</span> by <span class="k">Kupffer cells</span>) and metabolic pathways.</li>
+      </ul>
+      <h2>Biotransformation and excretion <small>p. 33–34</small></h2>
+      <ul>
+        <li>Phase I reactions perform <span class="k">oxidation and hydroxylation</span> catalyzed by <span class="k">⟨cytochrome P450⟩</span> enzymes to form metabolites.</li>
+        <li>Phase II reactions perform <span class="k">{conjugation}</span> with <span class="k">glucuronic acid, sulfate</span>, amino acids, or glutathione to yield stable adducts.</li>
+        <li>Polar molecules return to the bloodstream for <span class="k">renal excretion</span><br>* whereas non-polar molecules enter <span class="k">biliary excretion</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ข้อใดเป็นปฏิกิริยาที่เกิดขึ้นใน phase I reaction ของ biotransformation ในตับ <span class="gloss">(Which reaction occurs in Phase I hepatic biotransformation?)</span> <span class="src">AC70 · AC74</span>
+        <div class="opts"><span>A. Sulfation</span><span>B. Oxidation</span><span>C. Conjugation</span><span>D. Methylation</span><span>E. Glucuronidation</span></div></li>
+      <li>Which of the followings is the phase II of hepatic biotransformation? <span class="src">AC72</span>
+        <div class="opts"><span>A. Hydrolysis</span><span>B. Hydroxylation</span><span>C. Dealkylation</span><span>D. Glucuronidation</span><span>E. Deamination</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Phase I CYP450 reactions include oxidation and hydroxylation (AC74 keyed hydroxylation); sulfation, conjugation, and glucuronidation belong to Phase II.</p>
+    <p><b>2. D</b> Glucuronidation conjugates a Phase I product with glucuronic acid in Phase II; hydroxylation is a Phase I CYP450 reaction.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Liver physiology (part 1) · Topic 10 of 15</span><span><b>Pages 35–37</b> · p. 11</span></div>
+  <h1>Cytochrome P450 modulation and drug metabolism in liver disease</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="12-1-liver-physiology-part-1-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="12-1-liver-physiology-part-1-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="12-1-liver-physiology-part-1-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>CYP450 modulation and chronic liver disease drug effects</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  CYP["Hepatic CYP1–3<br/>Phase I microsomal"] -->|"Inducer: rifampicin,<br/>phenytoin, carbamazepine"| UP["↑ Phase I rate"]
+  UP --> LOW["↓ Drug level<br/>treatment failure / rejection"]
+  CYP -->|"Inhibitor: ketoconazole,<br/>clarithromycin, ritonavir"| DN["↓ Phase I rate"]
+  DN --> HI["↑ Drug level<br/>drug toxicity"]
+  CLD["Chronic liver disease"] -->|"↓ Hepatic flow"| HC["↓ High-clearance drugs<br/>propranolol, meperidine, TCA"]
+  CLD -->|"↓ CYP, ↓ bile export"| TOX["Prolonged effect &amp;<br/>chemo toxicity; Phase II spared"]
+  class LOW,HI,HC,TOX dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>CYP families and modulation <small>p. 35–36</small></h2>
+      <ul>
+        <li><span class="k">Microsomal</span> enzymes spanning 18 gene families; <span class="k">CYP1, CYP2, CYP3</span> mediate most Phase I reactions (predominantly in Zone 3).</li>
+        <li><span class="k">Inducers</span> (rifampicin, phenytoin, carbamazepine, phenobarbital, St. John's wort, tobacco smoke) ↑ Phase I rate → <span class="k">↓ drug level</span>.</li>
+        <li><span class="k">Inhibitors</span> (ketoconazole, clarithromycin, erythromycin, ritonavir, ciprofloxacin, fluconazole, SSRIs, amiodarone) ↓ Phase I rate → <span class="k">↑ drug level</span>.</li>
+      </ul>
+      <h2>Alterations in chronic liver disease <small>p. 37</small></h2>
+      <ul>
+        <li>↓ Hepatic blood flow in cirrhosis reduces clearance of <span class="k">high-clearance compounds</span> (propranolol, meperidine, TCA).</li>
+        <li>↓ CYP activity prolongs drug effects, and ↓ biliary excretion raises <span class="k">chemotherapeutic toxicity</span> in jaundice<br>* whereas <span class="k">Phase II</span> reactions show little effect.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Cytochrome P450 is located at which part of the liver? <span class="src">AC70 · AC72</span>
+        <div class="opts"><span>A. Periportal area</span><span>B. Portal triad</span><span>C. Midzonal area</span><span>D. Perivenous area</span><span>E. Central vein</span></div></li>
+      <li>A 20-year-old liver transplant recipient taking cyclosporine (metabolized by CYP450 to an inactive metabolite; causes nephrotoxicity and neurotoxicity) starts phenytoin (a CYP450 activator). What is the most likely effect? <span class="src">AC80</span>
+        <div class="opts"><span>A. Kidney damage</span><span>B. Nerve damage</span><span>C. Opportunistic infection</span><span>D. Increased risk of liver allograft rejection</span><span>E. Reduced risk of seizure</span></div></li>
+      <li>A 60-year-old man has hand trembling on cyclosporine after liver transplant and just started ketoconazole (a CYP3A4 inhibitor). What is the most likely cause of his tremor? <span class="src">AC81</span>
+        <div class="opts"><span>A. Decrease metabolism of cyclosporine</span><span>B. Neurotoxicity of ketoconazole</span><span>C. Neurotoxicity of fungal infection</span><span>D. Increase absorption of cyclosporine</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> CYP450 (including CYP2E1 in AC72) concentrates in perivenous (Zone 3/centrilobular) hepatocytes; periportal Zone 1 runs oxidative pathways.</p>
+    <p><b>2. D</b> Phenytoin induces CYP3A4/5, accelerating cyclosporine inactivation and lowering immunosuppressant levels, increasing allograft rejection risk rather than drug toxicity.</p>
+    <p><b>3. A</b> Ketoconazole strongly inhibits CYP3A4/5, decreasing cyclosporine metabolism and elevating cyclosporine levels into the neurotoxic tremor range.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Liver physiology (part 1) · Topic 11 of 15</span><span><b>Pages 39–42</b> · p. 12</span></div>
+  <h1>Bile composition, bile acid synthesis, and enterohepatic circulation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="39"><img src="12-1-liver-physiology-part-1-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="12-1-liver-physiology-part-1-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="12-1-liver-physiology-part-1-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="12-1-liver-physiology-part-1-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Formation and secretion <small>p. 39</small></h2>
+      <ul>
+        <li>Bile comprises bile acids, <span class="k">phosphatidylcholine</span>, and cholesterol in an approximate <span class="k">10:3:1</span> ratio, plus water, electrolytes, and bilirubin; its main function is lipid digestion and absorption.</li>
+        <li>Bile flow is driven by apical hepatocyte export via the ATPase transporter <span class="k">BSEP</span> (bile salt export pump).</li>
+      </ul>
+      <h2>Synthesis, conjugation, and recycling <small>p. 40–42</small></h2>
+      <ul>
+        <li>Synthesized as an end product of cholesterol; the rate-limiting enzyme is <span class="k">⟨cholesterol 7α-hydroxylase⟩</span> (classic pathway → 7α-cholesterol → ⟨CYP8B1⟩/⟨CYP27A1⟩; alternative pathway uses ⟨sterol 27-hydroxylase⟩ → ⟨CYP7B1⟩).</li>
+        <li>Primary acids made by the liver are <span class="k">cholic acid</span> and <span class="k">chenodeoxycholic acid</span>; synthesis rate matches the body's pool requirement.</li>
+        <li>{Conjugation} with <span class="k">glycine or taurine</span> before export increases amphipathic nature, making them easier to secrete and <span class="k">less cytotoxic</span>.</li>
+        <li><span class="k">95</span>% of the pool undergoes <span class="k">ileal active transport</span> back to the liver<br>* whereas <span class="k">5</span>% (0.2–0.4 g/d) is lost in feces.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the major mechanism of bile acid secretion? <span class="src">AC81</span>
+        <div class="opts"><span>A. Enterohepatic circulation in terminal ileum</span><span>B. Bacteria in colon</span><span>C. Bile storage in gallbladder</span><span>D. Bile synthesis in liver</span></div></li>
+      <li>What is the rate-limiting enzyme of bile acid synthesis, what are the two primary bile acids, and why are they conjugated with glycine or taurine before export? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> 95% of secreted bile acids come from active ileal reabsorption via enterohepatic circulation; de novo hepatic synthesis replaces only the 5% fecal loss.</p>
+    <p><b>2.</b> Cholesterol 7α-hydroxylase is rate-limiting; primary acids are cholic and chenodeoxycholic acids; conjugation increases amphipathicity for easier secretion and lower cytotoxicity.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Liver physiology (part 1) · Topic 12 of 15</span><span><b>Pages 43–45</b> · p. 13</span></div>
+  <h1>Bile modification in ductules and gallbladder storage</h1>
+  <div class="slides">
+    <figure class="slide" data-page="43"><img src="12-1-liver-physiology-part-1-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="12-1-liver-physiology-part-1-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="12-1-liver-physiology-part-1-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cholangiocyte ductular modification <small>p. 43–44</small></h2>
+      <ul>
+        <li>Useful solutes—glucose (via apical SGLT1 and basolateral GLUT1) and amino acids—are reclaimed.</li>
+        <li>Luminal \(\ce{Cl-}\) (recycled through CFTR) is exchanged for <span class="k">\(\ce{HCO3-}\)</span>, making bile slightly alkaline and reducing <span class="k">\(\ce{Ca^{2+}}\) precipitation</span>.</li>
+        <li>Glutathione is cleaved on the cholangiocyte surface into reabsorbable amino acids by <span class="k">⟨γ-glutamyl transpeptidase⟩</span> (GGT).</li>
+        <li>During a meal, <span class="k">secretin</span> ↑ \(\ce{HCO3-}\) secretion and inserts apical <span class="k">aquaporin</span> water channels (AQP1; basolateral AQP4) → diluted bile and ↑ flow.</li>
+      </ul>
+      <h2>Gallbladder concentration and stone risk <small>p. 45</small></h2>
+      <ul>
+        <li>Between meals, a contracted <span class="k">sphincter of Oddi</span> diverts bile into the gallbladder, where active <span class="k">\(\ce{Na+}\) absorption</span> in exchange for \(\ce{H+}\) concentrates bile.</li>
+        <li><span class="k">Prolonged fasting</span> (prolonged storage) supersaturates cholesterol → precipitation and gallstones.</li>
+        <li>Risk factors: middle-aged, obese, female, multiparity (<span class="k">estrogen</span> ↑ biliary cholesterol secretion).</li>
+      </ul>
+      <div class="aid">
+        <p>m.) 4 Fs — Female, Forty (middle-aged), Fat (obese), Fertile (multiparity).</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient on total parenteral nutrition undergoes ultrasonography. Gallstones are found. What is the cause of gallstone in this patient? <span class="src">AC81</span>
+        <div class="opts"><span>A. Gallbladder immobility</span><span>B. Inadequate cholesterol consumption</span><span>C. Complications from complete gastrectomy</span></div></li>
+      <li>During a meal, how does secretin alter cholangiocyte bile modification, and what role does surface GGT play in bile ductules? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Without enteral meals (prolonged fasting/TPN), gallbladder immobility causes prolonged bile storage, cholesterol supersaturation, and stone precipitation.</p>
+    <p><b>2.</b> Secretin stimulates HCO<sub>3</sub><sup>−</sup> secretion and apical AQP1 water-channel insertion to dilute bile and boost flow; GGT breaks down biliary glutathione for amino acid reabsorption.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Liver physiology (part 1) · Topic 13 of 15</span><span><b>Pages 46–47</b> · p. 14</span></div>
+  <h1>Cholesterol and pigmented gallstone pathogenesis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="46"><img src="12-1-liver-physiology-part-1-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="12-1-liver-physiology-part-1-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>Gallstone types by trigger, mechanism, and anatomical site</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart TD
+  GS["Gallstone pathogenesis"] -->|"Cholesterol supersaturation,<br/>mucin gel, hypomotility"| CS["Cholesterol stone (GB)<br/>vesicle phase separation &amp;<br/>crystal nucleation"]
+  GS -->|"Hemolysis / ineffective<br/>erythropoiesis"| BP["Black pigment stone (GB)<br/>↑ bilirubin + ↓ solubilizers<br/>→ Ca(HUCB)2 + ROS"]
+  GS -->|"Stasis, dysmotility,<br/>infection / flukes"| BR["Brown pigment stone (bile duct)<br/>bacterial β-glucuronidase &amp; PLA1<br/>→ Ca salts + mucin"]
+  class CS,BP,BR dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Cholesterol gallstones <small>p. 46</small></h2>
+      <ul>
+        <li>Four general causes: excess <span class="k">water absorption</span>, excess <span class="k">bile acid absorption</span>, excess biliary cholesterol, and epithelial inflammation.</li>
+        <li>Cholesterol/phospholipid phase separation converts micelles to unilamellar/multilamellar vesicles → <span class="k">crystal nucleation</span>, aided by <span class="k">mucin hypersecretion</span> (mucin gel) and gallbladder <span class="k">hypomotility</span>.</li>
+      </ul>
+      <h2>Pigment stone pathways <small>p. 47</small></h2>
+      <ul>
+        <li>Black stones form in the gallbladder from hyperbilirubinbilia (<span class="k">hemolysis</span>, ineffective erythropoiesis, induced enterohepatic bilirubin cycling), deficient bilirubin solubilizers, conjugate hydrolysis, ↑ \(\ce{Ca^{2+}}\), mucin, and ↑ ROS → <span class="k">\(\ce{Ca(HUCB)2}\)</span> precipitation.</li>
+        <li>Brown stones form in the <span class="k">bile duct</span> from stasis, biliary dysmotility, and <span class="k">infection</span> (lodged stone, strictures, motor disorders, nematodes/flukes).</li>
+        <li>Bacterial <span class="k">⟨β-glucuronidase⟩</span>, ⟨phospholipase A<sub>1</sub>⟩, and ⟨conjugated BA hydrolase⟩ generate UCB, lysolecithin, saturated FA, and free bile acids that precipitate with mucin as Ca salts.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient with Thalassemia presents with abdominal pain and is found to have a gallstone. What is most likely the mechanism that led to gallstone formation in this patient? <span class="src">AC80</span>
+        <div class="opts"><span>A. Impaired function of OATP</span><span>B. Reduced function of UDP-glucuronyl transferase</span><span>C. Intrahepatic cholestasis</span><span>D. Increase production of bilirubin</span><span>E. Lowered blood cholesterol</span></div></li>
+      <li>How do brown pigment gallstones differ from black pigment gallstones in typical site and initiating mechanism? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Thalassemia causes hemolysis and ineffective erythropoiesis, driving bilirubin overproduction (hyperbilirubinbilia) and Ca(HUCB)<sub>2</sub> black pigment stones.</p>
+    <p><b>2.</b> Brown stones form in bile ducts via stasis and bacterial/parasitic infection (β-glucuronidase, PLA<sub>1</sub>); black stones form in the gallbladder from bilirubin overproduction.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Liver physiology (part 1) · Topic 14 of 15</span><span><b>Pages 48–49</b> · p. 15</span></div>
+  <h1>Bilirubin metabolism and enterohepatic handling</h1>
+  <div class="slides">
+    <figure class="slide" data-page="48"><img src="12-1-liver-physiology-part-1-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="12-1-liver-physiology-part-1-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Pigment origin and neurotoxicity <small>p. 48–49</small></h2>
+      <ul>
+        <li>Bilirubin eliminates excess heme from <span class="k">old RBCs</span>: \(\text{heme} \xrightarrow{\text{heme oxygenase}} \text{biliverdin} \to \text{bilirubin}\).</li>
+        <li>Excess unconjugated bilirubin crosses the <span class="k">blood-brain barrier</span> (BBB) → neuronal death and brain damage (<span class="k">kernicterus</span> in children with indirect hyperbilirubinemia).</li>
+      </ul>
+      <h2>Hepatic processing and gut fate <small>p. 49</small></h2>
+      <ul>
+        <li>Hepatocytes take up unconjugated bilirubin via <span class="k">OATP</span> (organic anion transporter).</li>
+        <li><span class="k">⟨UDP-glucuronosyl transferase⟩</span> (UGT) conjugates it into water-soluble conjugated bilirubin, exported across the canalicular membrane by <span class="k">MRP</span> (multidrug resistance-associated protein).</li>
+        <li>Intestinal bacterial enzymes convert conjugated bilirubin into <span class="k">urobilinogen</span> (colorless tetrapyrrole) → <span class="k">stercobilin</span> (brown pigment in feces).</li>
+        <li><span class="k">50</span>% returns to the portal circulation and <span class="k">5</span>% is excreted in urine.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>The newborn with high amount of indirect bilirubin (unconjugated bilirubin), acquired phototherapy to prevent kernicterus (bilirubin-induced brain dysfunction). Which enzyme is deficient in the patient? <span class="src">AC72 · AC73</span>
+        <div class="opts"><span>A. Beta-glucuronidase</span><span>B. Glucose-6-phosphate</span><span>C. Uroporphyrinogen decarboxylase</span><span>D. Galactose-1-phosphate uridylyltransferase</span><span>E. Uridine diphospho-glucuronosyltransferase</span></div></li>
+      <li>Which substance is produced from conjugated bilirubin in gut? <span class="src">AC76</span>
+        <div class="opts"><span>A. Colorless tetrapyrrole</span><span>B. Brown tetrapyrrole</span><span>C. Orange tetrapyrrole</span><span>D. Green tetrapyrrole</span><span>E. Yellow tetrapyrrole</span></div></li>
+      <li>Enterohepatic circulation refers to substance circulate from the liver to the bile, followed by entering into small intestine, absorbed by enterocyte then transferred back to liver. Which of the following is absorbed back to liver? <span class="src">AC74</span>
+        <div class="opts"><span>A. Urobilin</span><span>B. Stercobilin</span><span>C. Urobilinogen</span><span>D. Conjugated bilirubin</span><span>E. Unconjugated bilirubin</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Deficient UDP-glucuronosyltransferase prevents bilirubin conjugation, allowing indirect bilirubin to cross the BBB and cause kernicterus; β-glucuronidase deconjugates in gut.</p>
+    <p><b>2. A</b> Gut bacteria first convert conjugated bilirubin to urobilinogen (a colorless tetrapyrrole) before oxidation to brown stercobilin.</p>
+    <p><b>3. C</b> 50% of gut urobilinogen returns to the liver via portal circulation; stercobilin is excreted in feces rather than reabsorbed.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Liver physiology (part 1) · Topic 15 of 15</span><span><b>Pages 50–51</b> · p. 16</span></div>
+  <h1>Jaundice thresholds and pathophysiology blocks</h1>
+  <div class="slides">
+    <figure class="slide" data-page="50"><img src="12-1-liver-physiology-part-1-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="12-1-liver-physiology-part-1-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Clinical thresholds <small>p. 50</small></h2>
+      <ul>
+        <li>Yellowing of skin and deep tissues from excess unconjugated or conjugated bilirubin.</li>
+        <li>Normal plasma total bilirubin (TB) is &lt;<span class="k">1.0</span> mg/dL; clinically visible once TB &gt;<span class="k">2–3</span> mg/dL.</li>
+      </ul>
+      <h2>Pathway defect sites <small>p. 51</small></h2>
+      <ul>
+        <li><span class="k">Overproduction</span> (unconjugated): <span class="k">hemolysis</span> and hematoma.</li>
+        <li>Impaired <span class="k">OATP uptake</span> (unconjugated): <span class="k">rifampin</span> and cyclosporine A (CYA).</li>
+        <li>Impaired <span class="k">UGT conjugation</span> (unconjugated): <span class="k">Gilbert</span> and <span class="k">Crigler-Najjar</span> syndromes.</li>
+        <li>Impaired <span class="k">MRP export</span> (conjugated): <span class="k">Dubin-Johnson</span> and <span class="k">Rotor</span> syndromes.</li>
+        <li>Mixed/conjugated defects: <span class="k">hepatocellular dysfunction</span>, intrahepatic cholestasis, and <span class="k">bile duct obstruction</span> (blocks fecal stercobilin).</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not Dubin-Johnson or Rotor (conjugated hyperbilirubinemia from impaired canalicular export), whereas Gilbert and Crigler-Najjar cause unconjugated hyperbilirubinemia via UGT defects.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ชายอายุ 20 ปี เป็นโรค G6PD deficiency มีอาการอ่อนเพลียจากโรคโลหิตจางและตาเหลือง ข้อใดเป็นสาเหตุของ jaundice ในผู้ป่วยรายนี้ <span class="gloss">(A 20-year-old man with G6PD deficiency has anemia fatigue and icteric sclera; what causes his jaundice?)</span> <span class="src">AC68 · AC74 · AC76</span>
+        <div class="opts"><span>A. Increased bilirubin production</span><span>B. Decreased uptake by hepatocyte</span><span>C. Decreased secretion by bile canaliculi</span><span>D. Decreased excretion by bile ductule</span><span>E. Decreased conjugation by hepatocyte</span></div></li>
+      <li>Crigler-Najjar syndrome is a rare inherited disorder affecting the metabolism of bilirubin พบ unconjugated hyperbilirubinemia <span class="gloss">(with unconjugated hyperbilirubinemia)</span>. Which enzyme is defective? <span class="src">AC76 · AC79</span>
+        <div class="opts"><span>A. Delta aminolevulinic acid</span><span>B. Bilirubin reductase</span><span>C. Glucuronosyl synthase</span><span>D. Glucuronyl transferase</span><span>E. Heme oxidase</span></div></li>
+      <li>A patient's lab results show a high direct TB. Which process is impaired in this patient? <span class="src">AC80</span>
+        <div class="opts"><span>A. Import of unconjugated bilirubin</span><span>B. UDP-glucuronyl transferase activity</span><span>C. Export of conjugated bilirubin</span><span>D. 7α-hydroxylase activity</span><span>E. Opening of CFTR chloride channels</span></div></li>
+      <li>A 60-year-old man has large tumor that completely obstructs the common bile duct. He presents with progressive jaundice and clay-colored stools. Which substance not found in stools is responsible for color changing? <span class="src">AC74</span>
+        <div class="opts"><span>A. Urobilin</span><span>B. Biliverdin</span><span>C. Stercobilin</span><span>D. Unconjugated bilirubin</span><span>E. Conjugated bilirubin</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Hemolysis in G6PD deficiency (and β-thalassemia in AC74; Heinz bodies/bite cells in AC76) increases heme breakdown and unconjugated bilirubin production.</p>
+    <p><b>2. D</b> Crigler-Najjar (and isolated hyperbilirubinemia in AC79) stems from defective UDP-glucuronosyl/glucuronyl transferase; heme oxygenase acts upstream of bilirubin formation.</p>
+    <p><b>3. C</b> Elevated direct (conjugated) bilirubin reflects impaired canalicular export (MRP) or downstream obstruction; OATP/UGT defects raise indirect bilirubin.</p>
+    <p><b>4. C</b> Complete biliary obstruction prevents conjugated bilirubin from reaching gut bacteria, eliminating brown stercobilin from stool.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Liver physiology (part 1) · Summary 1 of 2</span><span><b>Pages 4–31</b> · p. 17</span></div>
+  <h1>Summary 1 · Histology, nutrient metabolism, proteins, and hemostasis</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Architecture, cells, and zonation <small>p. 4–7</small></h2>
+      <ul>
+        <li>Blood flows portal triad → central vein; bile flows opposite; <span class="k">Kupffer cells</span> phagocytize, <span class="k">HSC</span> store vitamin A and make ECM when activated.</li>
+        <li><span class="k">Zone 1</span> (60–65 mmHg O<sub>2</sub>): {gluconeogenesis}, {urea synthesis}, {fatty acid oxidation}<br>* whereas <span class="k">Zone 3</span> (30–35 mmHg O<sub>2</sub>): ischemic/APAP injury, ⟨CYP⟩, {glycolysis}, {lipogenesis}.</li>
+      </ul>
+      <h2>Carbohydrate and lipid metabolism <small>p. 9–22</small></h2>
+      <ul>
+        <li>Hepatocytes store <span class="k">5–8</span>% weight as glycogen; fasting {gluconeogenesis} contributes <span class="k">25</span>% of glucose output (stimulated by cortisol).</li>
+        <li>Fructose via <span class="k">⟨fructokinase⟩</span> drives {lipogenesis} (MASLD) and depletes ATP → <span class="k">uric acid</span>; cirrhosis causes insulin resistance plus <span class="k">fasting hypoglycemia</span> (low glycogen).</li>
+        <li>FFA {β-oxidation} (via ⟨CPT1⟩/⟨CPT2⟩) is the liver's main energy source; <span class="k">⟨HMG-CoA reductase⟩</span> limits cholesterol synthesis; {lipophagy} ↓ with age → MASLD.</li>
+        <li>Liver exports TG via <span class="k">VLDL</span>; ethanol oxidation raises <span class="k">NADH</span> → ↓ {β-oxidation} and ↑ FA synthesis → fatty liver and hypertriglyceridemia.</li>
+      </ul>
+      <h2>Protein, urea, serum proteins, and hemostasis <small>p. 23–31</small></h2>
+      <ul>
+        <li>⟨ALT⟩ and ⟨AST⟩ require <span class="k">pyridoxal phosphate</span>; ⟨glutamate dehydrogenase⟩ releases NH<sub>3</sub> → hepatic <span class="k">{urea cycle}</span> → renal excretion.</li>
+        <li><span class="k">Lactulose</span> lowers colonic pH → ↑ NH<sub>4</sub><sup>+</sup> trapping + osmotic diarrhea and ↑ urease-negative bacteria + ↓ ⟨GLS⟩ NH<sub>3</sub> production.</li>
+        <li>Liver makes ~90% of plasma proteins (not immunoglobulins); negative acute-phase: <span class="k">albumin, AFP, transferrin</span>.</li>
+        <li>Coagulation exceptions: <span class="k">FVIII, vWF, tPA</span>, thrombomodulin, TFPI, urokinase; <span class="k">vitamin K</span> required for II, VII, IX, X, protein C/S → cirrhosis risks both bleeding and clotting.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which hepatic zone mediates urea synthesis and β-oxidation, and which zone is most vulnerable to shock and acetaminophen toxicity? <span class="src">Check</span></li>
+      <li>Think: Why does chronic alcohol consumption simultaneously cause fatty liver and hypertriglyceridemia? <span class="src">Check</span></li>
+      <li>Think: Why can a patient with severe cirrhosis experience both excessive bleeding and pathological thrombosis? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Zone 1 (periportal) handles urea synthesis and β-oxidation; Zone 3 (centrilobular) has low O<sub>2</sub> (30–35 mmHg) and high CYP450, causing ischemic/APAP injury.</p>
+    <p><b>2.</b> Ethanol oxidation via ADH and ALDH floods hepatocytes with NADH, which inhibits fatty acid β-oxidation and promotes fatty acid and triglyceride synthesis.</p>
+    <p><b>3.</b> The liver produces both procoagulant factors (II, VII, IX, X) and natural anticoagulants (protein C, protein S), while endothelial FVIII and vWF remain intact.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Liver physiology (part 1) · Summary 2 of 2</span><span><b>Pages 32–51</b> · p. 18</span></div>
+  <h1>Summary 2 · Detoxification, bile acids, gallstones, and bilirubin</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Detoxification and CYP450 <small>p. 32–37</small></h2>
+      <ul>
+        <li>Portal blood passes Kupffer {phagocytosis} + <span class="k">Phase I</span> (⟨CYP1–3⟩ oxidation/hydroxylation) + <span class="k">Phase II</span> ({conjugation} with glucuronic acid, sulfate, amino acids, glutathione).</li>
+        <li>Polar adducts undergo <span class="k">renal excretion</span><br>* whereas non-polar adducts enter <span class="k">biliary excretion</span>.</li>
+        <li>CYP inducers (rifampicin, phenytoin) → <span class="k">↓ drug level</span>; CYP inhibitors (ketoconazole, clarithromycin) → <span class="k">↑ drug level</span>; CLD impairs flow, CYP, and biliary clearance while sparing <span class="k">Phase II</span>.</li>
+      </ul>
+      <h2>Bile acids, ductules, gallbladder, and stones <small>p. 39–47</small></h2>
+      <ul>
+        <li>Bile (10:3:1 bile acids:phosphatidylcholine:cholesterol) is driven by <span class="k">BSEP</span>; rate-limiting <span class="k">⟨cholesterol 7α-hydroxylase⟩</span> forms cholic and chenodeoxycholic acids conjugated with glycine/taurine.</li>
+        <li><span class="k">95</span>% recycles via ileal active transport (5% fecal loss); cholangiocytes add \(\ce{HCO3-}\)/AQP1 under <span class="k">secretin</span> and cleave glutathione via ⟨GGT⟩.</li>
+        <li>Gallbladder concentrates bile via \(\ce{Na+}\)/\(\ce{H+}\) exchange; prolonged fasting + estrogen (4 Fs) + mucin + hypomotility → <span class="k">cholesterol stones</span>.</li>
+        <li><span class="k">Black pigment stones</span> (GB): hemolysis → \(\ce{Ca(HUCB)2}\)<br>* whereas <span class="k">brown pigment stones</span> (bile duct): stasis + infection (bacterial ⟨β-glucuronidase⟩).</li>
+      </ul>
+      <h2>Bilirubin and jaundice <small>p. 48–51</small></h2>
+      <ul>
+        <li>\(\text{Heme} \to \text{biliverdin} \to \text{unconjugated bilirubin} \xrightarrow{\text{OATP}} \text{hepatocyte} \xrightarrow{\text{UGT}} \text{conjugated} \xrightarrow{\text{MRP}} \text{bile} \to \text{urobilinogen} \to \text{stercobilin}\).</li>
+        <li>Visible jaundice at TB &gt;<span class="k">2–3</span> mg/dL (normal &lt;1.0); blocks: hemolysis (production), <span class="k">rifampin/CYA</span> (OATP), <span class="k">Gilbert/Crigler-Najjar</span> (UGT), <span class="k">Dubin-Johnson/Rotor</span> (MRP), cholestasis/obstruction.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Compare the drug-level impact of co-prescribing phenytoin versus ketoconazole with a CYP3A4 substrate like cyclosporine. <span class="src">Check</span></li>
+      <li>Think: Why does terminal ileal resection or chronic prolonged fasting both predispose a patient to gallstones? <span class="src">Check</span></li>
+      <li>Think: How does complete common bile duct obstruction alter stool color and plasma direct bilirubin? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Phenytoin induces CYP3A4, lowering cyclosporine levels (rejection risk); ketoconazole inhibits CYP3A4, raising cyclosporine levels (neuro/nephrotoxicity).</p>
+    <p><b>2.</b> Ileal loss depletes the 95% recycled bile acid pool (reducing cholesterol solubility), while prolonged fasting causes gallbladder stasis and cholesterol supersaturation.</p>
+    <p><b>3.</b> Conjugated bilirubin backs up into blood (raising direct bilirubin) and cannot reach gut bacteria, eliminating brown stercobilin to produce clay-colored stools.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

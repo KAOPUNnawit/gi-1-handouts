@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Superior and Inferior Mesenteric Arteries &amp; ANS of the Abdomen · lecture handout</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.legend { margin-top: auto; font-size: .84em; color: var(--muted); border-top: .8pt solid var(--rule); padding-top: 1.5mm }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+</style>
+</head>
+<body data-subject="gi">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3000268 Alimentary System I · GI Block</span><span>Follow-along lecture handout · p. 1</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Superior and Inferior Mesenteric Arteries &amp; ANS of the Abdomen</h1>
+  <p class="meta">Prof. Vilai Chentanez · Department of Anatomy, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 04 Superior and inferior mesenteric.pdf (46 slides; s1, s18, s46 skipped) · 14 topics · 29 AC items (AC68–AC81 &amp; Spot) · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/gi-1-handouts/04a-superior-and-inferior-mesenteric-handout.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h1m2 0h2m3 0h2m7 0h2m3 0h1m3 0h7m-41 1h1m5 0h1m1 0h1m5 0h2m2 0h2m1 0h2m2 0h2m1 0h2m1 0h1m2 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h1m1 0h5m2 0h1m7 0h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m2 0h1m1 0h1m2 0h3m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m3 0h2m5 0h2m1 0h1m2 0h4m3 0h1m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-32 1h2m2 0h1m4 0h2m4 0h5m2 0h1m-32 1h1m2 0h7m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m3 0h1m1 0h2m3 0h1m2 0h1m1 0h3m-40 1h4m3 0h1m2 0h2m1 0h1m1 0h1m2 0h1m2 0h2m2 0h2m1 0h3m3 0h2m-35 1h1m1 0h1m1 0h10m1 0h2m1 0h4m3 0h4m5 0h1m1 0h1m-36 1h1m1 0h1m5 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m2 0h4m1 0h4m1 0h2m-36 1h2m4 0h1m1 0h1m5 0h2m6 0h2m3 0h1m1 0h2m-36 1h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m3 0h2m4 0h1m4 0h2m1 0h1m1 0h4m2 0h1m-41 1h1m1 0h2m1 0h3m2 0h1m2 0h1m1 0h4m3 0h1m3 0h4m1 0h1m1 0h3m4 0h1m-40 1h1m2 0h1m2 0h3m5 0h2m1 0h2m4 0h1m5 0h1m2 0h1m1 0h6m-39 1h1m2 0h2m2 0h4m3 0h1m2 0h2m1 0h4m6 0h2m5 0h2m-41 1h2m1 0h1m4 0h1m1 0h1m1 0h1m1 0h2m2 0h3m1 0h1m2 0h3m2 0h4m2 0h3m-36 1h1m2 0h5m3 0h1m4 0h5m3 0h5m1 0h1m1 0h2m3 0h1m-41 1h2m2 0h1m2 0h4m2 0h1m2 0h4m2 0h1m3 0h2m2 0h2m1 0h1m2 0h1m1 0h1m1 0h1m-40 1h7m3 0h3m1 0h1m3 0h5m1 0h5m3 0h2m3 0h1m-38 1h1m1 0h1m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h5m3 0h2m2 0h2m-34 1h4m1 0h3m1 0h1m2 0h1m1 0h1m4 0h2m1 0h1m1 0h1m1 0h2m3 0h2m2 0h1m-38 1h1m1 0h2m4 0h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m6 0h1m7 0h1m1 0h2m-40 1h2m1 0h1m1 0h1m3 0h2m1 0h1m2 0h1m2 0h1m4 0h1m2 0h1m3 0h2m1 0h2m1 0h1m-37 1h1m1 0h1m4 0h2m1 0h1m3 0h1m2 0h1m4 0h1m1 0h4m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m-40 1h1m4 0h2m1 0h4m2 0h2m2 0h4m2 0h4m1 0h3m2 0h3m1 0h2m-40 1h2m1 0h2m3 0h2m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m-40 1h1m2 0h2m1 0h3m2 0h1m2 0h3m2 0h1m3 0h3m1 0h1m3 0h1m3 0h1m1 0h1m1 0h1m-40 1h1m2 0h1m1 0h1m3 0h2m1 0h2m8 0h2m2 0h2m1 0h5m2 0h3m-39 1h2m1 0h1m2 0h1m3 0h4m1 0h5m1 0h1m2 0h1m1 0h2m3 0h1m1 0h1m6 0h1m-41 1h3m2 0h1m1 0h2m3 0h5m2 0h2m1 0h2m1 0h2m1 0h1m1 0h2m2 0h2m1 0h2m1 0h1m-41 1h2m1 0h1m1 0h4m1 0h2m4 0h2m1 0h2m2 0h2m4 0h1m1 0h10m-33 1h1m2 0h1m6 0h2m1 0h3m2 0h2m2 0h1m1 0h1m3 0h1m1 0h1m-39 1h7m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m1 0h2m2 0h4m1 0h2m1 0h1m1 0h1m2 0h1m-40 1h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h5m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h5m2 0h7m1 0h2m-41 1h1m1 0h3m1 0h1m1 0h3m2 0h1m9 0h3m1 0h6m2 0h1m1 0h3m-40 1h1m1 0h3m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m4 0h1m1 0h3m3 0h1m1 0h2m3 0h1m-41 1h1m5 0h1m3 0h2m2 0h4m5 0h2m2 0h1m3 0h1m1 0h1m2 0h3m1 0h1m-41 1h7m1 0h3m4 0h2m2 0h2m1 0h2m1 0h1m2 0h1m3 0h1m3 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1XiE_8BaZB8J7R1h4j9fPtBGT4YKh0kFP"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h4m4 0h1m1 0h2m2 0h1m3 0h1m3 0h7m-37 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h6m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h5m1 0h3m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h3m1 0h4m3 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m2 0h1m2 0h1m3 0h1m3 0h3m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m1 0h3m3 0h3m3 0h1m2 0h2m-29 1h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m-37 1h1m1 0h1m2 0h1m5 0h3m2 0h1m1 0h1m3 0h1m1 0h4m1 0h2m3 0h3m-37 1h2m1 0h4m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m1 0h2m1 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m1 0h2m9 0h2m4 0h2m-34 1h1m2 0h4m1 0h3m1 0h2m2 0h1m2 0h2m3 0h1m3 0h1m1 0h2m1 0h2m1 0h1m-37 1h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h4m1 0h2m1 0h3m2 0h5m1 0h1m1 0h2m-31 1h3m2 0h2m2 0h2m2 0h5m1 0h4m1 0h1m2 0h4m-37 1h2m2 0h1m4 0h1m1 0h4m2 0h1m1 0h2m2 0h2m2 0h7m1 0h2m-37 1h2m1 0h1m2 0h4m7 0h1m1 0h2m7 0h1m1 0h3m-33 1h1m2 0h3m1 0h2m2 0h2m1 0h1m5 0h1m3 0h1m1 0h4m1 0h1m3 0h2m-37 1h2m2 0h3m8 0h1m1 0h1m2 0h1m1 0h3m2 0h7m2 0h1m-37 1h1m2 0h2m4 0h1m1 0h4m3 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-34 1h2m4 0h1m3 0h1m4 0h1m4 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m4 0h2m3 0h1m1 0h1m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m4 0h1m-35 1h3m1 0h7m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m1 0h1m1 0h2m3 0h2m7 0h3m1 0h2m4 0h1m1 0h4m1 0h1m-35 1h7m1 0h3m3 0h4m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-34 1h1m3 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-37 1h2m1 0h1m2 0h2m5 0h1m2 0h1m1 0h8m1 0h3m1 0h1m2 0h1m1 0h1m-33 1h2m3 0h2m4 0h2m5 0h1m1 0h1m4 0h1m3 0h1m-34 1h7m1 0h1m2 0h1m2 0h1m4 0h2m2 0h2m3 0h5m1 0h2m-28 1h2m1 0h2m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m-33 1h7m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m6 0h1m1 0h3m2 0h1m2 0h2m2 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h2m4 0h1m1 0h3m3 0h1m1 0h6m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h3m8 0h1m1 0h1m3 0h2m2 0h1m1 0h1m-35 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h3m2 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m4 0h2m1 0h1m3 0h1m4 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h9m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1"/></svg><span>All GI I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about"><b>How to use this handout:</b> Built for GoodNotes during first-contact lectures. Every page shows the lecturer's own slides whole at the top as your primary source, paired with concise tape-ready bullets, optional AI diagrams, a 5 mm dotted notes margin, tagged past-paper questions, an upside-down answer key, and matching medical drama episodes.</p>
+  <table class="toc">
+    <thead><tr><th>#</th><th>Topic</th><th>Slides</th><th>Page</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>GI Tract Blood Supply &amp; SMA Course</td><td>s2–s4</td><td>2</td></tr>
+      <tr><td>2</td><td>SMA Branches &amp; Ileocolic Artery</td><td>s5–s7</td><td>3</td></tr>
+      <tr><td>3</td><td>Jejunal &amp; Ileal Arcades, Vasa Recta &amp; Ischemia</td><td>s8–s11</td><td>4</td></tr>
+      <tr><td>4</td><td>Inferior Mesenteric Artery &amp; Marginal Artery</td><td>s12–s15</td><td>5</td></tr>
+      <tr><td>5</td><td>Watershed Critical Points &amp; Arc of Riolan</td><td>s16–s17</td><td>6</td></tr>
+      <tr><td>6</td><td>Abdominal Sympathetic &amp; Parasympathetic Origins</td><td>s19–s21</td><td>7</td></tr>
+      <tr><td>7</td><td>Thoracic &amp; Lumbar Splanchnic Nerves</td><td>s22–s23</td><td>8</td></tr>
+      <tr><td>8</td><td>Vagus &amp; Pelvic Splanchnic Nerves</td><td>s24–s25</td><td>9</td></tr>
+      <tr><td>9</td><td>Celiac &amp; Intermesenteric Plexuses</td><td>s26–s28</td><td>10</td></tr>
+      <tr><td>10</td><td>Superior &amp; Inferior Hypogastric Plexuses</td><td>s29–s31</td><td>11</td></tr>
+      <tr><td>11</td><td>Distal Colon, Enteric Plexuses &amp; ANS Functions</td><td>s32–s35</td><td>12</td></tr>
+      <tr><td>12</td><td>Hepatobiliary &amp; SMA Vascular Variations</td><td>s36–s37</td><td>13</td></tr>
+      <tr><td>13</td><td>Cadaveric Dissection Review: SMA Branches</td><td>s38–s41</td><td>14</td></tr>
+      <tr><td>14</td><td>Cadaveric Dissection Review: IMA &amp; Hypogastric Plexus</td><td>s42–s45</td><td>15</td></tr>
+      <tr><td>S1</td><td>Summary 1: Mesenteric Arteries &amp; Colonic Collaterals</td><td>s2–s17, s36–s44</td><td>16</td></tr>
+      <tr><td>S2</td><td>Summary 2: Autonomic Nervous System of the Abdomen</td><td>s19–s35, s45</td><td>17</td></tr>
+    </tbody>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mesenteric Arteries &amp; Abdominal ANS · <b>Topic 1 of 14</b></span><span>Slides 2–4 · p. 2</span></div>
+  <h1>GI Tract Blood Supply &amp; SMA Course</h1>
+  <div class="slides">
+<figure class="slide" data-page="2"><img src="04a-superior-and-inferior-mesenteric-slides/002.jpg" alt=""><figcaption>s2</figcaption></figure>
+<figure class="slide" data-page="3"><img src="04a-superior-and-inferior-mesenteric-slides/003.jpg" alt=""><figcaption>s3</figcaption></figure>
+<figure class="slide" data-page="4"><img src="04a-superior-and-inferior-mesenteric-slides/004.jpg" alt=""><figcaption>s4</figcaption></figure>
+</div>
+  <div class="body">
+    <div class="concept">
+      <h2>Embryologic Gut Divisions &amp; Arteries <small>s2–3</small></h2>
+      <ul>
+        <li>Foregut is supplied by the <span class="k">celiac artery</span> from lower esophagus to middle of 2nd part of duodenum.</li>
+        <li>Midgut is supplied by the superior mesenteric artery (SMA) from middle of 2nd part of duodenum to <span class="k">proximal 2/3 transverse colon</span>.</li>
+        <li>Hindgut is supplied by the inferior mesenteric artery (IMA) from distal 1/3 transverse colon to <span class="k">upper half of rectum</span>.</li>
+        <li>Midgut loop (cranial and caudal limbs) rotates around the central axis of the SMA and vitelline artery.</li>
+      </ul>
+      <h2>Superior Mesenteric Artery Course &amp; Territory <small>s4</small></h2>
+      <ul>
+        <li>Arises anteriorly from abdominal aorta below celiac trunk at <span class="k">lower 1/3 of L1</span>, descending obliquely right.</li>
+        <li>Passes posterior to <span class="k">neck of pancreas</span><br>* while crossing anterior to the <span class="k">3rd part of duodenum</span>.</li>
+        <li>Supplies distal duodenum, jejunum, ileum, cecum, appendix, ascending colon, and most of transverse colon.</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Rapid weight loss shrinks the aortomesenteric fat pad, compressing the 3rd part of duodenum (SMA syndrome) and causing bilious vomiting.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which part of duodenum crosses vertebral body and abdominal aorta underneath superior mesenteric vessel? / Superior mesenteric artery กดลงบนทางเดินอาหารส่วนใด <span class="gloss">(Which GI segment is compressed by the SMA?)</span> <span class="src">AC68 · AC70</span><br><span class="opts"><span>A. First part</span><span>B. Second part</span><span>C. Third part</span><span>D. Fourth part</span><span>E. Jejunum</span></span></li>
+      <li>A 55-year-old man undergoes colonoscopy with polypectomy at the ascending colon and experiences profound bleeding afterward. Occlusion of which artery is required for treatment? <span class="src">AC79</span><br><span class="opts"><span>A. Celiac axis</span><span>B. Superior mesenteric artery (SMA)</span><span>C. Inferior mesenteric artery (IMA)</span><span>D. Inferior hypogastric artery</span><span>E. Middle hemorrhoidal artery</span></span></li>
+      <li>A crucial blood supply of the jejunum is compromised. Which artery is likely involved in this? <span class="src">AC81</span><br><span class="opts"><span>A. SMA</span><span>B. IMA</span><span>C. Celiac trunk</span></span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answer key</h3>
+    <p><b>1. C</b> — SMA descends anterior to the 3rd part of duodenum; 1st and 2nd parts lie superior/right to this crossing (s4).</p>
+    <p><b>2. B</b> — Ascending colon is midgut supplied by SMA; IMA starts at distal 1/3 transverse colon (s2, s4). AC79 also asked surgical ascending-colon bleeding.</p>
+    <p><b>3. A</b> — Jejunum is a midgut derivative perfused by SMA branches; celiac trunk supplies foregut and IMA supplies hindgut (s2, s4).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mesenteric Arteries &amp; Abdominal ANS · <b>Topic 2 of 14</b></span><span>Slides 5–7 · p. 3</span></div>
+  <h1>SMA Branches &amp; Ileocolic Artery</h1>
+  <div class="slides">
+<figure class="slide" data-page="5"><img src="04a-superior-and-inferior-mesenteric-slides/005.jpg" alt=""><figcaption>s5</figcaption></figure>
+<figure class="slide" data-page="6"><img src="04a-superior-and-inferior-mesenteric-slides/006.jpg" alt=""><figcaption>s6</figcaption></figure>
+<figure class="slide" data-page="7"><img src="04a-superior-and-inferior-mesenteric-slides/007.jpg" alt=""><figcaption>s7</figcaption></figure>
+</div>
+  <div class="body">
+    <div class="concept">
+      <h2>Five Named Branches of SMA <small>s5–6</small></h2>
+      <ul>
+        <li><span class="k">Inferior pancreaticoduodenal artery</span> is the first branch supplying distal duodenum and pancreas.</li>
+        <li><span class="k">Middle colic artery</span> supplies transverse colon, and <span class="k">right colic artery</span> supplies ascending colon.</li>
+        <li>Ileocolic artery supplies the ileocecal region and appendix.</li>
+        <li>Intestinal arteries (jejunal and ileal branches) arise from the left side of the SMA.</li>
+      </ul>
+      <h2>Ileocolic &amp; Appendicular Arteries <small>s7</small></h2>
+      <ul>
+        <li>Courses downward and right, dividing into a <span class="k">colic branch</span> anastomosing with the <span class="k">right colic artery</span>.</li>
+        <li>Gives anterior and posterior cecal arteries, appendicular artery, and an <span class="k">ileal branch</span> anastomosing with terminal SMA.</li>
+        <li>Appendicular artery passes <span class="k">posterior to terminal ileum</span> into the mesoappendix to supply the appendix.</li>
+        <li>Appendicular artery may alternatively arise from the ileal, anterior cecal, or posterior cecal arteries.</li>
+      </ul>
+      <div class="aid">
+        <p>m.) <b>I</b>nferior <b>M</b>idgut <b>R</b>each <b>I</b>nto <b>I</b>ntestine — Inferior pancreaticoduodenal, Middle colic, Right colic, Ileocolic, Intestinal (jejunal/ileal) (coined).</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is the branch of the superior mesenteric artery? <span class="src">AC75 · AC79</span><br><span class="opts"><span>A. Sigmoid a.</span><span>B. Left colic a.</span><span>C. Middle colic a.</span><span>D. Superior rectal a.</span><span>E. Splenic a.</span></span></li>
+      <li>Which of the following vessel should be ligated during the resection of ascending colon? <span class="src">AC76</span><br><span class="opts"><span>A. Middle colic artery</span><span>B. Superior mesenteric artery</span><span>C. Left colic artery</span><span>D. Inferior mesenteric artery</span><span>E. Right colic artery</span></span></li>
+      <li>A man comes to the hospital with a ruptured appendix. Which artery supplies this affected structure? <span class="src">AC80</span><br><span class="opts"><span>A. Ileocolic artery</span><span>B. Middle colic artery</span><span>C. Marginal artery</span><span>D. Left colic artery</span><span>E. Right colic artery</span></span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answer key</h3>
+    <p><b>1. C</b> — Middle colic a. branches from SMA; sigmoid, left colic, and superior rectal arise from IMA (s5). Recall note: AC79 also listed ileocolic a.</p>
+    <p><b>2. E</b> — Right colic artery specifically perfuses ascending colon; ligating the entire SMA would devascularize the whole midgut (s5–6).</p>
+    <p><b>3. A</b> — Ileocolic artery gives the appendicular artery entering the mesoappendix; right colic supplies ascending colon (s7).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mesenteric Arteries &amp; Abdominal ANS · <b>Topic 3 of 14</b></span><span>Slides 8–11 · p. 4</span></div>
+  <h1>Jejunal &amp; Ileal Arcades, Vasa Recta &amp; Ischemia</h1>
+  <div class="slides">
+<figure class="slide" data-page="8"><img src="04a-superior-and-inferior-mesenteric-slides/008.jpg" alt=""><figcaption>s8</figcaption></figure>
+<figure class="slide" data-page="9"><img src="04a-superior-and-inferior-mesenteric-slides/009.jpg" alt=""><figcaption>s9</figcaption></figure>
+<figure class="slide" data-page="10"><img src="04a-superior-and-inferior-mesenteric-slides/010.jpg" alt=""><figcaption>s10</figcaption></figure>
+<figure class="slide" data-page="11"><img src="04a-superior-and-inferior-mesenteric-slides/011.jpg" alt=""><figcaption>s11</figcaption></figure>
+</div>
+  <div class="body">
+    <div class="concept">
+      <h2>Intestinal Arterial Architecture <small>s8, s10</small></h2>
+      <ul>
+        <li>Intestinal arteries number <span class="k">12–15</span> branches; each splits into two to join adjacent vessels as <span class="k">arterial arcades</span>.</li>
+        <li>Arcades branch further into 2nd-, 3rd-, and 4th-order loops before giving off terminal straight vessels (vasa recta).</li>
+      </ul>
+      <h2>Jejunum vs Ileum Dissection Features <small>s8–9</small></h2>
+      <ul>
+        <li>Jejunum has <span class="k">fewer arcades</span> and <span class="k">longer vasa recta</span><br>* whereas ileum has more arcades and shorter vasa recta.</li>
+        <li>Jejunum shows <span class="k">thicker walls</span> and less mesenteric fat<br>* whereas ileum shows thinner walls and more mesenteric fat.</li>
+      </ul>
+      <h2>Clinical Correlation: Embolic Occlusion <small>s11</small></h2>
+      <ul>
+        <li>Embolic occlusion of vasa recta produces intestinal ischemia (deficient blood supply).</li>
+        <li>Severe ischemia leads to segmental <span class="k">necrosis</span> and <span class="k">paralytic ileus</span> (intestinal obstruction).</li>
+        <li>Presents with severe <span class="k">colicky pain</span>, abdominal distension, vomiting, and often fever and dehydration.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>During laparotomy, an exposed small-bowel segment shows thicker walls, less mesenteric fat, fewer arterial arcades, and long straight vessels. Which segment is it? <span class="src">Check</span></li>
+      <li>An embolus lodges in the vasa recta of a small-bowel loop. What progressive pathologic sequence and type of ileus result if blood-supply deficiency is severe? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>On screen ·</b> Grey's Anatomy S8E3 “Take the Lead” (mesenteric ischemia): Alex's patient develops mesenteric ischemia caused by poor blood flow to the intestines.</p>
+  <div class="foot"><div class="key">
+    <h3>Answer key</h3>
+    <p><b>1. Jejunum</b> — Jejunum features thicker walls, less mesenteric fat, fewer arcades, and longer vasa recta than the ileum (s8–9).</p>
+    <p><b>2. Ischemia → necrosis → paralytic ileus</b> — Vasa recta embolism causes ischemia, severe necrosis, and paralytic ileus with colicky pain, distension, vomiting, fever, and dehydration (s11).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mesenteric Arteries &amp; Abdominal ANS · <b>Topic 4 of 14</b></span><span>Slides 12–15 · p. 5</span></div>
+  <h1>Inferior Mesenteric Artery &amp; Marginal Artery</h1>
+  <div class="slides">
+<figure class="slide" data-page="12"><img src="04a-superior-and-inferior-mesenteric-slides/012.jpg" alt=""><figcaption>s12</figcaption></figure>
+<figure class="slide" data-page="13"><img src="04a-superior-and-inferior-mesenteric-slides/013.jpg" alt=""><figcaption>s13</figcaption></figure>
+<figure class="slide" data-page="14"><img src="04a-superior-and-inferior-mesenteric-slides/014.jpg" alt=""><figcaption>s14</figcaption></figure>
+<figure class="slide" data-page="15"><img src="04a-superior-and-inferior-mesenteric-slides/015.jpg" alt=""><figcaption>s15</figcaption></figure>
+</div>
+  <div class="body">
+    <div class="concept">
+      <h2>IMA Origin, Course &amp; Branches <small>s12–13, s15</small></h2>
+      <ul>
+        <li>Originates from abdominal aorta about <span class="k">4 cm</span> (1½ inches) above the <span class="k">aortic bifurcation</span>.</li>
+        <li>Descends leftward, crosses the <span class="k">left common iliac artery</span>, and continues as the superior rectal artery (superior hemorrhoidal artery).</li>
+        <li>Supplies distal 1/3 transverse colon, left colic flexure, descending colon, sigmoid colon, and upper half of rectum.</li>
+        <li>Gives three named branches: <span class="k">left colic artery</span>, <span class="k">sigmoid arteries</span> (2–3 branches), and superior rectal artery.</li>
+      </ul>
+      <h2>Colonic Anastomotic Arcade <small>s14</small></h2>
+      <ul>
+        <li>Anastomosis of colic arteries running continuously along the colon border.</li>
+        <li>Begins at the <span class="k">ileocecal junction</span> (terminal SMA joining ileal branch)<br>* while ending at the <span class="k">sigmoid–superior rectal</span> anastomosis.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following arteries is a branch of inferior mesenteric artery? <span class="src">AC77</span><br><span class="opts"><span>A. Right colic artery</span><span>B. Middle colic artery</span><span>C. Left colic artery</span><span>D. Ileocolic artery</span><span>E. Inferior pancreaticoduodenal artery</span></span></li>
+      <li>Which structure is affected in inferior mesenteric artery occlusion? <span class="src">AC76 · AC78</span><br><span class="opts"><span>A. Duodenum</span><span>B. Jejunum</span><span>C. Ileum</span><span>D. Ascending colon</span><span>E. Sigmoid colon</span></span></li>
+      <li>In surgery of the descending colon, which vessel must be ligated? <span class="src">AC68 · AC79 · AC81</span><br><span class="opts"><span>A. Left colic artery</span><span>B. Middle colic artery</span><span>C. Right colic artery</span><span>D. Inferior mesenteric artery</span><span>E. Superior mesenteric artery</span></span></li>
+      <li>Which artery anastomoses with superior rectal a.? <span class="src">AC78</span><br><span class="opts"><span>A. Sigmoid a.</span><span>B. Right colic a.</span><span>C. Left colic a.</span><span>D. Inferior mesenteric a.</span><span>E. Middle colic a.</span></span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answer key</h3>
+    <p><b>1. C</b> — Left colic a. arises from IMA; all other options are branches of SMA (s5, s13).</p>
+    <p><b>2. E</b> — Sigmoid colon is hindgut supplied by IMA; duodenum through ascending colon are SMA territory (s12). AC76 asked which artery supplies sigmoid colon (IMA).</p>
+    <p><b>3. A</b> — Left colic a. supplies descending colon; ligating IMA compromises sigmoid and upper rectum too (s12–13). AC68 and AC79 also asked which artery supplies descending colon.</p>
+    <p><b>4. A</b> — Marginal artery terminates where sigmoid artery anastomoses with superior rectal artery (s14); IMA is the parent trunk, not an anastomosing branch.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mesenteric Arteries &amp; Abdominal ANS · <b>Topic 5 of 14</b></span><span>Slides 16–17 · p. 6</span></div>
+  <h1>Watershed Critical Points &amp; Arc of Riolan</h1>
+  <div class="slides">
+<figure class="slide" data-page="16"><img src="04a-superior-and-inferior-mesenteric-slides/016.jpg" alt=""><figcaption>s16</figcaption></figure>
+<figure class="slide" data-page="17"><img src="04a-superior-and-inferior-mesenteric-slides/017.jpg" alt=""><figcaption>s17</figcaption></figure>
+</div>
+  <figure class="diagram">
+    <figcaption><b>Colonic Collateral Pathways &amp; Weak Marginal Artery Points</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  SMA["SMA"] -->|"ileal + ileocolic"| W1["1. Ileocolic region"]
+  SMA -->|"left br. middle colic"| W2["2. Griffiths' point<br/>(splenic flexure)"]
+  IMA["IMA"] -->|"ascending br. left colic"| W2
+  SMA -.->|"inconstant bypass"| AOR["Arc of Riolan<br/>(middle ↔ left colic)"]
+  AOR -.->|"central link"| IMA
+  IMA -->|"last sigmoid +<br/>superior rectal"| W3["3. Sudeck's point<br/>(rectosigmoid junction)"]
+  class W1,W2,W3 dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Three Weak Points of the Marginal Artery <small>s16</small></h2>
+      <ul>
+        <li>Marginal artery normally maintains continuous colonic perfusion when primary flow is blocked, except at three weak points with inadequate collateral flow.</li>
+        <li><span class="k">Ileocolic region</span>: weak link between ileal branch of SMA and ileal branch of ileocolic artery.</li>
+        <li><span class="k">Griffiths' point</span> at left colic (splenic) flexure: weak anastomosis between left branch of middle colic a. and ascending branch of left colic a.</li>
+        <li><span class="k">Sudeck's critical point</span> at <span class="k">rectosigmoid junction</span>: often inadequate anastomosis between last sigmoid branch and superior rectal artery.</li>
+      </ul>
+      <h2>Central SMA–IMA Anastomosis <small>s17</small></h2>
+      <ul>
+        <li>Inconstant vessel (may be present or absent) linking proximal SMA or its branch with IMA or its branch.</li>
+        <li>Generally refers to the direct vessel connecting the <span class="k">middle colic artery</span> and the <span class="k">left colic artery</span>.</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Watershed ischemia classically strikes the splenic flexure (Griffiths' point, SMA–IMA border) and rectosigmoid junction (Sudeck's point) during systemic hypotension, causing thumbprinting on imaging and bloody diarrhea.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which artery supplies splenic flexure? <span class="src">AC70</span><br><span class="opts"><span>A. Left colic artery</span><span>B. Middle colic artery</span><span>C. Right colic artery</span><span>D. Ileocolic artery</span><span>E. Superior rectal artery</span></span></li>
+      <li>Name the two vessels that meet at Sudeck's critical point and distinguish its anatomical site from Griffiths' point. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answer key</h3>
+    <p><b>1. A</b> — Ascending branch of left colic a. supplies splenic flexure, meeting middle colic left branch at Griffiths' point (s12, s16); AC70 key marks A.</p>
+    <p><b>2. Last sigmoid &amp; superior rectal aa.</b> — Sudeck's point lies at the rectosigmoid junction, whereas Griffiths' point sits at the splenic flexure (middle–left colic border) (s16).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mesenteric Arteries &amp; Abdominal ANS · <b>Topic 6 of 14</b></span><span>Slides 19–21 · p. 7</span></div>
+  <h1>Abdominal Sympathetic &amp; Parasympathetic Origins</h1>
+  <div class="slides">
+<figure class="slide" data-page="19"><img src="04a-superior-and-inferior-mesenteric-slides/019.jpg" alt=""><figcaption>s19</figcaption></figure>
+<figure class="slide" data-page="20"><img src="04a-superior-and-inferior-mesenteric-slides/020.jpg" alt=""><figcaption>s20</figcaption></figure>
+<figure class="slide" data-page="21"><img src="04a-superior-and-inferior-mesenteric-slides/021.jpg" alt=""><figcaption>s21</figcaption></figure>
+</div>
+  <div class="body">
+    <div class="concept">
+      <h2>Sympathetic Components &amp; Ganglia <small>s19</small></h2>
+      <ul>
+        <li>Cells of origin lie in the <span class="k">lateral horn of T1–L3</span> spinal cord (note slide prints T1–L3).</li>
+        <li>Includes sympathetic trunk and <span class="k">paravertebral ganglia</span> linked to spinal nerves via gray and white rami communicantes.</li>
+        <li><span class="k">Prevertebral ganglia</span> (such as celiac ganglion) receive thoracic and lumbar splanchnic nerves emerging from <span class="k">paravertebral ganglia</span>.</li>
+      </ul>
+      <h2>Splanchnic Nerve Fiber Types <small>s20</small></h2>
+      <ul>
+        <li>Preganglionic (presynaptic) sympathetic fibers pass through <span class="k">paravertebral ganglia</span> without synapsing<br>* whereas they synapse in <span class="k">prevertebral ganglia</span> or plexuses.</li>
+        <li>Also convey general <span class="k">visceral afferent fibers</span> whose cell bodies reside in the <span class="k">dorsal root ganglion</span>.</li>
+      </ul>
+      <h2>Parasympathetic Cells of Origin &amp; Nerves <small>s21</small></h2>
+      <ul>
+        <li>Originate from the <span class="k">vagus nerve (CN X)</span> and <span class="k">sacral spinal cord S2–S4</span>.</li>
+        <li>Delivered to abdomen and pelvis by the posterior vagal trunk (right vagus) and <span class="k">pelvic splanchnic nerves</span> (Nervi Erigentes; preganglionic fibers from S2–S4).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>เส้นประสาทใดเป็น sympathetic nerve ในช่องท้อง <span class="gloss">(Which nerve is a sympathetic nerve in the abdomen?)</span> <span class="src">AC68</span><br><span class="opts"><span>A. Pudendal nerve</span><span>B. Anterior vagal trunk</span><span>C. Posterior vagal trunk</span><span>D. Pelvic splanchnic nerve</span><span>E. Greater thoracic splanchnic nerve</span></span></li>
+      <li>Where do preganglionic sympathetic fibers of the thoracic and lumbar splanchnic nerves synapse, and where are the cell bodies of accompanying visceral afferent fibers located? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answer key</h3>
+    <p><b>1. E</b> — Greater thoracic splanchnic nerve carries sympathetic fibers from paravertebral ganglia; vagal trunks and pelvic splanchnic nerve are parasympathetic, pudendal is somatic (s19, s21).</p>
+    <p><b>2. Prevertebral ganglia; dorsal root ganglion</b> — Splanchnic preganglionic fibers bypass paravertebral ganglia to synapse in prevertebral ganglia/plexuses; visceral afferent cell bodies lie in DRG (s20).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mesenteric Arteries &amp; Abdominal ANS · <b>Topic 7 of 14</b></span><span>Slides 22–23 · p. 8</span></div>
+  <h1>Thoracic &amp; Lumbar Splanchnic Nerves</h1>
+  <div class="slides">
+<figure class="slide" data-page="22"><img src="04a-superior-and-inferior-mesenteric-slides/022.jpg" alt=""><figcaption>s22</figcaption></figure>
+<figure class="slide" data-page="23"><img src="04a-superior-and-inferior-mesenteric-slides/023.jpg" alt=""><figcaption>s23</figcaption></figure>
+</div>
+  <figure class="diagram">
+    <figcaption><b>Sympathetic Splanchnic Levels to Prevertebral Targets</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  T1["T5–T9 (or T10)"] -->|"Greater thoracic"| G1["Celiac ganglion"]
+  T2["T10–T11"] -->|"Lesser thoracic"| G2["Aorticorenal ganglion"]
+  T3["T12"] -->|"Least thoracic"| G3["Renal plexus"]
+  L1["Upper 2 lumbar"] -->|"Upper lumbar"| G4["Intermesenteric plexus"]
+  L2["Lower 2 lumbar"] -->|"Lower lumbar"| G5["Superior hypogastric plexus"]
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Thoracic Splanchnic Nerves <small>s22</small></h2>
+      <ul>
+        <li>Carry both preganglionic sympathetic and visceral afferent fibers.</li>
+        <li>Greater thoracic splanchnic nerve (<span class="k">T5–T9 or T10</span>) projects to the <span class="k">celiac ganglion</span>.</li>
+        <li>Lesser thoracic splanchnic nerve (<span class="k">T10–T11</span>) projects to the <span class="k">aorticorenal ganglion</span>.</li>
+        <li>Least thoracic splanchnic nerve (<span class="k">T12</span>) projects to the <span class="k">renal plexus</span>.</li>
+      </ul>
+      <h2>Lumbar Sympathetic Trunk <small>s23</small></h2>
+      <ul>
+        <li>Upper 2 lumbar splanchnic nerves project to the <span class="k">intermesenteric plexus</span> (which continues to inferior mesenteric plexus for hindgut/colon).</li>
+        <li>Lower 2 lumbar splanchnic nerves project to the <span class="k">superior hypogastric plexus</span>.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not pelvic splanchnic nerves, which are the ONLY parasympathetic splanchnic nerves (S2–S4); thoracic and lumbar splanchnic nerves are sympathetic.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which structure is classified as efferent sympathetic nerve of celiac ganglion? <span class="src">AC78</span><br><span class="opts"><span>A. Greater thoracic splanchnic nerve</span><span>B. Lesser thoracic splanchnic nerve</span><span>C. Lumbar splanchnic nerve</span><span>D. Pelvic splanchnic nerve</span><span>E. Vagus nerve</span></span></li>
+      <li>All of the following organs have referred pain via the greater splanchnic nerve except? <span class="src">AC75 · AC79</span><br><span class="opts"><span>A. Duodenum</span><span>B. Stomach</span><span>C. Pancreas</span><span>D. Esophagus</span><span>E. Ileum</span></span></li>
+      <li>Which of the following nerves carries the visceral pain of the vermiform appendix? <span class="src">AC72 · AC73 · AC77</span><br><span class="opts"><span>A. Lesser splanchnic</span><span>B. Greater splanchnic</span><span>C. Upper lumbar splanchnic</span><span>D. Lower lumbar splanchnic</span><span>E. Pelvic splanchnic</span></span></li>
+      <li>Sympathetic ท่ี innervate sigmoid colon / Sympathetic of colon? <span class="gloss">(Sympathetic nerve innervating sigmoid colon)</span> <span class="src">AC71 · AC75</span><br><span class="opts"><span>A. Greater thoracic splanchnic</span><span>B. Lesser thoracic splanchnic</span><span>C. Lumbar splanchnic</span><span>D. Pelvic splanchnic</span></span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answer key</h3>
+    <p><b>1. A</b> — Greater thoracic splanchnic nerve (T5–T9/10) enters celiac ganglion; lesser goes to aorticorenal, vagus is parasympathetic (s22, s27).</p>
+    <p><b>2. E</b> — Foregut visceral afferents (esophagus, stomach, duodenum, pancreas) travel via greater splanchnic (T5–T9), whereas ileum is midgut (s22). AC79 asked which organ uses greater splanchnic (Duodenum).</p>
+    <p><b>3. A</b> — Midgut visceral pain (appendix) classically uses lesser splanchnic (T10–T11). Recall note: AC72/73 keys picked greater splanchnic from s35's celiac-to-SMP link; AC77 key corrected to A.</p>
+    <p><b>4. C</b> — Lumbar splanchnic nerves supply intermesenteric/inferior mesenteric and hypogastric plexuses for distal colon; pelvic splanchnic is parasympathetic (s23, s35).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mesenteric Arteries &amp; Abdominal ANS · <b>Topic 8 of 14</b></span><span>Slides 24–25 · p. 9</span></div>
+  <h1>Vagus &amp; Pelvic Splanchnic Nerves</h1>
+  <div class="slides">
+<figure class="slide" data-page="24"><img src="04a-superior-and-inferior-mesenteric-slides/024.jpg" alt=""><figcaption>s24</figcaption></figure>
+<figure class="slide" data-page="25"><img src="04a-superior-and-inferior-mesenteric-slides/025.jpg" alt=""><figcaption>s25</figcaption></figure>
+</div>
+  <div class="body">
+    <div class="concept">
+      <h2>Vagus Nerve Distribution <small>s24</small></h2>
+      <ul>
+        <li>Anterior (<span class="k">left vagus</span>) and posterior (<span class="k">right vagus</span>) vagal trunks emerge from the esophageal plexus.</li>
+        <li>Give gastric branches to stomach and a <span class="k">hepatic branch</span> (from anterior vagal trunk) to the hepatic artery.</li>
+        <li>Posterior vagal trunk sends a celiac branch to the <span class="k">celiac ganglion</span> and <span class="k">superior mesenteric plexus</span> (foregut and midgut through ascending/proximal transverse colon).</li>
+        <li>Also contributes branches to renal, testicular, and ovarian plexuses.</li>
+      </ul>
+      <h2>Pelvic Splanchnic Nerve Distribution <small>s25</small></h2>
+      <ul>
+        <li>Preganglionic parasympathetic fibers arising from <span class="k">sacral segments S2–S4</span> travel to the <span class="k">inferior hypogastric plexus</span>.</li>
+        <li>Supplies the <span class="k">distal part of colon</span> (hindgut: distal transverse, descending, sigmoid colon, rectum).</li>
+        <li>Supplies pelvic viscera: uterus, urinary bladder, prostate gland, ductus deferens, and epididymis.</li>
+      </ul>
+      <div class="aid">
+        <p>m.) <b>LARP</b> — <b>L</b>eft vagus → <b>A</b>nterior trunk, <b>R</b>ight vagus → <b>P</b>osterior trunk.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Nerve ท่ีเป็น parasympathetic ของ ascending colon <span class="gloss">(Parasympathetic nerve supplying the ascending colon)</span> <span class="src">AC71</span><br><span class="opts"><span>A. Posterior vagal trunk</span><span>B. Pelvic splanchnic nerve</span><span>C. Sacral splanchnic nerve</span><span>D. Thoracic splanchnic nerve</span><span>E. Lumbar splanchnic nerve</span></span></li>
+      <li>Which of the following best characterizes parasympathetic innervation of the hindgut (sigmoid colon)? <span class="src">AC72 · AC73 · AC76</span><br><span class="opts"><span>A. Lesser splanchnic nerve</span><span>B. Vagus nerve</span><span>C. Greater splanchnic nerve</span><span>D. Pelvic splanchnic nerve</span><span>E. Inferior hypogastric plexus</span></span></li>
+      <li>Which of the following is not supplied by pelvic splanchnic n.? <span class="src">AC70</span><br><span class="opts"><span>A. Ascending colon</span><span>B. Transverse colon</span><span>C. Descending colon</span><span>D. Sigmoid colon</span><span>E. Rectum</span></span></li>
+      <li>Spot test: The celiac ganglion / superior mesenteric plexus receives parasympathetic nerves from which structure? <span class="src">AC81 Spot</span><br><span class="opts"><span>A. Greater lumbar splanchnic nerve</span><span>B. Lesser lumbar splanchnic nerve</span><span>C. Least lumbar splanchnic nerve</span><span>D. Vagus nerve</span></span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answer key</h3>
+    <p><b>1. A</b> — Posterior vagal trunk supplies celiac ganglion and superior mesenteric plexus (midgut, including ascending colon); pelvic splanchnic serves distal colon (s24–25).</p>
+    <p><b>2. D</b> — Pelvic splanchnic nerves (S2–S4) deliver parasympathetic fibers to hindgut/sigmoid colon; vagus stops at proximal 2/3 transverse colon (s24–25). AC72/73 asked sigmoid colon.</p>
+    <p><b>3. A</b> — Ascending colon is purely midgut (vagus); distal 1/3 transverse colon through rectum receive pelvic splanchnic parasympathetic input (s2, s24–25).</p>
+    <p><b>4. D</b> — Posterior vagal trunk (vagus nerve) provides parasympathetic input to celiac ganglion and superior mesenteric plexus; splanchnic distractors are sympathetic (s24).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mesenteric Arteries &amp; Abdominal ANS · <b>Topic 9 of 14</b></span><span>Slides 26–28 · p. 10</span></div>
+  <h1>Celiac &amp; Intermesenteric Plexuses</h1>
+  <div class="slides">
+<figure class="slide" data-page="26"><img src="04a-superior-and-inferior-mesenteric-slides/026.jpg" alt=""><figcaption>s26</figcaption></figure>
+<figure class="slide" data-page="27"><img src="04a-superior-and-inferior-mesenteric-slides/027.jpg" alt=""><figcaption>s27</figcaption></figure>
+<figure class="slide" data-page="28"><img src="04a-superior-and-inferior-mesenteric-slides/028.jpg" alt=""><figcaption>s28</figcaption></figure>
+</div>
+  <div class="body">
+    <div class="concept">
+      <h2>Four Abdominal Autonomic Plexuses <small>s26</small></h2>
+      <ul>
+        <li>Organized from superior to inferior: celiac, intermesenteric, superior hypogastric, and inferior hypogastric plexuses.</li>
+      </ul>
+      <h2>Celiac Plexus Details <small>s27</small></h2>
+      <ul>
+        <li>Surrounds the <span class="k">root of celiac trunk</span> and contains two large ganglia (2 cm) lying lateral and ventral to the aorta.</li>
+        <li>Formed by <span class="k">greater thoracic splanchnic</span> nerve (sympathetic) and celiac branch of <span class="k">posterior vagal trunk</span> (parasympathetic).</li>
+        <li>Distributes along celiac trunk branches, forming subsidiary plexuses named after the arteries they accompany.</li>
+      </ul>
+      <h2>Intermesenteric Plexus Details <small>s28</small></h2>
+      <ul>
+        <li>Lies anterior and lateral to the abdominal aorta <span class="k">between mesenteric arteries</span>.</li>
+        <li>Formed by the <span class="k">upper 2 lumbar splanchnic</span> nerves; continues inferiorly into the inferior mesenteric plexus (supplying splenic flexure to rectum).</li>
+        <li>Distributes sympathetic fibers to renal, testicular (or ovarian), ureter, pancreas, duodenum, aorta, and IVC.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following nerves carries sympathetic fibers to the intermesenteric plexus? <span class="src">AC77</span><br><span class="opts"><span>A. Upper lumbar splanchnic nerve</span><span>B. Lower lumbar splanchnic nerve</span><span>C. Lesser splanchnic nerve</span><span>D. Greater splanchnic nerve</span><span>E. Pelvic splanchnic nerve</span></span></li>
+      <li>Which of the following is sympathetic nerve to duodenum? <span class="src">AC74</span><br><span class="opts"><span>A. Pelvic splanchnic</span><span>B. Sacral splanchnic</span><span>C. Lumbar splanchnic</span><span>D. Lesser thoracic splanchnic</span><span>E. Greater thoracic splanchnic</span></span></li>
+      <li>Which of the following is not innervated by inferior mesenteric plexus? / ข้อใดไม่ได้เลี้ยงจาก Inferior mesenteric plexus <span class="gloss">(Which is not supplied by the inferior mesenteric plexus?)</span> <span class="src">AC68 · AC72</span><br><span class="opts"><span>A. Hepatic flexure</span><span>B. Splenic flexure</span><span>C. Sigmoid colon</span><span>D. Descending colon</span><span>E. Rectum</span></span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answer key</h3>
+    <p><b>1. A</b> — Upper 2 lumbar splanchnic nerves form the intermesenteric plexus; lower 2 lumbar splanchnic nerves form the superior hypogastric plexus (s23, s28).</p>
+    <p><b>2. E</b> — Greater thoracic splanchnic supplies celiac/superior mesenteric plexuses serving duodenum (s27, s35); note s28 also lists duodenum under intermesenteric distribution, but AC74 key is E.</p>
+    <p><b>3. A</b> — Hepatic flexure is midgut (superior mesenteric plexus), whereas splenic flexure, descending colon, sigmoid colon, and rectum are hindgut/inferior mesenteric plexus (s2, s28, s35).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mesenteric Arteries &amp; Abdominal ANS · <b>Topic 10 of 14</b></span><span>Slides 29–31 · p. 11</span></div>
+  <h1>Superior &amp; Inferior Hypogastric Plexuses</h1>
+  <div class="slides">
+<figure class="slide" data-page="29"><img src="04a-superior-and-inferior-mesenteric-slides/029.jpg" alt=""><figcaption>s29</figcaption></figure>
+<figure class="slide" data-page="30"><img src="04a-superior-and-inferior-mesenteric-slides/030.jpg" alt=""><figcaption>s30</figcaption></figure>
+<figure class="slide" data-page="31"><img src="04a-superior-and-inferior-mesenteric-slides/031.jpg" alt=""><figcaption>s31</figcaption></figure>
+</div>
+  <div class="body">
+    <div class="concept">
+      <h2>Superior Hypogastric Plexus <small>s29, s31</small></h2>
+      <ul>
+        <li>Located anterior to the <span class="k">aortic bifurcation</span>; formed by the <span class="k">lower 2 lumbar splanchnic</span> nerves.</li>
+        <li>Splits into two <span class="k">hypogastric nerves</span> over the sacral promontory, carrying sympathetic fibers to the inferior hypogastric plexus.</li>
+        <li>Clinical link: plexus block treats <span class="k">chronic pelvic pain</span>.</li>
+      </ul>
+      <h2>Inferior Hypogastric Plexus <small>s30–31</small></h2>
+      <ul>
+        <li>Located bilaterally on the <span class="k">lateral sides of rectum</span>.</li>
+        <li>Mixed autonomic roots: sympathetic root from <span class="k">hypogastric nerve</span><br>* while parasympathetic root comes from <span class="k">pelvic splanchnic nerve</span>.</li>
+        <li>Distributes to pelvic viscera (urinary bladder, uterus, prostate gland, ductus deferens, epididymis) and distal part of colon.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Sympathetic fibers to the superior hypogastric plexus are carried by which nerve(s)? / Lesion of which sympathetic nerves would affect the superior hypogastric nerve the most? <span class="src">AC70 · AC79 · AC81 · AC81 Spot</span><br><span class="opts"><span>A. Lower two lumbar splanchnic nerves</span><span>B. Upper two lumbar splanchnic nerves</span><span>C. Greater thoracic splanchnic nerve</span><span>D. Lesser thoracic splanchnic nerve</span><span>E. Sacral splanchnic nerves</span></span></li>
+      <li>Which of the following nerves carries parasympathetic fibers to the inferior hypogastric plexus? / Parasym ไหนจะมาjoin กับ inferior hypogastric plexus <span class="gloss">(Which parasympathetic nerve joins the inferior hypogastric plexus?)</span> <span class="src">AC74 · AC75 · AC77 · AC79</span><br><span class="opts"><span>A. Pelvic splanchnic nerve</span><span>B. Sacral splanchnic nerve</span><span>C. Vagus nerve</span><span>D. Greater splanchnic nerve</span><span>E. Lower lumbar splanchnic nerve</span></span></li>
+      <li>Where does the superior hypogastric plexus sit anatomically, and what clinical condition is managed by blocking it? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answer key</h3>
+    <p><b>1. A</b> — Lower 2 lumbar splanchnic nerves form superior hypogastric plexus; upper 2 form intermesenteric plexus (s23, s29). Also tested in AC70, AC79, AC81 Spot.</p>
+    <p><b>2. A</b> — Pelvic splanchnic nerve (S2–S4) supplies the parasympathetic root of inferior hypogastric plexus; sacral splanchnic is sympathetic (s30). AC74 rotated posterior vagal trunk as distractor.</p>
+    <p><b>3. Aortic bifurcation; chronic pelvic pain</b> — Sits at the aortic bifurcation before splitting into hypogastric nerves over sacral promontory; blocked for chronic pelvic pain (s29).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mesenteric Arteries &amp; Abdominal ANS · <b>Topic 11 of 14</b></span><span>Slides 32–35 · p. 12</span></div>
+  <h1>Distal Colon, Enteric Plexuses &amp; ANS Functions</h1>
+  <div class="slides">
+<figure class="slide" data-page="32"><img src="04a-superior-and-inferior-mesenteric-slides/032.jpg" alt=""><figcaption>s32</figcaption></figure>
+<figure class="slide" data-page="33"><img src="04a-superior-and-inferior-mesenteric-slides/033.jpg" alt=""><figcaption>s33</figcaption></figure>
+<figure class="slide" data-page="34"><img src="04a-superior-and-inferior-mesenteric-slides/034.jpg" alt=""><figcaption>s34</figcaption></figure>
+<figure class="slide" data-page="35"><img src="04a-superior-and-inferior-mesenteric-slides/035.jpg" alt=""><figcaption>s35</figcaption></figure>
+</div>
+  <div class="body">
+    <div class="concept">
+      <h2>Distal Colon &amp; Enteric Division <small>s32–33, s35</small></h2>
+      <ul>
+        <li>Sympathetic fibers reach distal colon along <span class="k">IMA branches</span><br>* whereas parasympathetic fibers (pelvic splanchnic) travel separately until joining them at the <span class="k">vasa recta</span>.</li>
+        <li>Enteric division comprises <span class="k">submucosal (Meissner's)</span> plexus and <span class="k">myenteric (Auerbach's)</span> plexus (ganglion cells in muscle layer).</li>
+      </ul>
+      <h2>Autonomic Effects on Digestive Tract <small>s34</small></h2>
+      <ul>
+        <li>Sympathetic stimulation inhibits &#123;peristalsis&#125;, constricts GI blood vessels (shunting blood to skeletal muscle), and <span class="k">constricts internal anal sphincter</span> for fecal continence.</li>
+        <li>Parasympathetic stimulation stimulates &#123;peristalsis&#125; and digestive juice secretion<br>* while <span class="k">relaxing internal anal sphincter</span> to cause &#123;defecation&#125;.</li>
+      </ul>
+      <h2>Master Abdominal ANS Pathway Map <small>s35</small></h2>
+      <ul>
+        <li>Celiac ganglion (greater thoracic splanchnic + posterior vagal trunk) feeds celiac branches and superior mesenteric plexus.</li>
+        <li>Upper lumbar splanchnic → intermesenteric → inferior mesenteric plexus → hindgut arterial branches → distal colonic wall.</li>
+        <li>Lower lumbar splanchnic → superior hypogastric → hypogastric nerve → inferior hypogastric plexus (joined by pelvic splanchnic).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is the parasympathetic supply of the myenteric (Auerbach) plexus? / อะไรเป็น Parasym ของ myenteric plexus <span class="gloss">(What is the parasympathetic supply of the myenteric plexus?)</span> <span class="src">AC78 · AC80</span><br><span class="opts"><span>A. Greater thoracic splanchnic</span><span>B. Lesser thoracic splanchnic</span><span>C. Lumbar splanchnic</span><span>D. Pelvic splanchnic</span><span>E. Sacral splanchnic</span></span></li>
+      <li>When sympathetic nerve is stimulated, what will happen to anal sphincter? <span class="src">AC74</span><br><span class="opts"><span>A. Relaxation of internal anal sphincter</span><span>B. Relaxation of external anal sphincter</span><span>C. Contraction of internal anal sphincter</span><span>D. Contraction of external anal sphincter</span><span>E. Contraction of internal and external sphincter</span></span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answer key</h3>
+    <p><b>1. D</b> — Pelvic splanchnic nerve carries parasympathetic input to distal colon vasa recta and myenteric/submucosal plexuses; all other splanchnics are sympathetic (s32, s35).</p>
+    <p><b>2. C</b> — Sympathetic stimulation constricts the internal anal sphincter to aid fecal continence; external anal sphincter is under somatic control (s34).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mesenteric Arteries &amp; Abdominal ANS · <b>Topic 12 of 14</b></span><span>Slides 36–37 · p. 13</span></div>
+  <h1>Hepatobiliary &amp; SMA Vascular Variations</h1>
+  <div class="slides">
+<figure class="slide" data-page="36"><img src="04a-superior-and-inferior-mesenteric-slides/036.jpg" alt=""><figcaption>s36</figcaption></figure>
+<figure class="slide" data-page="37"><img src="04a-superior-and-inferior-mesenteric-slides/037.jpg" alt=""><figcaption>s37</figcaption></figure>
+</div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cadaveric Case Report (2018) <small>s36</small></h2>
+      <ul>
+        <li>Case report (Chentanez et al., 2018) showing co-existence of <span class="k">double inferior vena cava</span> (RIVC and LIVC) with complex interiliac venous communication.</li>
+        <li>Concurrent arterial variation: <span class="k">aberrant common hepatic artery</span> (CHA) arising directly from the SMA instead of the celiac trunk.</li>
+      </ul>
+      <h2>Celiac &amp; Hepatic Branching Patterns in Thais <small>s37</small></h2>
+      <ul>
+        <li>Thai population study (Nateniyom, Chentanez et al., 2018) classifying celiac trunk (CT) and hepatic arterial variants.</li>
+        <li><span class="k">Type I</span> (classic): CT divides into left gastric artery (LGA), CHA, and splenic artery (SA).</li>
+        <li><span class="k">Type III</span>: CHA arises from the SMA; <span class="k">Type V</span>: replaced right hepatic artery (rRHA) arises from the SMA.</li>
+        <li>Type XIII shows replaced left and right hepatic arteries (rLHA, rRHA); special LHA variant shows rLHA from CHA plus <span class="k">accessory LHA from LGA</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In the Thai cadaveric case report (Chentanez et al., 2018), which arterial anomaly co-existed with a double inferior vena cava? <span class="src">Check</span></li>
+      <li>According to the Thai population celiac branching classification, which type features a replaced right hepatic artery (rRHA) arising from the SMA, versus an aberrant CHA from the SMA? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answer key</h3>
+    <p><b>1. Aberrant CHA from SMA</b> — The reported cadaver had double IVC with interiliac venous communication plus an aberrant common hepatic artery arising from SMA (s36).</p>
+    <p><b>2. Type V (rRHA) vs Type III (CHA)</b> — Type III has CHA arising from SMA, whereas Type V has a replaced right hepatic artery arising from SMA (s37).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mesenteric Arteries &amp; Abdominal ANS · <b>Topic 13 of 14</b></span><span>Slides 38–41 · p. 14</span></div>
+  <h1>Cadaveric Dissection Review: SMA Branches</h1>
+  <div class="slides">
+<figure class="slide" data-page="38"><img src="04a-superior-and-inferior-mesenteric-slides/038.jpg" alt=""><figcaption>s38</figcaption></figure>
+<figure class="slide" data-page="39"><img src="04a-superior-and-inferior-mesenteric-slides/039.jpg" alt=""><figcaption>s39</figcaption></figure>
+<figure class="slide" data-page="40"><img src="04a-superior-and-inferior-mesenteric-slides/040.jpg" alt=""><figcaption>s40</figcaption></figure>
+<figure class="slide" data-page="41"><img src="04a-superior-and-inferior-mesenteric-slides/041.jpg" alt=""><figcaption>s41</figcaption></figure>
+</div>
+  <div class="body">
+    <div class="concept">
+      <h2>Orientation &amp; Main Trunk Landmarks <small>s38–40</small></h2>
+      <ul>
+        <li>Reflect the transverse colon superiorly to expose the main <span class="k">SMA trunk</span> descending from behind the pancreatic neck across the 3rd part of duodenum.</li>
+        <li><span class="k">Middle colic artery</span> enters the transverse mesocolon anteriorly/superiorly toward the transverse colon.</li>
+        <li><span class="k">Jejunal branches</span> fan out to the left side of the SMA, forming stacked arterial arcades and vasa recta within the mesentery.</li>
+      </ul>
+      <h2>Right-Sided Colic &amp; Marginal Landmarks <small>s38–39, s41</small></h2>
+      <ul>
+        <li><span class="k">Right colic artery</span> courses rightward retroperitoneally toward the ascending colon.</li>
+        <li><span class="k">Ileocolic artery</span> runs obliquely downward and right toward the ileocecal junction, cecum, and appendix.</li>
+        <li>Continuous <span class="k">marginal artery</span> hugs the mesenteric border of the colon, linking ileocolic, right colic, and middle colic branches.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Spot test (Station 22): On the cadaveric midgut dissection, how do you distinguish the ileocolic artery from the marginal artery? <span class="src">AC81 Spot</span></li>
+      <li>When the transverse mesocolon is lifted superiorly in a cadaver, which SMA branch runs superiorly into it, and which branches fan out from the left side of the SMA trunk? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answer key</h3>
+    <p><b>1. Course &amp; position</b> — Ileocolic a. descends obliquely from SMA toward the ileocecal junction, whereas the marginal artery runs parallel along the colonic border (s7, s14, s38–41).</p>
+    <p><b>2. Middle colic a.; jejunal/ileal branches</b> — Middle colic enters the transverse mesocolon superiorly; intestinal (jejunal and ileal) branches arise from the left side of SMA (s38–40).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mesenteric Arteries &amp; Abdominal ANS · <b>Topic 14 of 14</b></span><span>Slides 42–45 · p. 15</span></div>
+  <h1>Cadaveric Dissection Review: IMA &amp; Hypogastric Plexus</h1>
+  <div class="slides">
+<figure class="slide" data-page="42"><img src="04a-superior-and-inferior-mesenteric-slides/042.jpg" alt=""><figcaption>s42</figcaption></figure>
+<figure class="slide" data-page="43"><img src="04a-superior-and-inferior-mesenteric-slides/043.jpg" alt=""><figcaption>s43</figcaption></figure>
+<figure class="slide" data-page="44"><img src="04a-superior-and-inferior-mesenteric-slides/044.jpg" alt=""><figcaption>s44</figcaption></figure>
+<figure class="slide" data-page="45"><img src="04a-superior-and-inferior-mesenteric-slides/045.jpg" alt=""><figcaption>s45</figcaption></figure>
+</div>
+  <div class="body">
+    <div class="concept">
+      <h2>IMA Cadaveric Identification <small>s42–44</small></h2>
+      <ul>
+        <li>Sweep small-bowel loops to the right to expose the <span class="k">IMA origin</span> emerging anteriorly from the lower abdominal aorta above its bifurcation.</li>
+        <li><span class="k">Left colic artery</span> ascends leftward toward the descending colon and splenic flexure.</li>
+        <li>2–3 <span class="k">sigmoid arteries</span> fan downward and left into the sigmoid mesocolon.</li>
+        <li>Terminal continuation crosses the left common iliac artery into the pelvis as the <span class="k">superior rectal artery</span>.</li>
+      </ul>
+      <h2>Superior Hypogastric Plexus Landmarks <small>s45</small></h2>
+      <ul>
+        <li>Identify the flat autonomic nerve meshwork lying directly anterior to the <span class="k">aortic bifurcation</span> into common iliac arteries.</li>
+        <li>Trace its two descending <span class="k">hypogastric nerves</span> over the sacral promontory toward the lateral sides of the rectum.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Spot test (Station 24): Structure A is pinned directly anterior to the aortic bifurcation. Identify structure A and the nerves supplying most of its fibers. <span class="src">AC81 Spot</span><br><span class="opts"><span>1) a. Intermesenteric plexus</span><span>b. Superior hypogastric plexus</span><span>c. Hypogastric nerve</span><span>d. Inferior hypogastric plexus</span></span><br><span class="opts"><span>2) a. Lesser splanchnic</span><span>b. Upper lumbar splanchnic</span><span>c. Lower lumbar splanchnic</span><span>d. Pelvic splanchnic</span></span></li>
+      <li>On a cadaver with small intestine swept rightward, which landmark distinguishes the IMA from the superior rectal artery? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answer key</h3>
+    <p><b>1. 1) b; 2) c</b> — Superior hypogastric plexus sits at the aortic bifurcation and receives the lower 2 lumbar splanchnic nerves; intermesenteric lies higher between SMA and IMA (s29, s45).</p>
+    <p><b>2. Crossing left common iliac artery</b> — IMA changes name to superior rectal artery once it crosses the left common iliac artery into the pelvis (s12, s42–44).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mesenteric Arteries &amp; Abdominal ANS · <b>Summary 1 of 2</b></span><span>Slides 2–17, 36–44 · p. 16</span></div>
+  <h1>Summary 1: Mesenteric Arteries &amp; Colonic Collaterals</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Three Gut Territories <small>s2–4, s12</small></h2>
+      <ul>
+        <li>Foregut (<span class="k">celiac artery</span>): lower esophagus → middle of 2nd part of duodenum.</li>
+        <li>Midgut (SMA, <span class="k">lower 1/3 of L1</span>): middle of 2nd part of duodenum → proximal 2/3 transverse colon; runs behind neck of pancreas and anterior to <span class="k">3rd part of duodenum</span>.</li>
+        <li>Hindgut (IMA, <span class="k">4 cm above bifurcation</span>): distal 1/3 transverse colon → upper half of rectum; crosses left common iliac a. → superior rectal a.</li>
+      </ul>
+      <h2>High-Yield Arterial Branches <small>s5–7, s13</small></h2>
+      <ul>
+        <li>SMA 5 branches: <span class="k">inferior pancreaticoduodenal</span>, middle colic, <span class="k">right colic</span> (ascending colon), ileocolic (cecum + <span class="k">appendicular artery</span> posterior to terminal ileum), intestinal (12–15 jejunal/ileal).</li>
+        <li>IMA 3 branches: left colic (descending colon + splenic flexure), 2–3 sigmoid, superior rectal (superior hemorrhoidal).</li>
+        <li>Thai variants: aberrant CHA (<span class="k">Type III</span>) or replaced right hepatic artery (<span class="k">Type V</span>) may arise from SMA (s36–37).</li>
+      </ul>
+      <h2>Jejunum vs Ileum &amp; Embolic Ischemia <small>s8–9, s11</small></h2>
+      <ul>
+        <li>Jejunum: <span class="k">fewer arcades</span>, <span class="k">longer vasa recta</span>, thicker walls, less mesenteric fat<br>* whereas ileum has more arcades, shorter vasa recta, thinner walls, more fat.</li>
+        <li>Vasa recta embolus → ischemia → severe <span class="k">necrosis</span> → <span class="k">paralytic ileus</span> (colicky pain, distension, vomiting, fever, dehydration).</li>
+      </ul>
+      <h2>Colonic Collaterals &amp; Weak Points <small>s14, s16–17</small></h2>
+      <ul>
+        <li>Marginal artery runs from ileocecal junction to sigmoid–superior rectal anastomosis.</li>
+        <li>Three weak points: ileocolic region; <span class="k">Griffiths' point</span> (splenic flexure: middle colic ↔ left colic); <span class="k">Sudeck's critical point</span> (rectosigmoid junction: last sigmoid ↔ superior rectal).</li>
+        <li><span class="k">Arc of Riolan</span>: inconstant central bypass linking proximal SMA/middle colic with IMA/left colic.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Review questions</h3>
+    <ol class="qs">
+      <li><b>Quiz:</b> Match each surgical site to the single specific artery ligated: (a) ascending colon, (b) descending colon, (c) ruptured appendix. <span class="src">Check</span></li>
+      <li><b>Think:</b> A hypotensive patient develops ischemic colitis at the splenic flexure and rectosigmoid junction. Name the two eponymous critical points and the vessels meeting at each. <span class="src">Check</span></li>
+      <li><b>Think:</b> Why does compressing the 3rd part of duodenum implicate the SMA, and how can you distinguish jejunum from ileum intraoperatively without tracing from the ligament of Treitz? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answer key</h3>
+    <p><b>1.</b> (a) Right colic a. (s5–6); (b) Left colic a. (s12–13); (c) Ileocolic a. via appendicular a. (s7).</p>
+    <p><b>2.</b> Griffiths' point (splenic flexure: middle colic + left colic) and Sudeck's point (rectosigmoid junction: last sigmoid + superior rectal) (s16).</p>
+    <p><b>3.</b> SMA crosses anterior to 3rd part of duodenum (s4); jejunum has thicker walls, less mesenteric fat, fewer arcades, and longer vasa recta than ileum (s8–9).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mesenteric Arteries &amp; Abdominal ANS · <b>Summary 2 of 2</b></span><span>Slides 19–35, 45 · p. 17</span></div>
+  <h1>Summary 2: Autonomic Nervous System of the Abdomen</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Sympathetic Splanchnic Ladder <small>s19–20, s22–23</small></h2>
+      <ul>
+        <li>Origin: lateral horn <span class="k">T1–L3</span> (per s19); splanchnic preganglionic fibers bypass paravertebral ganglia to synapse in <span class="k">prevertebral ganglia</span>; visceral afferent cell bodies sit in <span class="k">dorsal root ganglion</span>.</li>
+        <li>Greater thoracic (<span class="k">T5–T9/10</span>) → celiac ganglion; Lesser thoracic (<span class="k">T10–T11</span>) → aorticorenal ganglion; Least thoracic (<span class="k">T12</span>) → renal plexus.</li>
+        <li><span class="k">Upper 2 lumbar</span> splanchnic → intermesenteric plexus (and inferior mesenteric plexus); <span class="k">Lower 2 lumbar</span> splanchnic → superior hypogastric plexus.</li>
+      </ul>
+      <h2>Parasympathetic Split: Midgut vs Hindgut <small>s21, s24–25</small></h2>
+      <ul>
+        <li><span class="k">Posterior vagal trunk</span> (right vagus, CN X) → celiac ganglion &amp; superior mesenteric plexus (foregut + midgut through proximal 2/3 transverse colon).</li>
+        <li><span class="k">Pelvic splanchnic nerves</span> (Nervi Erigentes, <span class="k">S2–S4</span>) → inferior hypogastric plexus → distal colon (hindgut) and pelvic viscera.</li>
+      </ul>
+      <h2>Four Plexuses &amp; Distal Colon Entry <small>s26–32, s35</small></h2>
+      <ul>
+        <li>Celiac (celiac root; 2 cm ganglia) · Intermesenteric (between SMA &amp; IMA) · Superior hypogastric (<span class="k">aortic bifurcation</span> → 2 hypogastric nerves; blocked for chronic pelvic pain) · Inferior hypogastric (lateral to rectum; hypogastric + pelvic splanchnic).</li>
+        <li>Distal colon: sympathetic follows IMA branches<br>* whereas pelvic splanchnic travels separately to meet them at the <span class="k">vasa recta</span> → submucosal (Meissner's) and myenteric (Auerbach's) plexuses.</li>
+      </ul>
+      <h2>Functional Effects on GI Tract <small>s34</small></h2>
+      <ul>
+        <li>Sympathetic: ↓ &#123;peristalsis&#125;, constricts GI vessels, <span class="k">constricts internal anal sphincter</span> (continence)<br>* whereas parasympathetic: ↑ &#123;peristalsis&#125; &amp; secretions, <span class="k">relaxes internal anal sphincter</span> (&#123;defecation&#125;).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Review questions</h3>
+    <ol class="qs">
+      <li><b>Quiz:</b> Name the sympathetic root and parasympathetic root forming the (a) celiac plexus and (b) inferior hypogastric plexus. <span class="src">Check</span></li>
+      <li><b>Think:</b> A surgical lesion injures the lower 2 lumbar splanchnic nerves at the aortic bifurcation. Which plexus loses input, and does parasympathetic supply to the sigmoid colon remain intact? <span class="src">Check</span></li>
+      <li><b>Think:</b> Why does strong sympathetic surge during stress promote fecal continence while reducing intestinal blood flow? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answer key</h3>
+    <p><b>1.</b> (a) Greater thoracic splanchnic + celiac branch of posterior vagal trunk (s27); (b) Hypogastric nerve + pelvic splanchnic nerve (s30).</p>
+    <p><b>2.</b> Superior hypogastric plexus loses sympathetic input (s29); sigmoid parasympathetic remains intact via separate S2–S4 pelvic splanchnic entry at vasa recta (s25, s32).</p>
+    <p><b>3.</b> Sympathetic stimulation constricts GI blood vessels (shunting blood to skeletal muscle), inhibits peristalsis, and constricts the internal anal sphincter (s34).</p>
+  </div></div>
+</section>
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Radiologic anatomy of the GI tract and hepatobiliary system · lecture handout</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.legend { margin-top: auto; font-size: .84em; color: var(--muted); border-top: .8pt solid var(--rule); padding-top: 1.5mm }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm; color: var(--ink) }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+</style>
+</head>
+<body data-subject="gi">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>3000268 Alimentary System I · GI Block</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Radiologic anatomy of the GI tract and hepatobiliary system</h1>
+  <p class="meta">Tanat Tabtieang, MD, Dip Thai Board (Diagnostic Radiology), MSc (HPE) · Department of Anatomy, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 08.1 Radiologic Anatomy of GI tract.pdf (76 pages; the slides print no numbers, so PDF page numbers are used)</p>
+  <p class="meta">19 topics · 25 past-paper items from AC68–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/gi-1-handouts/08-1-radiologic-anatomy-of-gi-tract-handout.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h1m1 0h1m2 0h1m2 0h6m1 0h1m1 0h1m3 0h4m1 0h7m-41 1h1m5 0h1m1 0h3m1 0h5m1 0h1m4 0h3m2 0h2m2 0h1m1 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m8 0h1m1 0h1m1 0h1m3 0h2m3 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h6m1 0h1m5 0h1m4 0h1m1 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m6 0h2m4 0h1m2 0h1m2 0h4m1 0h2m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m4 0h1m2 0h2m3 0h1m6 0h1m2 0h1m1 0h2m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h5m1 0h4m1 0h2m2 0h1m2 0h5m-31 1h1m1 0h2m1 0h3m2 0h3m2 0h1m1 0h3m1 0h2m1 0h1m1 0h5m3 0h1m2 0h1m1 0h2m-41 1h3m1 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m4 0h9m1 0h3m-39 1h1m3 0h3m1 0h3m2 0h3m2 0h1m2 0h2m3 0h2m3 0h2m3 0h2m-32 1h2m1 0h1m2 0h2m2 0h3m1 0h1m2 0h2m5 0h2m2 0h1m3 0h1m-40 1h1m1 0h4m1 0h7m2 0h1m2 0h1m2 0h5m1 0h1m1 0h1m5 0h4m-41 1h1m1 0h3m6 0h1m1 0h1m2 0h2m2 0h2m1 0h3m3 0h1m1 0h1m1 0h2m5 0h1m-37 1h1m1 0h5m3 0h1m1 0h2m1 0h2m1 0h2m1 0h2m1 0h1m2 0h1m2 0h3m2 0h2m-41 1h3m1 0h2m1 0h5m3 0h1m5 0h3m2 0h2m3 0h2m1 0h4m2 0h1m-40 1h3m2 0h5m1 0h2m1 0h2m1 0h1m1 0h2m3 0h1m2 0h1m1 0h3m3 0h1m2 0h2m-39 1h1m1 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h6m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m-39 1h1m3 0h1m1 0h4m2 0h1m1 0h1m3 0h1m3 0h1m4 0h2m3 0h3m1 0h1m-37 1h1m1 0h1m5 0h3m1 0h2m1 0h1m1 0h5m1 0h2m3 0h2m2 0h2m1 0h1m1 0h2m1 0h1m-41 1h1m2 0h1m1 0h4m1 0h1m8 0h2m2 0h3m1 0h5m2 0h1m1 0h4m-39 1h1m1 0h3m1 0h1m5 0h1m1 0h1m3 0h2m2 0h4m1 0h1m1 0h2m1 0h4m2 0h2m-39 1h1m1 0h3m2 0h5m3 0h2m2 0h5m3 0h1m5 0h1m1 0h3m-38 1h1m1 0h1m2 0h1m3 0h1m6 0h3m1 0h4m4 0h2m1 0h1m1 0h1m4 0h1m-38 1h1m2 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h8m3 0h1m4 0h1m1 0h1m-41 1h1m2 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h4m1 0h2m1 0h1m2 0h2m1 0h1m-41 1h4m1 0h6m3 0h3m1 0h3m3 0h3m1 0h1m2 0h7m1 0h2m-41 1h1m4 0h1m3 0h1m1 0h1m3 0h2m1 0h1m2 0h3m3 0h1m3 0h2m2 0h3m-36 1h1m1 0h1m1 0h2m2 0h1m3 0h3m1 0h4m1 0h3m4 0h4m1 0h3m1 0h2m-37 1h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h3m4 0h1m1 0h1m4 0h1m1 0h1m2 0h1m-39 1h1m1 0h2m2 0h2m4 0h1m1 0h3m2 0h1m1 0h2m2 0h3m5 0h3m1 0h2m-37 1h1m5 0h1m1 0h5m2 0h1m1 0h1m2 0h2m4 0h2m4 0h1m1 0h1m1 0h2m-39 1h1m3 0h3m1 0h2m2 0h1m1 0h1m1 0h1m2 0h2m4 0h13m-31 1h1m1 0h1m1 0h2m3 0h9m2 0h3m1 0h1m3 0h5m-41 1h7m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h5m1 0h1m1 0h2m-38 1h1m5 0h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h2m2 0h2m2 0h1m2 0h1m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m6 0h2m6 0h1m2 0h1m1 0h1m2 0h1m2 0h5m1 0h2m-40 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h3m2 0h2m1 0h1m3 0h3m2 0h2m3 0h2m1 0h1m-40 1h1m1 0h3m1 0h1m1 0h2m1 0h3m2 0h1m1 0h4m2 0h2m2 0h3m1 0h1m2 0h1m1 0h4m-41 1h1m5 0h1m10 0h2m2 0h4m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m-40 1h7m1 0h1m1 0h1m2 0h5m2 0h6m1 0h2m1 0h1m1 0h2m5 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1XiE_8BaZB8J7R1h4j9fPtBGT4YKh0kFP"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h4m4 0h1m1 0h2m2 0h1m3 0h1m3 0h7m-37 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h6m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h5m1 0h3m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h3m1 0h4m3 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m2 0h1m2 0h1m3 0h1m3 0h3m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m1 0h3m3 0h3m3 0h1m2 0h2m-29 1h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m-37 1h1m1 0h1m2 0h1m5 0h3m2 0h1m1 0h1m3 0h1m1 0h4m1 0h2m3 0h3m-37 1h2m1 0h4m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m1 0h2m1 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m1 0h2m9 0h2m4 0h2m-34 1h1m2 0h4m1 0h3m1 0h2m2 0h1m2 0h2m3 0h1m3 0h1m1 0h2m1 0h2m1 0h1m-37 1h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h4m1 0h2m1 0h3m2 0h5m1 0h1m1 0h2m-31 1h3m2 0h2m2 0h2m2 0h5m1 0h4m1 0h1m2 0h4m-37 1h2m2 0h1m4 0h1m1 0h4m2 0h1m1 0h2m2 0h2m2 0h7m1 0h2m-37 1h2m1 0h1m2 0h4m7 0h1m1 0h2m7 0h1m1 0h3m-33 1h1m2 0h3m1 0h2m2 0h2m1 0h1m5 0h1m3 0h1m1 0h4m1 0h1m3 0h2m-37 1h2m2 0h3m8 0h1m1 0h1m2 0h1m1 0h3m2 0h7m2 0h1m-37 1h1m2 0h2m4 0h1m1 0h4m3 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-34 1h2m4 0h1m3 0h1m4 0h1m4 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m4 0h2m3 0h1m1 0h1m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m4 0h1m-35 1h3m1 0h7m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m1 0h1m1 0h2m3 0h2m7 0h3m1 0h2m4 0h1m1 0h4m1 0h1m-35 1h7m1 0h3m3 0h4m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-34 1h1m3 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-37 1h2m1 0h1m2 0h2m5 0h1m2 0h1m1 0h8m1 0h3m1 0h1m2 0h1m1 0h1m-33 1h2m3 0h2m4 0h2m5 0h1m1 0h1m4 0h1m3 0h1m-34 1h7m1 0h1m2 0h1m2 0h1m4 0h2m2 0h2m3 0h5m1 0h2m-28 1h2m1 0h2m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m-33 1h7m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m6 0h1m1 0h3m2 0h1m2 0h2m2 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h2m4 0h1m1 0h3m3 0h1m1 0h6m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h3m8 0h1m1 0h1m3 0h2m2 0h1m1 0h1m-35 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h3m2 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m4 0h2m1 0h1m3 0h1m4 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h9m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1"/></svg><span>All GI I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about"><b>How to use this handout:</b> Built for GoodNotes during first-contact lectures. Every page shows the lecturer's own slides whole at the top as your primary source, paired with concise tape-ready bullets, optional AI diagrams, a 5 mm dotted notes margin, tagged past-paper questions, an upside-down answer key, and matching medical drama episodes.</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Plain abdominal radiography: role and normal film</td><td>5–8</td><td>2</td></tr>
+    <tr><td>2</td><td>Acute abdomen series and small bowel obstruction</td><td>9–11</td><td>3</td></tr>
+    <tr><td>3</td><td>Free air, ascites and calcification</td><td>12–13</td><td>4</td></tr>
+    <tr><td>4</td><td>Barium studies and pharyngography</td><td>15–18</td><td>5</td></tr>
+    <tr><td>5</td><td>Barium swallow and the upper GI study</td><td>19–22</td><td>6</td></tr>
+    <tr><td>6</td><td>Duodenum on contrast, small bowel follow-through and barium enema</td><td>23–26</td><td>7</td></tr>
+    <tr><td>7</td><td>Barium enema film, sialography and ERCP</td><td>27–30</td><td>8</td></tr>
+    <tr><td>8</td><td>ERCP and T-tube cholangiograms</td><td>31–32</td><td>9</td></tr>
+    <tr><td>9</td><td>Ultrasound: strengths, echogenicity and upper abdomen</td><td>34–37</td><td>10</td></tr>
+    <tr><td>10</td><td>Ultrasound: liver, vessels and pancreas</td><td>38–41</td><td>11</td></tr>
+    <tr><td>11</td><td>Ultrasound: bile duct, gallbladder, hepatorenal recess and spleen</td><td>42–45</td><td>12</td></tr>
+    <tr><td>12</td><td>Abnormal ultrasound</td><td>46–47</td><td>13</td></tr>
+    <tr><td>13</td><td>CT: strengths, phases and upper slices</td><td>49–52</td><td>14</td></tr>
+    <tr><td>14</td><td>CT: pancreas down to the pelvis</td><td>53–56</td><td>15</td></tr>
+    <tr><td>15</td><td>CT: coronal reformats</td><td>57–59</td><td>16</td></tr>
+    <tr><td>16</td><td>MRI: strengths, sequences and phases</td><td>61–64</td><td>17</td></tr>
+    <tr><td>17</td><td>MRI: upper abdominal levels</td><td>65–68</td><td>18</td></tr>
+    <tr><td>18</td><td>MRI: lower level and MRCP</td><td>69–70</td><td>19</td></tr>
+    <tr><td>19</td><td>Angiography of the abdomen</td><td>72–74</td><td>20</td></tr>
+    <tr><td></td><td>Summary 1: plain films and contrast studies</td><td>5–32</td><td>21</td></tr>
+    <tr><td></td><td>Summary 2: ultrasound, CT, MRI and angiography</td><td>34–74</td><td>22</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 1 of 19</span><span><b>Pages 5–8</b> · p. 2</span></div>
+  <h1>Plain abdominal radiography: role and normal film</h1>
+  <div class="slides">
+    <figure class="slide" data-page="5"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Why it survives <small>p. 5–6</small></h2>
+      <ul>
+        <li>Less sensitive than ultrasound or CT, but kept for its <span class="k">low cost</span> and wide availability.</li>
+        <li>Used as preliminary imaging before a complex study, or alone to evaluate the abdomen.</li>
+        <li>Needs no preparation and gives relatively low radiation; it is only <span class="k">two-dimensional</span>.</li>
+      </ul>
+      <h2>Five densities <small>p. 7</small></h2>
+      <ul>
+        <li>From dark to bright: <span class="k">air</span>, fat, soft tissue, bone, metal.</li>
+      </ul>
+      <h2>Supine film <small>p. 8</small></h2>
+      <ul>
+        <li>Liver, stomach, duodenal bulb, ascending, transverse, descending and sigmoid colon, hepatic and splenic flexures, rectum.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Rank the five radiographic densities from darkest to brightest. <span class="src">Check</span></li>
+      <li>Give two advantages and two limitations of the plain abdominal film. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Air, fat, soft tissue, bone, metal (p. 7).</p>
+    <p><b>2.</b> Cheap, widely available, no preparation, low radiation; low sensitivity, two-dimensional (p. 6).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 2 of 19</span><span><b>Pages 9–11</b> · p. 3</span></div>
+  <h1>Acute abdomen series and small bowel obstruction</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Three films <small>p. 9</small></h2>
+      <ul>
+        <li>Chest PA or AP and abdomen, both <span class="k">upright</span>, plus the abdomen supine.</li>
+      </ul>
+      <h2>Still useful for <small>p. 10</small></h2>
+      <ul>
+        <li>Bowel obstruction, ileus, <span class="k">pneumoperitoneum</span> (free air), a large amount of ascites, calcification.</li>
+      </ul>
+      <h2>Obstructed small bowel <small>p. 11</small></h2>
+      <ul>
+        <li>Loops dilated beyond <span class="k">2.5–3.0</span> cm.</li>
+        <li>Air–fluid levels at different heights in a <span class="k">stepladder</span> pattern.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is most likely to be seen on a radiograph? <span class="src">AC77 · AC79</span>
+        <div class="opts"><span>A. Small bowel obstruction</span><span>B. Cholecystitis</span><span>C. Acute pancreatitis</span><span>D. Gastroesophageal reflux disease (GERD)</span><span>E. Crohn’s disease</span></div></li>
+      <li>Plain radiograph acute abdomen series เจออะไรได้ <span class="gloss">(What can an acute abdomen series show?)</span> <span class="src">AC78</span>
+        <div class="opts"><span>A. Intraabdominal Air</span><span>B. Intestinal polyp</span><span>C. Acute gastroenteritis</span><span>D. Pneumomediastinum</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S2E5 “Carrots” (bowel obstruction): Wade is vomiting, which Shaun suggests is from bile and a partial bowel obstruction, and Wade gets an NG tube.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Dilated loops with a stepladder pattern show on plain film (p. 10–11). AC77 asked which disease the series helps: small bowel obstruction.</p>
+    <p><b>2. A</b> Free intraperitoneal air is one of the five things the series screens for (p. 10, 12).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 3 of 19</span><span><b>Pages 12–13</b> · p. 4</span></div>
+  <h1>Free air, ascites and calcification</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Signs of free air <small>p. 12</small></h2>
+      <ul>
+        <li>Air under the diaphragm (subphrenic space) on the <span class="k">upright</span> film.</li>
+        <li>On the supine film: <span class="k">Rigler</span>'s sign (double bowel wall), the falciform ligament sign and the ligamentum teres sign.</li>
+      </ul>
+      <h2>Other findings <small>p. 13</small></h2>
+      <ul>
+        <li>A large amount of ascites and abdominal calcifications.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name two signs of free air that can be seen on a supine abdominal film. <span class="src">Check</span></li>
+      <li>On which film is subdiaphragmatic free air best shown? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Rigler's (double bowel wall) sign, the falciform ligament sign, the ligamentum teres sign (p. 12).</p>
+    <p><b>2.</b> The upright film (p. 9, 12).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 4 of 19</span><span><b>Pages 15–18</b> · p. 5</span></div>
+  <h1>Barium studies and pharyngography</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Contrast radiography <small>p. 15</small></h2>
+      <ul>
+        <li>Barium <span class="k">sulphate</span> outlines the GI tract and shows its mucosal detail.</li>
+      </ul>
+      <h2>Pharyngography <small>p. 16–18</small></h2>
+      <ul>
+        <li>Indications: dysphagia, odynophagia and <span class="k">globus</span> (a lump in the throat).</li>
+        <li>Landmarks: uvula, base of tongue, <span class="k">vallecula</span>, epiglottis, piriform sinus, esophagus.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>If the radiologist wants to perform an upper GI study, which contrast should be used? <span class="src">AC77</span>
+        <div class="opts"><span>A. Iothalamate</span><span>B. Barium sulfate</span><span>C. Iopamidol</span><span>D. Datorem</span><span>E. Radioisotope of water</span></div></li>
+      <li>The patient is presented with dysphagia and has progressed from difficulty swallowing solid food to liquid food. Which of the following imaging and investigation should be performed? <span class="src">AC77</span>
+        <div class="opts"><span>A. Pharyngography</span><span>B. Sialography</span><span>C. Upper GI study</span><span>D. Upper GI endoscopy</span><span>E. Barium enema</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Barium sulphate is the GI contrast agent (p. 15).</p>
+    <p><b>2. A</b> Dysphagia is a pharyngography indication (p. 16). Peer key A; a barium swallow (p. 19) would also fit, but it is not offered.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 5 of 19</span><span><b>Pages 19–22</b> · p. 6</span></div>
+  <h1>Barium swallow and the upper GI study</h1>
+  <div class="slides">
+    <figure class="slide" data-page="19"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Esophagography <small>p. 19–20</small></h2>
+      <ul>
+        <li>Fluoroscopy of the esophageal mucosa and <span class="k">motility</span>.</li>
+        <li>For dysphagia, odynophagia, heartburn, substernal or midepigastric pain, obstruction, food lodging.</li>
+        <li>Shows the aortic and bronchial constrictions, the esophagogastric junction and the fundus.</li>
+      </ul>
+      <h2>Upper GI study <small>p. 21–22</small></h2>
+      <ul>
+        <li>Fluoroscopy of esophagus, stomach and duodenum.</li>
+        <li>For epigastric pain, dyspepsia, nausea or vomiting, <span class="k">hematemesis</span>, abdominal mass.</li>
+        <li>Shows fundus, body, antrum, pyloric canal, both curvatures and the <span class="k">duodenal cap</span> (first part).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 65 year-old male presents complaining of heartburn, belching, and epigastic pain. His symptoms are aggravated by drinking coffee and eating fatty foods. His heartburn improves when he takes calcium carbonate. Which of the following is the most appropriate imaging modality? <span class="src">AC76</span>
+        <div class="opts"><span>A. Upper GI study</span><span>B. Barium swallowing</span><span>C. Barium enema</span><span>D. Ultrasound</span><span>E. MRI</span></div></li>
+      <li>ใช้อะไรตรวจในกรณี dysphagia <span class="gloss">(What is used to investigate dysphagia?)</span> <span class="src">AC73</span>
+        <div class="opts"><span>A. Barium enema</span><span>B. ECPR</span><span>C. Esophagography</span><span>D. CT scan</span><span>E. Sialography</span></div></li>
+      <li>What is the most appropriate study for a 40-year-old man who presents with melena? <span class="src">AC71</span>
+        <div class="opts"><span>A. Sialography</span><span>B. Barium enema</span><span>C. Barium swallowing</span><span>D. Small bowel study</span><span>E. Upper gastrointestinal study</span></div></li>
+      <li>An elderly woman presents with dysphagia. She had vagotomy 20 years ago. Her physician ordered barium swallowing procedure. What is the reason behind this? <span class="src">AC81</span>
+        <div class="opts"><span>A. High visualization of soft tissue</span><span>B. Real time motility imaging</span><span>C. Alleviate symptoms of esophageal construction</span><span>D. No acoustic barrier which makes imaging clearer</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Epigastric pain and dyspepsia point to stomach and duodenum (p. 21).</p>
+    <p><b>2. C</b> Esophagography is the study for dysphagia (p. 19).</p>
+    <p><b>3. E</b> Melena suggests upper GI bleeding; the upper GI study covers esophagus to duodenum (p. 21).</p>
+    <p><b>4. B</b> Fluoroscopy shows esophageal motility in real time (p. 19). No official key.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 6 of 19</span><span><b>Pages 23–26</b> · p. 7</span></div>
+  <h1>Duodenum on contrast, small bowel follow-through and barium enema</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Duodenal loop <small>p. 23</small></h2>
+      <ul>
+        <li>Duodenal cap, pyloric orifice, antrum, the second to fourth parts, then jejunum.</li>
+      </ul>
+      <h2>Small bowel follow-through <small>p. 24–25</small></h2>
+      <ul>
+        <li>Serial films after oral barium until it reaches the <span class="k">cecum</span>.</li>
+        <li>For obstruction, inflammatory bowel disease, malabsorption, bleeding, tumours, unexplained pain, diarrhea, motility disorders, polyposis, fistula.</li>
+      </ul>
+      <h2>Barium enema <small>p. 26</small></h2>
+      <ul>
+        <li>Barium run into the <span class="k">rectum</span> to examine the colon under fluoroscopy.</li>
+        <li>For pain, obstruction, bleeding, infection, diarrhea, constipation, a mass, or a <span class="k">family history</span> of colon cancer or polyps.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ข้อใดเป็นวิธีการตรวจ large intestine <span class="gloss">(Which study examines the large intestine?)</span> <span class="src">AC68</span>
+        <div class="opts"><span>A. Barium enema</span><span>B. Pharyngography</span><span>C. Upper GI</span><span>D. Barium swallowing</span><span>E. Small bowel study</span></div></li>
+      <li>A 65-year-old man presented to the clinic with a change in bowel habits and recurrent episodes of bleeding per rectum for the past month. He has a history of family colorectal cancer. What is the most appropriate imaging modality to be performed in this patient? <span class="src">AC78</span>
+        <div class="opts"><span>A. Barium swallowing</span><span>B. Upper GI study</span><span>C. Double-contrast barium enema</span><span>D. Ultrasound of lower abdomen</span><span>E. Small bowel follow-through</span></div></li>
+      <li>A patient presents with abdominal distension and constipation. Her abdomen is tender and distended in the left lower quadrant. Abdominal plain film shows colonic distension without air. Which imaging modality should be used? <span class="src">AC80</span>
+        <div class="opts"><span>A. Ultrasound</span><span>B. Barium enema</span><span>C. Upper GI series</span><span>D. MRI</span><span>E. Barium swallowing</span></div></li>
+      <li>ถ้ากินแบเรียมแล้ว อวัยวะในข้อใดต่อไปนี้จะเห็นเป็นลักษณะขนนก <span class="gloss">(After swallowed barium, which organ looks feathery?)</span> <span class="src">AC71</span>
+        <div class="opts"><span>A. Stomach</span><span>B. duodenum</span><span>C. jejunum</span><span>D. colon</span><span>E. esophagus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The barium enema examines the colon (p. 26).</p>
+    <p><b>2. C</b> Rectal bleeding with a family history of colorectal cancer is a barium enema indication (p. 26).</p>
+    <p><b>3. B</b> It can localize a colonic obstruction (p. 26).</p>
+    <p><b>4. C</b> Jejunal folds give a feathery pattern (textbook; jejunum labelled on p. 25).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 7 of 19</span><span><b>Pages 27–30</b> · p. 8</span></div>
+  <h1>Barium enema film, sialography and ERCP</h1>
+  <div class="slides">
+    <figure class="slide" data-page="27"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Colon on enema <small>p. 27</small></h2>
+      <ul>
+        <li>Cecum, ascending colon, hepatic flexure, transverse colon, splenic flexure, descending and sigmoid colon, rectum.</li>
+        <li>Wall features: <span class="k">haustra</span> and taenia coli.</li>
+      </ul>
+      <h2>Sialography <small>p. 29</small></h2>
+      <ul>
+        <li>A small amount of contrast injected into a <span class="k">salivary gland</span> duct.</li>
+      </ul>
+      <h2>ERCP <small>p. 30</small></h2>
+      <ul>
+        <li>An endoscope reaches the duodenum and contrast is injected into the <span class="k">biliary</span> and pancreatic ducts.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What cannot be visualized with a barium enema? <span class="src">AC79</span>
+        <div class="opts"><span>A. Plica semilunaris</span><span>B. Haustra</span><span>C. Hepatic flexure</span><span>D. Omental appendices</span><span>E. Rectosigmoid junction</span></div></li>
+      <li>Which of following NOT for studying bile duct? <span class="src">AC68</span>
+        <div class="opts"><span>A. Sialography</span><span>B. Ultrasound</span><span>C. T tube cholangiography</span><span>D. MR cholangiopancreatography</span><span>E. Endoscopic retrograde cholangiopancreatography</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Omental appendices hang outside the wall, so luminal barium cannot outline them (p. 27). Peer key D, marked unsure.</p>
+    <p><b>2. A</b> Sialography images salivary glands (p. 29); the others show bile ducts (p. 30–32, 42, 70).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 8 of 19</span><span><b>Pages 31–32</b> · p. 9</span></div>
+  <h1>ERCP and T-tube cholangiograms</h1>
+  <div class="slides">
+    <figure class="slide" data-page="31"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>ERCP image <small>p. 31</small></h2>
+      <ul>
+        <li>Right and left hepatic ducts, common hepatic duct, cystic duct, gallbladder and CBD.</li>
+        <li>The main pancreatic duct and bile duct open at the <span class="k">ampulla of Vater</span> in the second part of the duodenum.</li>
+      </ul>
+      <h2>T-tube cholangiography <small>p. 32</small></h2>
+      <ul>
+        <li>Contrast goes in through a T-tube left in the <span class="k">common bile duct</span> (CBD) at surgery.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Where is the tube for a T-tube cholangiogram placed? <span class="src">Check</span></li>
+      <li>Where in the duodenum does an ERCP cannula enter the ducts? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> In the common bile duct, left there at surgery (p. 32).</p>
+    <p><b>2.</b> At the ampulla of Vater in the second part (p. 31).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 9 of 19</span><span><b>Pages 34–37</b> · p. 10</span></div>
+  <h1>Ultrasound: strengths, echogenicity and upper abdomen</h1>
+  <div class="slides">
+    <figure class="slide" data-page="34"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Strengths and limits <small>p. 34</small></h2>
+      <ul>
+        <li>Widely available, quick in skilled hands, portable, cheap, little preparation and no <span class="k">ionizing radiation</span>.</li>
+        <li>Operator dependent; limited by large body size and by <span class="k">acoustic barriers</span> such as gas and bone.</li>
+      </ul>
+      <h2>Echogenicity <small>p. 35</small></h2>
+      <ul>
+        <li>Fluid and vessels: <span class="k">anechoic</span>. Soft tissue: hypoechoic. Fat: hyperechoic.</li>
+        <li>Calcification and bone: hyperechoic with posterior shadow. Air: hyperechoic with <span class="k">dirty shadow</span>.</li>
+      </ul>
+      <h2>First planes <small>p. 36–37</small></h2>
+      <ul>
+        <li>Longitudinal: aorta with the celiac trunk and SMA; portal, splenic and superior mesenteric veins; EG junction, liver, pancreas.</li>
+        <li>Transverse: right, middle and left hepatic veins joining the IVC.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is the disadvantage of ultrasonography compared to other modalities? <span class="src">AC77 · AC79</span>
+        <div class="opts"><span>A. High radiation exposure</span><span>B. Acoustic barrier</span><span>C. Long operating time</span><span>D. Contraindicated in patients with cardiac pacemaker</span><span>E. Unable to discriminate soft tissue</span></div></li>
+      <li>Which gastrointestinal study have no ionizing radiation <span class="src">AC68 · AC73</span>
+        <div class="opts"><span>A. Ultrasound</span><span>B. Plain film of the abdomen</span><span>C. Water soluble contrast study</span><span>D. Barium Study</span><span>E. Computed tomography</span></div></li>
+      <li>ถ้าใช้การตรวจแบบ ultrasound ดู blood vessels จะพบว่ามี echogenicity แบบใด <span class="gloss">(On ultrasound, what is the echogenicity of blood vessels?)</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. Hyperechoic</span><span>B. Anechoic</span><span>C. Hypoechoic</span><span>D. Hyperechoic with dirty shadow</span><span>E. Hyperechoic with posterior shadowing</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Gas and bone block the beam (p. 34). AC79 asked the downside: bone and air interfere.</p>
+    <p><b>2. A</b> Ultrasound uses no ionizing radiation (p. 34).</p>
+    <p><b>3. B</b> Fluid and blood vessels are anechoic (p. 35).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 10 of 19</span><span><b>Pages 38–41</b> · p. 11</span></div>
+  <h1>Ultrasound: liver, vessels and pancreas</h1>
+  <div class="slides">
+    <figure class="slide" data-page="38"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Liver planes <small>p. 38–39</small></h2>
+      <ul>
+        <li>Right and left portal veins, the caudate lobe and the IVC.</li>
+        <li>The fissure for the <span class="k">ligamentum venosum</span> separates the caudate lobe from the left lobe; the aorta lies behind.</li>
+      </ul>
+      <h2>Vessels and pancreas <small>p. 40–41</small></h2>
+      <ul>
+        <li>The celiac trunk divides into splenic and hepatic arteries, with the portal vein beside them.</li>
+        <li>The <span class="k">splenic vein</span> runs behind the pancreatic body to the portal confluence; the SMA lies behind it.</li>
+        <li>The common bile duct runs in the pancreatic head, and the <span class="k">uncinate process</span> lies behind the confluence.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which fissure separates the caudate lobe from the left lobe on ultrasound? <span class="src">Check</span></li>
+      <li>Which vein marks the back of the pancreatic body on a transverse scan? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The fissure for the ligamentum venosum (p. 39).</p>
+    <p><b>2.</b> The splenic vein (p. 41).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 11 of 19</span><span><b>Pages 42–45</b> · p. 12</span></div>
+  <h1>Ultrasound: bile duct, gallbladder, hepatorenal recess and spleen</h1>
+  <div class="slides">
+    <figure class="slide" data-page="42"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Right upper quadrant <small>p. 42–43</small></h2>
+      <ul>
+        <li>Oblique scan: the common bile duct and hepatic artery lie in front of the <span class="k">portal vein</span>.</li>
+        <li>Gallbladder: fundus, body and neck beside the right lobe.</li>
+      </ul>
+      <h2>Flanks <small>p. 44–45</small></h2>
+      <ul>
+        <li>Right flank: the hepatorenal recess between liver and <span class="k">right kidney</span>.</li>
+        <li>Left <span class="k">intercostal</span> scan: the spleen.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Woman เป็น cholecystitis what is the most appropriate for examination? <span class="gloss">(A woman has cholecystitis. What is the most appropriate examination?)</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. CT scan</span><span>B. MRI</span><span>C. Ultrasound</span><span>D. X ray</span></div></li>
+      <li>What is typically anechoic in the hepatorenal recess on ultrasound? <span class="src">AC79</span>
+        <div class="opts"><span>A. Fluid</span><span>B. Air</span><span>C. Fat</span><span>D. Calcified structures</span><span>E. Solid tumors</span></div></li>
+      <li>Which structure can be used to confirm intra-abdominal bleeding, as blood collects in this structure the most when in supine position? <span class="src">AC81</span>
+        <div class="opts"><span>A. Hepatorenal recess</span><span>B. Rectovesicular pouch</span><span>C. Vesicouterine pouch</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Ultrasound shows the gallbladder directly without radiation (p. 34, 43).</p>
+    <p><b>2. A</b> Free fluid is anechoic (p. 35, 47).</p>
+    <p><b>3. A</b> The hepatorenal recess is the lowest space when supine (p. 44, 47). No official key.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 12 of 19</span><span><b>Pages 46–47</b> · p. 13</span></div>
+  <h1>Abnormal ultrasound</h1>
+  <div class="slides">
+    <figure class="slide" data-page="46"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Biliary <small>p. 46</small></h2>
+      <ul>
+        <li>Gallstone: a bright focus with posterior <span class="k">acoustic shadow</span>.</li>
+        <li>A stone in the common bile duct, which is <span class="k">dilated</span>.</li>
+      </ul>
+      <h2>Fluid and liver <small>p. 47</small></h2>
+      <ul>
+        <li>Free fluid in the hepatorenal recess shows as a dark band.</li>
+        <li>A fatty liver looks <span class="k">diffusely bright</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>An old women performs ultrasonography of gallbladder. An image reveals a single hyperechoic mass with uniformed posterior shadow. What is this mass <span class="src">AC78</span>
+        <div class="opts"><span>A. Stone</span><span>B. Air</span><span>C. Fat</span><span>D. Bone</span><span>E. Soft tissue</span></div></li>
+      <li>A patient presented to the ER with sudden-onset and very severe pain in the RUQ of the abdomen. Murphy’s sign is positive. An ultrasound of the right upper quadrant is performed to evaluate for biliary disease. Which of the following best describes the ultrasound appearance of the gallstones? <span class="src">AC80</span>
+        <div class="opts"><span>A. Anechoic</span><span>B. Hypoechoic</span><span>C. Hyperechoic</span><span>D. Echogenic with posterior acoustic shadow</span><span>E. Hyperechoic with posterior dirty shadow</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S7E5 “Who At Peace” (fatty liver): through the camera, Dr. Kaloo notices that Lucy's liver has diffuse yellow deposits and fibrosis, a sign of advanced fatty liver.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> A hyperechoic focus with a clean posterior shadow in the gallbladder is a stone (p. 35, 46).</p>
+    <p><b>2. D</b> Stones reflect strongly and cast a clean posterior shadow (p. 35, 46); a dirty shadow means gas.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 13 of 19</span><span><b>Pages 49–52</b> · p. 14</span></div>
+  <h1>CT: strengths, phases and upper slices</h1>
+  <div class="slides">
+    <figure class="slide" data-page="49"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+    <figure class="slide" data-page="50"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Strengths and limits <small>p. 49</small></h2>
+      <ul>
+        <li>Sees through superimposed structures, with better contrast and spatial resolution; <span class="k">multiplanar</span> and 3D reformats; fast and widely available.</li>
+        <li>Costly, <span class="k">high radiation</span>, and may need contrast for tissue, vascularity or vessels.</li>
+      </ul>
+      <h2>Phases <small>p. 50</small></h2>
+      <ul>
+        <li>Non-contrast, arterial, <span class="k">portovenous</span> and delayed.</li>
+      </ul>
+      <h2>Upper slices <small>p. 51–52</small></h2>
+      <ul>
+        <li>Three hepatic veins to the IVC; esophagus and EG junction; fundus, caudate lobe, spleen.</li>
+        <li>Portal vein, bile duct and hepatic artery proper at the porta; right adrenal gland; celiac trunk.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the significant advantage of CT compared to other imaging modality <span class="src">AC78</span>
+        <div class="opts"><span>A. Multiplanar</span><span>B. Portable</span><span>C. Low radiation</span><span>D. Can be used with contrast media</span><span>E. Low cost</span></div></li>
+      <li>Name the four phases of a multiphase CT. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> CT reformats in multiple planes and 3D (p. 49); it is not portable, cheap or low-dose.</p>
+    <p><b>2.</b> Non-contrast, arterial, portovenous, delayed (p. 50).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 14 of 19</span><span><b>Pages 53–56</b> · p. 15</span></div>
+  <h1>CT: pancreas down to the pelvis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="53"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+    <figure class="slide" data-page="55"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Pancreatic level <small>p. 53</small></h2>
+      <ul>
+        <li>Pylorus and first part of duodenum, gallbladder, head of pancreas, splenic vein to the <span class="k">portal venous confluence</span>, origin of the SMA, both kidneys.</li>
+      </ul>
+      <h2>Duodenal level <small>p. 54–55</small></h2>
+      <ul>
+        <li>The <span class="k">superior mesenteric vein</span> lies to the right of the SMA.</li>
+        <li>The <span class="k">third part</span> of the duodenum crosses between the SMA and the aorta; jejunum and mesentery lie in front.</li>
+      </ul>
+      <h2>Lower abdomen <small>p. 56</small></h2>
+      <ul>
+        <li>Cecum, appendix, ileum, ascending and descending colon; common iliac arteries and the IMA.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>On axial CT, which vessel lies to the right of the SMA? <span class="src">Check</span></li>
+      <li>Which part of the duodenum crosses between the SMA and the aorta? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The superior mesenteric vein (p. 54).</p>
+    <p><b>2.</b> The third part (p. 54–55).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 15 of 19</span><span><b>Pages 57–59</b> · p. 16</span></div>
+  <h1>CT: coronal reformats</h1>
+  <div class="slides">
+    <figure class="slide" data-page="57"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+    <figure class="slide" data-page="59"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Front to back <small>p. 57–59</small></h2>
+      <ul>
+        <li>Front: liver, gallbladder, first part of duodenum, head of pancreas, SMA, jejunum, ileum, <span class="k">mesentery</span>, bladder.</li>
+        <li>Middle: the <span class="k">duodenojejunal junction</span>, left renal vein, psoas major and iliacus.</li>
+        <li>Back: adrenal glands, kidneys, psoas major, <span class="k">thecal sac</span>, rectum.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name two structures seen on the most posterior coronal slice. <span class="src">Check</span></li>
+      <li>Which junction of the small bowel shows on the middle coronal slice? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Any two of: adrenal glands, kidneys, psoas major, thecal sac, rectum (p. 59).</p>
+    <p><b>2.</b> The duodenojejunal junction (p. 58).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 16 of 19</span><span><b>Pages 61–64</b> · p. 17</span></div>
+  <h1>MRI: strengths, sequences and phases</h1>
+  <div class="slides">
+    <figure class="slide" data-page="61"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure>
+    <figure class="slide" data-page="62"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure>
+    <figure class="slide" data-page="63"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/063.jpg" alt=""><figcaption>p. 63</figcaption></figure>
+    <figure class="slide" data-page="64"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/064.jpg" alt=""><figcaption>p. 64</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Strengths and limits <small>p. 61</small></h2>
+      <ul>
+        <li>Detects and characterizes liver lesions, with a <span class="k">hepatocyte-specific</span> contrast agent.</li>
+        <li>Shows major vessels without contrast; multiplanar; no ionizing radiation.</li>
+        <li>Costly; needs patient cooperation for long scans; contraindicated with a cardiac <span class="k">pacemaker</span>, ear implant or claustrophobia.</li>
+      </ul>
+      <h2>Sequences and phases <small>p. 62–64</small></h2>
+      <ul>
+        <li>Liver sequences: T1 in-phase, T1 <span class="k">opposed-phase</span>, T2 with fat suppression, heavy T2.</li>
+        <li>Phases: arterial, portovenous, venous and delayed.</li>
+        <li>Paired T2 and T1 slices show the hepatic veins, IVC, fundus and spleen.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 58-year-old man is found to have a 3-cm mas in the liver and is referred for further evaluation. His physician explains that the imaging procedure uses a hepatocyte-specific contrast agent that is taken up by functioning liver cells. Which of the following imaging procedure is it? <span class="src">AC81</span>
+        <div class="opts"><span>A. MRI with contrast</span><span>B. CT contrast</span><span>C. Ultrasound</span><span>D. Tc-99m sulfur colloid SPECT-CT scintify</span><span>E. PET/CT 18F-FDG</span></div></li>
+      <li>Name two contraindications to MRI. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> MRI uses a hepatocyte-specific contrast agent (p. 61). No official key.</p>
+    <p><b>2.</b> Any two of: cardiac pacemaker, ear implant, claustrophobia (p. 61).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 17 of 19</span><span><b>Pages 65–68</b> · p. 18</span></div>
+  <h1>MRI: upper abdominal levels</h1>
+  <div class="slides">
+    <figure class="slide" data-page="65"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/065.jpg" alt=""><figcaption>p. 65</figcaption></figure>
+    <figure class="slide" data-page="66"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/066.jpg" alt=""><figcaption>p. 66</figcaption></figure>
+    <figure class="slide" data-page="67"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/067.jpg" alt=""><figcaption>p. 67</figcaption></figure>
+    <figure class="slide" data-page="68"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/068.jpg" alt=""><figcaption>p. 68</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Level by level <small>p. 65–68</small></h2>
+      <ul>
+        <li>EG junction, caudate lobe, stomach, spleen.</li>
+        <li>Portal vein, transverse and descending colon.</li>
+        <li>Splenic vein behind the <span class="k">body of the pancreas</span>; left kidney.</li>
+        <li>The <span class="k">tail</span> of the pancreas reaches toward the spleen; hepatic flexure.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which part of the pancreas lies nearest the spleen? <span class="src">Check</span></li>
+      <li>Which vein runs behind the body of the pancreas on these slices? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The tail (p. 68).</p>
+    <p><b>2.</b> The splenic vein (p. 67).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 18 of 19</span><span><b>Pages 69–70</b> · p. 19</span></div>
+  <h1>MRI: lower level and MRCP</h1>
+  <div class="slides">
+    <figure class="slide" data-page="69"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/069.jpg" alt=""><figcaption>p. 69</figcaption></figure>
+    <figure class="slide" data-page="70"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/070.jpg" alt=""><figcaption>p. 70</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Lower level <small>p. 69</small></h2>
+      <ul>
+        <li>Gallbladder, right kidney, <span class="k">head of pancreas</span> and portal vein.</li>
+      </ul>
+      <h2>MRCP <small>p. 70</small></h2>
+      <ul>
+        <li>Magnetic resonance cholangiopancreatography shows the bile and pancreatic ducts without an <span class="k">endoscope</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>How does MRCP differ from ERCP in how the ducts are reached? <span class="src">Check</span></li>
+      <li>Which part of the pancreas shows on the lowest MRI level? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> ERCP passes an endoscope and injects contrast (p. 30); MRCP is an MRI study with no endoscope (p. 70).</p>
+    <p><b>2.</b> The head (p. 69).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Topic 19 of 19</span><span><b>Pages 72–74</b> · p. 20</span></div>
+  <h1>Angiography of the abdomen</h1>
+  <div class="slides">
+    <figure class="slide" data-page="72"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/072.jpg" alt=""><figcaption>p. 72</figcaption></figure>
+    <figure class="slide" data-page="73"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/073.jpg" alt=""><figcaption>p. 73</figcaption></figure>
+    <figure class="slide" data-page="74"><img src="08-1-radiologic-anatomy-of-gi-tract-slides/074.jpg" alt=""><figcaption>p. 74</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Celiac <small>p. 72</small></h2>
+      <ul>
+        <li>Celiac trunk → splenic and common hepatic arteries.</li>
+        <li>Common hepatic → <span class="k">gastroduodenal</span> (with right gastroepiploic and superior pancreaticoduodenal) and proper hepatic → right and left hepatic arteries.</li>
+      </ul>
+      <h2>Superior mesenteric <small>p. 73</small></h2>
+      <ul>
+        <li>Jejunal and ileal arteries, ileocolic, right colic and <span class="k">middle colic</span> arteries.</li>
+      </ul>
+      <h2>Inferior mesenteric <small>p. 74</small></h2>
+      <ul>
+        <li>Left colic, sigmoid and <span class="k">superior rectal</span> arteries.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 60-year-old woman presents to the emergency department with sudden-onset severe abdominal pain Physical examination shows a soft but diffusely tender abdomen. The attending physician suspects acute mesenteric ischemia. What is the most appropriate initial imaging modality to confirm the diagnosis? <span class="src">AC80</span>
+        <div class="opts"><span>A. Abdominal ultrasound</span><span>B. Non-contrast abdominal CT</span><span>C. Contrast-enhanced abdominal CT with angiography</span><span>D. Abdominal X-ray (supine and erect)</span><span>E. Upper GI barium study</span></div></li>
+      <li>Which artery ends as the superior rectal artery? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S8E3 “Take the Lead” (mesenteric ischemia): Alex's patient has mesenteric ischemia, poor blood flow to the intestines.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Contrast CT angiography shows where flow stops (p. 49–50, 72–74).</p>
+    <p><b>2.</b> The inferior mesenteric artery (p. 74).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Summary 1 of 2</span><span><b>Pages 5–32</b> · p. 21</span></div>
+  <h1>Summary 1: plain films and contrast studies</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Plain film <small>p. 5–13</small></h2>
+      <ul>
+        <li>Cheap and available; screens for obstruction, ileus, free air, ascites and calcification.</li>
+        <li>Small bowel obstruction: loops over 2.5–3.0 cm in a <span class="k">stepladder</span> pattern; free air under the diaphragm on the upright film.</li>
+      </ul>
+      <h2>Contrast studies <small>p. 15–32</small></h2>
+      <ul>
+        <li><span class="k">Barium sulphate</span> shows mucosal detail.</li>
+        <li>Pharyngography and esophagography for dysphagia; the upper GI study for epigastric pain and hematemesis.</li>
+        <li>Small bowel follow-through until barium reaches the cecum; the barium enema for the colon; ERCP and T-tube studies for the ducts.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which study suits rectal bleeding with a family history of colon cancer? <span class="src">Check</span></li>
+      <li>Think: Why is the upright chest film part of the acute abdomen series? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The (double-contrast) barium enema (p. 26).</p>
+    <p><b>2.</b> Free air rises under the diaphragm, where the upright film shows it (p. 9, 12).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Radiologic anatomy · Summary 2 of 2</span><span><b>Pages 34–74</b> · p. 22</span></div>
+  <h1>Summary 2: ultrasound, CT, MRI and angiography</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Ultrasound <small>p. 34–47</small></h2>
+      <ul>
+        <li>No radiation; blocked by gas and bone. Fluid is anechoic; a stone casts a clean <span class="k">posterior shadow</span>; air casts a dirty one.</li>
+        <li>The hepatorenal recess collects free fluid when supine.</li>
+      </ul>
+      <h2>CT and MRI <small>p. 49–70</small></h2>
+      <ul>
+        <li>CT: multiplanar, fast, but <span class="k">high radiation</span>; non-contrast, arterial, portovenous and delayed phases.</li>
+        <li>MRI: characterizes liver lesions; no radiation; not with a pacemaker.</li>
+      </ul>
+      <h2>Angiography <small>p. 72–74</small></h2>
+      <ul>
+        <li>Celiac: splenic and common hepatic; SMA: jejunal, ileal and colic branches; IMA: left colic, sigmoid, superior rectal.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: How do a gallstone and bowel gas differ on ultrasound? <span class="src">Check</span></li>
+      <li>Think: Why is ultrasound, not CT, the first test for a suspected gallstone? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> A stone casts a clean posterior shadow; gas casts a dirty shadow (p. 35).</p>
+    <p><b>2.</b> It shows stones well, without radiation, and is cheap and available (p. 34, 46).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

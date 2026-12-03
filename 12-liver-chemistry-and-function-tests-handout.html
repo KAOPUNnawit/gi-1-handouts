@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Liver Chemistry and Function Tests · lecture handout</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.legend { margin-top: auto; font-size: .84em; color: var(--muted); border-top: .8pt solid var(--rule); padding-top: 1.5mm }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+</style>
+</head>
+<body data-subject="gi">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<!-- PAGE 1: COVER -->
+<section class="page cover">
+  <div class="top">
+    <span>3000268 Alimentary System I · GI Block</span>
+    <span>Follow-along lecture handout</span>
+  </div>
+  <div class="masthead">
+  <div>
+  <h1>Liver Chemistry and Function Tests</h1>
+  <p class="meta">Chapter 73 · Daniel S. Pratt (Sleisenger &amp; Fordtran)</p>
+  <p class="meta">Source: <b>12 Liver Chemistry and Function Tests.pdf</b> (12 pages; printed pp. 1154–1163; references pp. 1163.e1–1163.e2 skipped)</p>
+  <p class="meta">9 topics · 28 past-paper items placed (AC68–AC81) · 2 summary pages · 1 AI-generated diagram</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/gi-1-handouts/12-liver-chemistry-and-function-tests-handout.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m4 0h2m1 0h2m2 0h1m2 0h2m3 0h1m2 0h2m1 0h1m1 0h7m-41 1h1m5 0h1m1 0h1m3 0h1m4 0h1m6 0h1m1 0h1m1 0h1m3 0h1m1 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h5m1 0h3m4 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m3 0h2m1 0h4m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m3 0h2m2 0h1m1 0h10m2 0h5m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m3 0h2m6 0h1m3 0h1m2 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m1 0h1m2 0h4m1 0h3m3 0h1m2 0h2m3 0h1m-33 1h1m5 0h1m1 0h1m2 0h2m1 0h1m1 0h2m7 0h2m2 0h1m1 0h1m1 0h2m2 0h3m-37 1h3m4 0h2m1 0h2m1 0h1m2 0h1m2 0h2m2 0h2m1 0h3m1 0h1m1 0h2m-35 1h5m4 0h2m13 0h3m1 0h1m1 0h1m1 0h3m2 0h1m-39 1h1m1 0h3m2 0h1m4 0h1m2 0h1m3 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h2m-41 1h1m2 0h1m1 0h4m2 0h4m1 0h1m2 0h1m2 0h1m1 0h1m2 0h2m5 0h2m3 0h2m-39 1h1m4 0h4m3 0h3m4 0h1m4 0h7m1 0h3m1 0h1m1 0h1m-41 1h2m1 0h4m4 0h1m1 0h1m1 0h2m3 0h2m1 0h6m3 0h2m1 0h1m1 0h1m-38 1h2m2 0h1m2 0h1m2 0h1m3 0h2m4 0h1m2 0h1m2 0h1m6 0h1m1 0h5m-40 1h2m1 0h5m1 0h5m2 0h2m2 0h1m1 0h2m1 0h2m2 0h1m2 0h2m1 0h1m2 0h2m-40 1h1m1 0h1m4 0h1m1 0h4m1 0h1m4 0h3m1 0h1m2 0h2m1 0h8m1 0h1m1 0h1m-40 1h2m1 0h1m1 0h3m1 0h1m3 0h1m2 0h3m3 0h1m1 0h4m2 0h3m1 0h4m1 0h1m-39 1h2m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m3 0h2m1 0h2m3 0h1m1 0h2m1 0h1m2 0h2m2 0h1m-41 1h1m2 0h1m1 0h2m2 0h2m1 0h2m2 0h1m1 0h5m4 0h1m1 0h1m3 0h1m4 0h1m1 0h1m-39 1h1m6 0h1m1 0h1m1 0h3m3 0h1m1 0h7m2 0h3m2 0h3m-38 1h1m3 0h3m2 0h1m2 0h1m2 0h1m4 0h1m1 0h1m2 0h3m2 0h1m1 0h2m1 0h3m-35 1h3m4 0h1m1 0h2m1 0h1m7 0h1m4 0h1m4 0h2m1 0h2m2 0h1m-40 1h1m1 0h6m1 0h1m1 0h1m1 0h1m9 0h1m2 0h1m3 0h2m1 0h2m1 0h1m-37 1h1m2 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h4m1 0h1m3 0h2m1 0h2m1 0h5m1 0h2m-41 1h1m4 0h2m3 0h1m1 0h2m1 0h1m1 0h2m1 0h3m3 0h2m2 0h1m1 0h1m2 0h2m-37 1h1m1 0h1m1 0h1m3 0h2m1 0h4m3 0h1m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1m-36 1h6m1 0h2m1 0h1m1 0h3m2 0h1m2 0h3m1 0h1m1 0h2m4 0h2m-39 1h1m1 0h1m1 0h2m4 0h1m2 0h2m1 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h3m1 0h5m1 0h1m-41 1h2m1 0h2m1 0h4m3 0h3m2 0h1m1 0h1m2 0h1m1 0h1m1 0h5m1 0h1m6 0h1m-41 1h1m1 0h1m1 0h1m3 0h1m2 0h4m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h1m-40 1h1m1 0h1m1 0h1m1 0h2m1 0h6m1 0h2m1 0h1m2 0h1m1 0h4m1 0h1m1 0h6m1 0h1m1 0h1m-33 1h1m1 0h2m1 0h1m3 0h1m1 0h2m1 0h2m1 0h3m1 0h4m3 0h3m-39 1h7m2 0h3m4 0h2m3 0h1m2 0h4m2 0h3m1 0h1m1 0h2m1 0h1m-40 1h1m5 0h1m2 0h1m2 0h1m1 0h1m1 0h5m1 0h2m1 0h1m1 0h2m1 0h3m3 0h2m2 0h1m-41 1h1m1 0h3m1 0h1m3 0h3m1 0h1m1 0h2m2 0h3m1 0h2m2 0h1m2 0h7m1 0h2m-41 1h1m1 0h3m1 0h1m5 0h1m1 0h1m1 0h5m1 0h3m2 0h3m5 0h1m2 0h2m-40 1h1m1 0h3m1 0h1m4 0h1m5 0h2m3 0h1m4 0h1m1 0h1m1 0h1m1 0h4m-37 1h1m5 0h1m2 0h1m2 0h6m5 0h2m2 0h1m3 0h1m1 0h1m2 0h3m1 0h1m-41 1h7m1 0h1m1 0h3m1 0h2m2 0h2m2 0h1m2 0h2m1 0h2m5 0h2m1 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1XiE_8BaZB8J7R1h4j9fPtBGT4YKh0kFP"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h4m4 0h1m1 0h2m2 0h1m3 0h1m3 0h7m-37 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h6m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h5m1 0h3m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h3m1 0h4m3 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m2 0h1m2 0h1m3 0h1m3 0h3m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m1 0h3m3 0h3m3 0h1m2 0h2m-29 1h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m-37 1h1m1 0h1m2 0h1m5 0h3m2 0h1m1 0h1m3 0h1m1 0h4m1 0h2m3 0h3m-37 1h2m1 0h4m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m1 0h2m1 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m1 0h2m9 0h2m4 0h2m-34 1h1m2 0h4m1 0h3m1 0h2m2 0h1m2 0h2m3 0h1m3 0h1m1 0h2m1 0h2m1 0h1m-37 1h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h4m1 0h2m1 0h3m2 0h5m1 0h1m1 0h2m-31 1h3m2 0h2m2 0h2m2 0h5m1 0h4m1 0h1m2 0h4m-37 1h2m2 0h1m4 0h1m1 0h4m2 0h1m1 0h2m2 0h2m2 0h7m1 0h2m-37 1h2m1 0h1m2 0h4m7 0h1m1 0h2m7 0h1m1 0h3m-33 1h1m2 0h3m1 0h2m2 0h2m1 0h1m5 0h1m3 0h1m1 0h4m1 0h1m3 0h2m-37 1h2m2 0h3m8 0h1m1 0h1m2 0h1m1 0h3m2 0h7m2 0h1m-37 1h1m2 0h2m4 0h1m1 0h4m3 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-34 1h2m4 0h1m3 0h1m4 0h1m4 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h1m-36 1h3m4 0h2m3 0h1m1 0h1m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m4 0h1m-35 1h3m1 0h7m1 0h3m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m-37 1h1m1 0h1m1 0h2m3 0h2m7 0h3m1 0h2m4 0h1m1 0h4m1 0h1m-35 1h7m1 0h3m3 0h4m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-34 1h1m3 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m-37 1h2m1 0h1m2 0h2m5 0h1m2 0h1m1 0h8m1 0h3m1 0h1m2 0h1m1 0h1m-33 1h2m3 0h2m4 0h2m5 0h1m1 0h1m4 0h1m3 0h1m-34 1h7m1 0h1m2 0h1m2 0h1m4 0h2m2 0h2m3 0h5m1 0h2m-28 1h2m1 0h2m1 0h2m1 0h3m2 0h3m3 0h1m3 0h1m-33 1h7m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m6 0h1m1 0h3m2 0h1m2 0h2m2 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h2m4 0h1m1 0h3m3 0h1m1 0h6m2 0h1m-36 1h1m1 0h3m1 0h1m4 0h3m8 0h1m1 0h1m3 0h2m2 0h1m1 0h1m-35 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h3m2 0h1m1 0h1m2 0h1m2 0h3m2 0h1m-37 1h1m5 0h1m4 0h2m1 0h1m3 0h1m4 0h2m1 0h1m1 0h1m3 0h2m-34 1h7m1 0h9m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1"/></svg><span>All GI I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about"><b>How to use this handout:</b> Built for GoodNotes during first-contact lectures. Every page shows the lecturer's own slides whole at the top as your primary source, paired with concise tape-ready bullets, optional AI diagrams, a 5 mm dotted notes margin, tagged past-paper questions, an upside-down answer key, and matching medical drama episodes.</p>
+  <table class="toc">
+    <thead>
+      <tr><th>#</th><th>Topic</th><th>Chapter pages</th><th>Handout</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Biochemical Test Battery &amp; Bilirubin Metabolism</td><td>1154</td><td>p. 2</td></tr>
+      <tr><td>2</td><td>Bilirubin Measurement &amp; Isolated Unconjugated Hyperbilirubinemia</td><td>1155</td><td>p. 3</td></tr>
+      <tr><td>3</td><td>Isolated Direct Hyperbilirubinemia &amp; Aminotransferase Biochemistry</td><td>1156</td><td>p. 4</td></tr>
+      <tr><td>4</td><td>Approach to Elevated Aminotransferases &amp; Alkaline Phosphatase Basics</td><td>1157</td><td>p. 5</td></tr>
+      <tr><td>5</td><td>ALP Variations, GGTP &amp; Enzyme Evaluation Algorithms</td><td>1158</td><td>p. 6</td></tr>
+      <tr><td>6</td><td>5′-Nucleotidase, Cholestatic Workup &amp; Serum Albumin</td><td>1159–1160</td><td>p. 7</td></tr>
+      <tr><td>7</td><td>Prothrombin Time (INR) &amp; Noninvasive Tests for Hepatic Fibrosis</td><td>1161</td><td>p. 8</td></tr>
+      <tr><td>8</td><td>Quantitative Liver Function Tests, Bile Acids &amp; DILI</td><td>1162</td><td>p. 9</td></tr>
+      <tr><td>9</td><td>Hy’s Law, Surgical Candidacy &amp; MELD / MELD-Na Allocation</td><td>1163</td><td>p. 10</td></tr>
+      <tr><td>S1</td><td>Summary: Bilirubin, Aminotransferases &amp; Cholestatic Panels</td><td>1154–1160</td><td>p. 11</td></tr>
+      <tr><td>S2</td><td>Summary: Synthetic Function, Fibrosis, DILI &amp; Prognostic Scores</td><td>1161–1163</td><td>p. 12</td></tr>
+    </tbody>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 2: TOPIC 1 -->
+<section class="page">
+  <div class="top">
+    <span>Liver Chemistry and Function Tests · Topic 1 of 9</span>
+    <span><b>Page 1154</b> · p. 2</span>
+  </div>
+  <h1>Biochemical Test Battery &amp; Bilirubin Metabolism</h1>
+  <div class="slides">
+    <figure class="slide" data-page="1"><img src="12-liver-chemistry-and-function-tests-slides/001.jpg" alt=""><figcaption>p. 1154</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>Bilirubin production, hepatocyte handling, and gut fate</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  H["Heme (RES)<br/>heme oxygenase &amp;<br/>biliverdin reductase"] -->|"binds albumin"| HEP["Hepatocyte<br/>OATP / GST / B-UGT"]
+  HEP -->|"MRP2 (ATP)"| BILE["Conjugated bilirubin<br/>in bile canaliculi"]
+  BILE -->|"gut beta-glucuronidase"| URO["Colorless<br/>urobilinogen"]
+  URO -->|"portal vein"| RE["Liver re-excretion<br/>&amp; urine fraction"]
+  URO -->|"oxidized"| UB["Orange urobilin<br/>(stool)"]
+  class BILE,URO dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Standard test battery <small>p. 1154</small></h2>
+      <ul>
+        <li><span class="k">Liver biochemical tests</span> is preferred over liver function tests because ⟨ALT⟩, ⟨AST⟩, and ⟨ALP⟩ measure injury rather than hepatic function.</li>
+        <li>Battery: total/direct bilirubin, serum protein, prothrombin time, ⟨ALT⟩, ⟨AST⟩, ⟨ALP⟩ (± ⟨GGTP⟩, ⟨5′NT⟩); single tests lack sensitivity and specificity.</li>
+      </ul>
+      <h2>Bilirubin synthesis, conjugation &amp; fate <small>p. 1154</small></h2>
+      <ul>
+        <li>Production (~<span class="k">4</span> mg/kg/day): ~80% senescent RBCs/marrow erythroid cells, ~20% myoglobin and cytochromes.</li>
+        <li>RES (spleen): microsomal ⟨heme oxygenase⟩ → biliverdin → cytosolic ⟨biliverdin reductase⟩ → lipid-soluble unconjugated bilirubin, carried noncovalently by <span class="k">albumin</span>.</li>
+        <li>Hepatocyte uptake (OATP) → cytosolic ⟨glutathione S-transferase⟩ → ER ⟨B-UGT⟩ {glucuronidation} → <span class="k">ATP-dependent MRP2</span> canalicular export (fails first → conjugated hyperbilirubinemia even in ALF).</li>
+        <li>Ileal/colonic bacterial ⟨β-glucuronidase⟩ → <span class="k">colorless urobilinogen</span> → stool (orange urobilin) or portal {enterohepatic circulation} (+ small urine fraction); <span class="k">bilirubinuria</span> always means conjugated hyperbilirubinemia.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>สารใดทำหน้าที่พา unconjugated bilirubin ไปยังตับ เพื่อเปลี่ยนให้อยู่ในรูปที่สามารถละลายน้ำได้ <span class="gloss">(What carries unconjugated bilirubin to liver?)</span> <span class="opts"><span>A. Albumin</span><span>B. Apoprotein</span><span>C. Hemopexin</span><span>D. Haptoglobin</span><span>E. UDP-glucuronic acid</span></span> <span class="src">AC70</span></li>
+      <li>Which substance is produced from conjugated bilirubin in gut? <span class="opts"><span>A. Colorless tetrapyrrole</span><span>B. Brown tetrapyrrole</span><span>C. Orange tetrapyrrole</span><span>D. Green tetrapyrrole</span><span>E. Yellow tetrapyrrole</span></span> <span class="src">AC76</span></li>
+      <li>Enterohepatic circulation refers to substance circulate from liver to bile, entering small intestine, absorbed by enterocyte back to liver. Which is absorbed back to liver? <span class="opts"><span>A. Urobilin</span><span>B. Stercobilin</span><span>C. Urobilinogen</span><span>D. Conjugated bilirubin</span><span>E. Unconjugated bilirubin</span></span> <span class="src">AC74</span></li>
+      <li>Urinalysis shows increased urobilinogen with negative bilirubin, RBC, and WBC. Urine SG 1.020. Most suspected cause? <span class="opts"><span>A. ↑ hepatic uptake</span><span>B. ↓ hepatic uptake</span><span>C. ↑ hemolysis</span><span>D. ↓ reductase activity</span><span>E. ↑ reductase activity</span></span> <span class="src">AC76 · AC77</span></li>
+    </ol>
+  </section>
+  <div class="foot">
+    <div class="key">
+      <h3>Answer key</h3>
+      <p><b>1. A</b> — Unconjugated bilirubin binds noncovalently to albumin in blood; UDP-glucuronic acid is the intrahepatic donor.</p>
+      <p><b>2. A</b> — Gut bacteria convert conjugated bilirubin to colorless urobilinogen (tetrapyrrole); orange urobilin forms by oxidation.</p>
+      <p><b>3. C</b> — Urobilinogen is passively absorbed into portal blood for hepatic re-excretion; conjugated bilirubin is hydrolyzed first.</p>
+      <p><b>4. B (or C)</b> — Recall note: AC77 key is B (↓ hepatic reuptake; AC76 keyed acute hepatocellular injury), though hemolysis (C) also fits.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 3: TOPIC 2 -->
+<section class="page">
+  <div class="top">
+    <span>Liver Chemistry and Function Tests · Topic 2 of 9</span>
+    <span><b>Page 1155</b> · p. 3</span>
+  </div>
+  <h1>Bilirubin Measurement &amp; Isolated Unconjugated Hyperbilirubinemia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="12-liver-chemistry-and-function-tests-slides/002.jpg" alt=""><figcaption>p. 1155</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Diazo assay &amp; reference ranges <small>p. 1155</small></h2>
+      <ul>
+        <li>Modified <span class="k">van den Bergh</span> diazo assay: direct (conjugated) reacts in 30–60 s; total reacts in 30–60 min with alcohol/caffeine (\(\text{Indirect} = \text{Total} - \text{Direct}\)).</li>
+        <li>HPLC detects <span class="k">delta bilirubin</span> (covalently bound to albumin; t<sub>1/2</sub> <span class="k">14–21</span> days vs 4 h) → explains slow jaundice decline without bilirubinuria.</li>
+        <li>Normal total: 1.0–1.5 mg/dL (95% 0.2–0.9); direct ULN <span class="k">0.3</span> mg/dL; fractionation cannot separate hepatocellular from cholestatic jaundice; aids prognosis in alcoholic hepatitis, PBC, and MELD.</li>
+      </ul>
+      <h2>Isolated unconjugated hyperbilirubinemia <small>p. 1155</small></h2>
+      <ul>
+        <li>Conjunctival icterus appears at ≥<span class="k">3.0</span> mg/dL; tea-/cola-colored urine signals conjugated bilirubinuria.</li>
+        <li>Direct &lt;<span class="k">15%</span> (= virtually all indirect): check {hemolysis} (haptoglobin, LDH, smear), uptake-blocking drugs (rifampin, probenecid), then ⟨B-UGT⟩ defects.</li>
+        <li><span class="k">Gilbert syndrome</span> (6–12%; TATAA promoter → ~1/3 ⟨B-UGT⟩, benign) vs Crigler-Najjar II (&lt;10%) and I (<span class="k">complete absence</span> → <span class="k">kernicterus</span> risk).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 26-year-old man has scleral icterus and jaundice; peripheral blood smear shows Heinz bodies and bite cells. Most likely lab findings? <span class="opts"><span>A. Normal UCB, normal CB, normal urine Hb</span><span>B. ↑ UCB, ↑ CB, normal urine Hb</span><span>C. ↑ UCB, normal CB, normal urine Hb</span><span>D. ↑ UCB, normal CB, ↑ urine Hb</span><span>E. Normal UCB, ↑ CB, ↑ urine Hb</span></span> <span class="src">AC76</span></li>
+      <li>A 30-year-old Thai female with pallor and mild icteric sclerae for 1 month is diagnosed with hemolytic anemia. LFT ควรเป็นอย่างไร <span class="gloss">(Expected LFT?)</span> <span class="opts"><span>A. Indirect hyperbilirubinemia, normal ALP</span><span>B. Direct, ↑ ALP</span><span>C. Indirect, ↑ ALP</span><span>D. Direct, normal ALT</span><span>E. Indirect, ↑ ALT</span></span> <span class="src">AC68 · AC72 · AC74</span></li>
+      <li>Crigler-Najjar syndrome is a rare inherited disorder affecting bilirubin metabolism พบ unconjugated hyperbilirubinemia <span class="gloss">(unconjugated hyperbilirubinemia)</span>; defective enzyme? <span class="opts"><span>A. Delta aminolevulinic acid</span><span>B. Bilirubin reductase</span><span>C. Glucuronosyl synthase</span><span>D. Glucuronyl transferase</span><span>E. Heme oxidase</span></span> <span class="src">AC72 · AC73 · AC76 · AC79</span></li>
+      <li>High unconjugated bilirubin, normal conjugated bilirubin, complete blood count normal. Most likely diagnosis? <span class="opts"><span>A. ↓ clearance in CKD</span><span>B. Massive hemolysis in G6PD</span><span>C. Impaired hepatic enzymes in bile acid conjugation</span><span>D. Structural bile canaliculi defect</span><span>E. ↓ sinusoidal flow in CHF</span></span> <span class="src">AC78</span></li>
+    </ol>
+  </section>
+  <div class="foot">
+    <div class="key">
+      <h3>Answer key</h3>
+      <p><b>1. D</b> — Heinz bodies/bite cells indicate G6PD intravascular hemolysis → ↑ unconjugated bilirubin, normal conjugated bilirubin, and hemoglobinuria (C misses urine Hb).</p>
+      <p><b>2. A</b> — Hemolysis overproduces bilirubin → isolated indirect hyperbilirubinemia with normal ALP/ALT (also AC68 G6PD, AC74/AC80 β-thalassemia).</p>
+      <p><b>3. D</b> — Crigler-Najjar and Gilbert syndromes impair B-UGT (also tested in AC72/AC73 newborn kernicterus and AC79 isolated bilirubinemia).</p>
+      <p><b>4. C</b> — Normal CBC excludes hemolysis (B). Recall note: option C says “bile acid conjugation,” a student typo for bilirubin conjugation (B-UGT).</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 4: TOPIC 3 -->
+<section class="page">
+  <div class="top">
+    <span>Liver Chemistry and Function Tests · Topic 3 of 9</span>
+    <span><b>Page 1156</b> · p. 4</span>
+  </div>
+  <h1>Isolated Direct Hyperbilirubinemia &amp; Aminotransferase Biochemistry</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="12-liver-chemistry-and-function-tests-slides/003.jpg" alt=""><figcaption>p. 1156</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Isolated conjugated hyperbilirubinemia <small>p. 1156</small></h2>
+      <ul>
+        <li>Direct &gt;15% (often &gt;50%) with normal enzymes: benign <span class="k">Dubin-Johnson syndrome</span> (MRP2 defect) or <span class="k">Rotor syndrome</span> (OATP1B1 and OATP1B3 deficiencies); other indirect causes include {ineffective erythropoiesis}, hematoma, and massive transfusion.</li>
+      </ul>
+      <h2>Aminotransferase properties &amp; ULN <small>p. 1156</small></h2>
+      <ul>
+        <li>⟨ALT⟩ (SGPT) and ⟨AST⟩ (SGOT) are the most sensitive markers of <span class="k">acute hepatocellular injury</span> (transfer α-amino groups of alanine/L-aspartate to α-ketoglutarate).</li>
+        <li>⟨AST⟩ is in cytosol and mitochondria (liver, heart, skeletal muscle, kidney, brain, pancreas, lung, WBCs, RBCs)<br>* whereas ⟨ALT⟩ is <span class="k">cytosolic</span> and liver-predominant (more liver-specific).</li>
+        <li>Elevation reflects leakage/damage (necrosis not required; degree ≠ extent); RES clears ⟨AST⟩ faster; ULN ≤<span class="k">30</span> U/L (men), ≤<span class="k">19</span> U/L (women); ↓ with age and CKD/hemodialysis (vitamin B<sub>6</sub>).</li>
+      </ul>
+      <h2>Marked elevations &amp; alcohol ratio <small>p. 1156</small></h2>
+      <ul>
+        <li>Levels &gt;<span class="k">1000</span> U/L: viral hepatitis (A–E), toxins/DILI, ischemic hepatitis (less often AIH, acute Budd-Chiari, Wilson ALF, acute biliary obstruction); ≤300 U/L is nonspecific.</li>
+        <li>⟨AST⟩/⟨ALT⟩ &gt;<span class="k">2</span> (&gt;3 highly suggestive) with ⟨AST⟩ &lt;300 U/L indicates alcohol-associated injury from <span class="k">pyridoxal 5′-phosphate</span> deficiency impairing ⟨ALT⟩ synthesis (ratio persists with acetaminophen injury).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient’s lab results show a high direct TB. Which process is impaired in this patient? <span class="opts"><span>A. Import of unconjugated bilirubin</span><span>B. UDP-glucuronyl transferase activity</span><span>C. Export of conjugated bilirubin</span><span>D. 7α-hydroxylase activity</span><span>E. CFTR chloride channels</span></span> <span class="src">AC80</span></li>
+      <li>ข้อใดถูกต้องเกี่ยวกับ AST และ ALT <span class="gloss">(Correct statement about AST and ALT?)</span> <span class="opts"><span>A. AST เกี่ยวข้องกับ pyruvate</span><span>B. ALT เกี่ยวข้องกับ oxaloacetate</span><span>C. ALT พบที่ mitochondria และ cytosol</span><span>D. AST จำเพาะต่อตับมากกว่า ALT</span><span>E. AST พบที่กล้ามเนื้อหัวใจ กล้ามเนื้อลาย ไต และเม็ดเลือดแดง</span></span> <span class="src">AC70</span></li>
+      <li>อะไรเป็น most sensitive marker for severe hepatocellular injury <span class="gloss">(Most sensitive marker for severe hepatocellular injury?)</span> <span class="opts"><span>A. GGT</span><span>B. ALT</span><span>C. AST</span><span>D. ALP</span><span>E. INR</span></span> <span class="src">AC72 · AC78</span></li>
+      <li>ชายอายุ 50 ปี ดื่มสุราเรื้อรัง 20 ปี AST 350, ALT 100 การที่ AST สูงกว่า ALT ทำให้ขาดสารใด <span class="gloss">(Chronic alcohol use, AST 350, ALT 100: which deficiency?)</span> <span class="opts"><span>A. Vit B1</span><span>B. B2</span><span>C. B6</span><span>D. B7</span><span>E. B12</span></span> <span class="src">AC68 · AC76</span></li>
+    </ol>
+  </section>
+  <div class="foot">
+    <div class="key">
+      <h3>Answer key</h3>
+      <p><b>1. C</b> — Direct hyperbilirubinemia reflects impaired canalicular export of conjugated bilirubin (MRP2); A and B cause indirect elevation.</p>
+      <p><b>2. E</b> — AST occurs in heart, skeletal muscle, kidney, and RBCs; ALT is cytosolic (not C), liver-specific (not D), and forms pyruvate.</p>
+      <p><b>3. B</b> — ALT is the most liver-specific aminotransferase (AC78 key B; AC72 tested alanine → pyruvate; AST also rises in muscle/heart).</p>
+      <p><b>4. C</b> — Pyridoxal 5′-phosphate (vitamin B6) deficiency impairs ALT synthesis more than AST (AC76 pairs AST &gt; ALT with ↑ GGT).</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 5: TOPIC 4 -->
+<section class="page">
+  <div class="top">
+    <span>Liver Chemistry and Function Tests · Topic 4 of 9</span>
+    <span><b>Page 1157</b> · p. 5</span>
+  </div>
+  <h1>Approach to Elevated Aminotransferases &amp; Alkaline Phosphatase Basics</h1>
+  <div class="slides">
+    <figure class="slide" data-page="4"><img src="12-liver-chemistry-and-function-tests-slides/004.jpg" alt=""><figcaption>p. 1157</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>AST/ALT ratio in muscle &amp; fibrotic liver disease <small>p. 1157</small></h2>
+      <ul>
+        <li>Acute muscle injury starts &gt;3:1 then rapidly drops toward 1:1 (shorter ⟨AST⟩ t<sub>1/2</sub>); chronic myopathy stays ~1:1.</li>
+        <li>Chronic viral hepatitis and fatty liver start &lt;1, shifting to &gt;<span class="k">1</span> as <span class="k">cirrhosis</span> develops (94–100% specific in HCV; ↓ sinusoidal ⟨AST⟩ uptake).</li>
+      </ul>
+      <h2>Asymptomatic mild elevation (≤5× ULN) <small>p. 1157</small></h2>
+      <ul>
+        <li>First <span class="k">repeat the test</span>, review drugs/OTC/CAM (NSAIDs, antibiotics, statins, antiepileptics, anti-TB), and exclude muscle disease (⟨creatine kinase⟩, ⟨aldolase⟩).</li>
+        <li>Screen chronic HBV/HCV, hemochromatosis, AIH, Wilson disease (age ≤<span class="k">40</span> yr or unexplained), and <span class="k">NAFLD</span> (most common USA cause; no specific lab test).</li>
+        <li>If unrevealing, test α<sub>1</sub>-antitrypsin, thyroid, and <span class="k">celiac disease</span> (3–4% of unexplained cases); biopsy depends on elevation degree.</li>
+      </ul>
+      <h2>Alkaline phosphatase fundamentals <small>p. 1157</small></h2>
+      <ul>
+        <li>Major adult isoenzymes: <span class="k">liver and bone</span> (also placenta, intestine, kidney); hepatic ⟨ALP⟩ sits on the <span class="k">canalicular membrane</span> (t<sub>1/2</sub> ~7 d) and rises via bile acid–<span class="k">induced synthesis</span> and leakage.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ER patient with cardiogenic shock and fatty liver has AST and ALT &gt;1000. Most likely cause of liver damage? <span class="opts"><span>A. Low blood flow</span><span>B. High blood pressure</span><span>C. ↑ ammonia</span><span>D. Hepatic ischemia due to shock</span><span>E. Alcohol</span></span> <span class="src">AC79 · AC81</span></li>
+      <li>Asymptomatic 26-year-old woman: TB 1.5, DB 0.4, AST 325, ALT 400, ALP 100 (same 2 yrs ago; no alcohol/herbs; husband HBV+). Most compatible diagnosis? <span class="opts"><span>A. Alcohol hepatitis</span><span>B. Acute viral hepatitis</span><span>C. Thalassemia hemolysis</span><span>D. Chronic hepatitis B infection</span></span> <span class="src">AC71</span></li>
+      <li>A 30-year-old woman presents with abnormal blood test (High ALT but normal GGT). Most likely diagnosis? <span class="opts"><span>A. Pregnancy</span><span>B. Acute hemolysis</span><span>C. Alcoholic drinking</span><span>D. Acute viral hepatitis</span><span>E. Acute bile duct obstruction</span></span> <span class="src">AC73</span></li>
+      <li>Abdominal pain, icteric sclera, TB 5, DB 3, AST 1000, ALT 1200, ALP 120 — which is least likely? <span class="opts"><span>A. Viral hepatitis</span><span>B. Bile duct cancer</span></span> <span class="src">AC74 · AC79 · AC80</span></li>
+    </ol>
+  </section>
+  <div class="foot">
+    <div class="key">
+      <h3>Answer key</h3>
+      <p><b>1. D</b> — AST/ALT &gt;1000 U/L in cardiogenic shock indicates ischemic hepatitis (AC81 keys impaired hepatic inflow; fatty liver causes mild &lt;5× rises).</p>
+      <p><b>2. D</b> — Persistent 2-year ALT &gt; AST with normal ALP and HBV contact fits chronic hepatitis B (not acute hepatitis or alcohol).</p>
+      <p><b>3. D</b> — Isolated high ALT with normal GGT indicates hepatocellular injury (acute viral hepatitis); alcohol (C) and biliary obstruction (E) raise GGT.</p>
+      <p><b>4. B</b> — AST/ALT &gt;1000 with normal ALP is hepatocellular; bile duct cancer is cholestatic (↑ ALP). AC79/AC80 link ↑ AST/ALT + TB to hepatocellular injury.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 6: TOPIC 5 -->
+<section class="page">
+  <div class="top">
+    <span>Liver Chemistry and Function Tests · Topic 5 of 9</span>
+    <span><b>Page 1158</b> · p. 6</span>
+  </div>
+  <h1>ALP Variations, GGTP &amp; Enzyme Evaluation Algorithms</h1>
+  <div class="slides">
+    <figure class="slide" data-page="5"><img src="12-liver-chemistry-and-function-tests-slides/005.jpg" alt=""><figcaption>p. 1158</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Physiologic ALP variations &amp; low ALP <small>p. 1158</small></h2>
+      <ul>
+        <li>Blood groups <span class="k">O and B</span> release intestinal ⟨ALP⟩ after a fatty meal → check ⟨ALP⟩ fasting (intestinal rise also occurs in benign familial elevation).</li>
+        <li>Adolescents have <span class="k">2×</span> adult ⟨ALP⟩ from bone growth; ⟨ALP⟩ rises after age 30, especially in women (65-year-old woman is 50% higher than 30-year-old).</li>
+        <li><span class="k">Low serum ALP</span> occurs in <span class="k">Wilson disease</span> with ALF and {hemolysis} (copper displaces the zinc cofactor).</li>
+      </ul>
+      <h2>GGTP properties &amp; clinical utility <small>p. 1158</small></h2>
+      <ul>
+        <li>Membrane enzyme in liver (hepatocytes and cholangiocytes), kidney, pancreas, spleen, heart, brain, and seminal vesicles; no sex difference and does not rise in <span class="k">pregnancy</span>.</li>
+        <li>High sensitivity for hepatobiliary disease but low specificity; primary use is confirming <span class="k">hepatic origin</span> of an isolated ⟨ALP⟩ elevation (normal in <span class="k">bone disease</span>).</li>
+        <li>Induced by antiepileptics (phenytoin, carbamazepine, valproate, barbiturates), ART (NNRTIs, abacavir), and <span class="k">alcohol</span> (sensitivity 52–94%, low specificity).</li>
+        <li>High negative predictive value (<span class="k">97.9%</span>) for ruling out CBD stones; isolated elevation links to mortality, metabolic syndrome, diabetes, CVD, and HCC risk.</li>
+      </ul>
+      <h2>Key thresholds in evaluation algorithms <small>p. 1158</small></h2>
+      <ul>
+        <li>Asymptomatic aminotransferase workup (Fig. 73.2): iron saturation &gt;<span class="k">45%</span> → ferritin/HFE testing; ↓ ceruloplasmin (age &lt;40) → slit-lamp &amp; 24-h urine copper; biopsy if unexplained &gt;2× ULN.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following statements is correct regarding liver function test? <span class="opts"><span>A. An elevated serum ALP level indicates an increase in enzymatic synthesis</span><span>B. An elevated serum AST level indicates an increase in enzymatic synthesis</span><span>C. An elevated serum ALT level indicates an increase in enzymatic synthesis</span><span>D. ALP has greater sensitivity than GGT in detecting hepatobiliary duct</span><span>E. AST has greater sensitivity than ALT in detecting hepatobiliary duct</span></span> <span class="src">AC74</span></li>
+      <li>A 15-year-old boy presents with isolated elevated ALP (alkaline phosphatase). What test should be done next? <span class="opts"><span>A. GGT</span><span>B. AST</span><span>C. ALT</span><span>D. Bilirubin level</span><span>E. INR</span></span> <span class="src">AC79</span></li>
+      <li>Liver function test shows increase ALP and normal GGT. What is the diagnosis? <span class="opts"><span>A. Hepatocellular injury</span><span>B. Intrahepatic cholestasis</span><span>C. Bone disease</span><span>D. Extrahepatic cholestasis</span><span>E. Gilbert’s syndrome</span></span> <span class="src">AC77</span></li>
+      <li>40 year-old man, normal ALP level, enzyme that transfer gamma glutamyl group elevated, what is the most likely diagnosis? <span class="opts"><span>A. Alcoholism</span><span>B. Pregnancy</span><span>C. Puberty</span><span>D. Bone disease</span></span> <span class="src">AC75 · AC78</span></li>
+    </ol>
+  </section>
+  <div class="foot">
+    <div class="key">
+      <h3>Answer key</h3>
+      <p><b>1. A</b> — Hepatobiliary disease elevates ALP via bile acid–induced synthesis (vs AST/ALT leakage); GGT has higher hepatobiliary sensitivity than ALP.</p>
+      <p><b>2. A</b> — GGT (or 5′NT) distinguishes hepatic from bone-growth ALP in an adolescent; AST/ALT evaluate hepatocellular injury instead.</p>
+      <p><b>3. C</b> — GGT is not elevated in bone disease, so isolated ↑ ALP with normal GGT points to a bone source rather than cholestasis (B/D).</p>
+      <p><b>4. A</b> — Alcohol induces GGT with normal ALP (AC75 binge drinking also gives ↑ AST/ALT, normal ALP, ↑ GGT); pregnancy/puberty/bone raise ALP, not GGT.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 7: TOPIC 6 -->
+<section class="page">
+  <div class="top">
+    <span>Liver Chemistry and Function Tests · Topic 6 of 9</span>
+    <span><b>Pages 1159–1160</b> · p. 7</span>
+  </div>
+  <h1>5′-Nucleotidase, Cholestatic Workup &amp; Serum Albumin</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="12-liver-chemistry-and-function-tests-slides/006.jpg" alt=""><figcaption>p. 1159</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="12-liver-chemistry-and-function-tests-slides/007.jpg" alt=""><figcaption>p. 1160</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>5′-Nucleotidase &amp; cholestatic workup <small>pp. 1159–1160</small></h2>
+      <ul>
+        <li>⟨5′NT⟩ sits on canalicular/sinusoidal membranes, plateaus ~age 50, and is normal in bone disease; electrophoresis is most precise for ⟨ALP⟩ source, while ⟨GGTP⟩ is preferred over ⟨5′NT⟩ because early injury may spare ⟨5′NT⟩.</li>
+        <li>⟨ALP⟩ ≥<span class="k">4×</span> ULN occurs in ~75% of chronic {cholestasis}; RUQ US separates <span class="k">non-dilated ducts</span> (intrahepatic) from <span class="k">dilated ducts</span> (extrahepatic → ERCP/CT/EUS).</li>
+        <li>Intrahepatic causes: drugs (bland cholestasis, cholestatic/granulomatous hepatitis, vanishing bile duct syndrome), <span class="k">PBC</span> (middle-aged women, T-cell duct loss, <span class="k">AMA+ in 95%</span>), <span class="k">PSC</span> (younger men, IBD, MRCP/ERCP), granulomatous disease (exclude infection; sarcoidosis most common, ↑ ⟨ACE⟩), viral (EBV/CMV), BRIC.</li>
+        <li>Extrahepatic causes: intrinsic (choledocholithiasis, cholangiocarcinoma, ampullary cancer, sclerosing cholangitis, AIDS cholangiopathy) vs extrinsic (pancreatic cancer/pancreatitis, Mirizzi syndrome, portal nodes).</li>
+      </ul>
+      <h2>Serum albumin (synthetic function) <small>pp. 1159–1160</small></h2>
+      <ul>
+        <li>Hepatocyte-exclusive (~15 g/day; 75% plasma oncotic pressure; t<sub>1/2</sub> <span class="k">14–21</span> days); also reduced by malnutrition, protein-losing enteropathy, nephrotic syndrome, chronic inflammation, and hormones.</li>
+        <li>Long half-life makes it unreliable in acute liver injury (&lt;<span class="k">3</span> g/dL in newly diagnosed hepatitis suggests <span class="k">chronic disease</span>); excellent marker in chronic liver disease except <span class="k">ascites</span> (↑ volume of distribution); useless for low-suspicion screening.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 35-year-old man is referred for abnormal LFT revealing elevation of an enzyme suggestive for cholestasis pattern. What is the physiologic role of this enzyme? <span class="opts"><span>A. Transferring amino group from aspartate</span><span>B. Conjugating bilirubin</span><span>C. Removing phosphate groups from substrates</span><span>D. Generating pyruvic acid from alanine</span><span>E. Transferring carboxyl group</span></span> <span class="src">AC73 · AC76 · AC78</span></li>
+      <li>ผู้ป่วยมีอาการตาเหลือง ตรวจพบค่า ALP สูงกว่า ALT มักเกิดจากสาเหตุในข้อใด <span class="gloss">(Jaundice with ALP &gt; ALT is most likely caused by?)</span> <span class="opts"><span>A. Gilbert’s syndrome</span><span>B. Acute viral hepatitis</span><span>C. Acute alcoholic hepatitis</span><span>D. Common hepatic duct tumor</span></span> <span class="src">AC70 · AC80 · AC81</span></li>
+      <li>A 60-year-old man with chronic hepatitis B. Which abnormality in which test best indicates abnormal liver function? <span class="opts"><span>A. Albumin</span><span>B. ALP</span><span>C. AST</span><span>D. ALT</span><span>E. GGT</span></span> <span class="src">AC79</span></li>
+      <li>ผู้ป่วยชายไทย... แพทย์วินิจฉัยว่าเป็น acute hepatitis A อาการใดที่น่าจะพบน้อยที่สุดในผู้ป่วย <span class="gloss">(Acute hepatitis A: which finding is least likely?)</span> <span class="opts"><span>A. Low grade fever</span><span>B. Pitting edema at foot</span><span>C. Icteric sclera</span><span>D. Palpable liver</span><span>E. RUQ tenderness</span></span> <span class="src">AC68</span></li>
+    </ol>
+  </section>
+  <div class="foot">
+    <div class="key">
+      <h3>Answer key</h3>
+      <p><b>1. C</b> — ALP is a phosphatase removing phosphate groups (AC73/AC78; AC76 tested GGT transferring glutamyl groups; A = AST, D = ALT).</p>
+      <p><b>2. D</b> — ALP disproportionately above ALT indicates cholestasis such as common hepatic duct tumor (AC80 pancreatic head Ca &amp; AC81 distal CBD stricture similarly dilate ducts).</p>
+      <p><b>3. A</b> — Albumin measures true hepatic synthetic function in chronic liver disease; ALP, AST, ALT, and GGT are biochemical injury/cholestasis enzymes.</p>
+      <p><b>4. B</b> — Because albumin’s half-life is 14–21 days, hypoalbuminemia and pitting edema rarely develop in acute hepatitis A (unlike fever, icterus, tender liver).</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 8: TOPIC 7 -->
+<section class="page">
+  <div class="top">
+    <span>Liver Chemistry and Function Tests · Topic 7 of 9</span>
+    <span><b>Page 1161</b> · p. 8</span>
+  </div>
+  <h1>Prothrombin Time (INR) &amp; Noninvasive Tests for Hepatic Fibrosis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="8"><img src="12-liver-chemistry-and-function-tests-slides/008.jpg" alt=""><figcaption>p. 1161</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Prothrombin time &amp; INR <small>p. 1161</small></h2>
+      <ul>
+        <li>Liver makes all clotting factors except endothelial <span class="k">factor VIII</span>; PT tests extrinsic {coagulation} (II, V, VII, X); ISI/INR validated for warfarin, not cirrhosis; PTT less sensitive.</li>
+        <li>Best synthetic marker in <span class="k">acute liver disease</span> (<span class="k">factor VII</span> t<sub>1/2</sub> <span class="k">6</span> h); prognostic in ALF, alcoholic hepatitis, MELD; misses reduced protein C/antithrombin (poor cirrhosis bleeding predictor).</li>
+        <li>Low endothelial factor = <span class="k">DIC</span>; ≥<span class="k">30%</span> PT drop after <span class="k">IV vitamin K</span> (10 mg; oral poorly absorbed in jaundice) confirms hypovitaminosis K (II, VII, IX, X).</li>
+      </ul>
+      <h2>Noninvasive fibrosis tests <small>p. 1161</small></h2>
+      <ul>
+        <li>Biopsy is gold standard; <span class="k">hyaluronic acid</span> (&gt;100 mg/L; 83% sens, 78% spec; {sinusoidal capillarization}), FibroTest (5 markers), FIBROSpect II (3 markers).</li>
+        <li><span class="k">FibroScan</span> (50 Hz US; 100× biopsy area; best for cirrhosis) vs <span class="k">MRE</span> (65 Hz; superior staging, costlier).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ผู้ป่วยตับอักเสบเรื้อรัง PT ผิดปกติ จะพบการลดลงของ factor ตัวใดเป็นอันดับแรก <span class="gloss">(Prolonged PT: which factor drops first?)</span> <span class="opts"><span>A. I</span><span>B. II</span><span>C. V</span><span>D. VII</span><span>E. IX</span></span> <span class="src">AC68 · AC77</span></li>
+      <li>13yo boy with biliary atresia has biliary obstruction and prolonged PT corrected by IV vitamin K. Mechanism? <span class="opts"><span>A. Vitamin K inhibitor</span><span>B. Vitamin K malabsorption</span><span>C. DIC</span><span>D. Impaired synthesis</span><span>E. ↑ factor IX</span></span> <span class="src">AC79</span></li>
+      <li>58yo with cholangitis cirrhosis has prolonged INR uncorrected by vitamin K. Most likely cause? <span class="opts"><span>A. DIC</span><span>B. Vitamin K inhibitor</span><span>C. Vitamin K malabsorption</span><span>D. Impaired hepatic synthetic function</span><span>E. Congenital deficiency</span></span> <span class="src">AC70 · AC80</span></li>
+      <li>Suicidal patient with Acetaminophen overdose. Best indicator for hepatic function loss? <span class="opts"><span>A. Globulin</span><span>B. Albumin</span><span>C. Prothrombin time</span><span>D. AST</span><span>E. ALT</span></span> <span class="src">AC80</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S1E6 “The Socratic Method” (vitamin K deficiency): Lucille Palmeiro collapses with a clot then vomits blood, leading House to suspect vitamin K deficiency.</p>
+  <div class="foot">
+    <div class="key">
+      <h3>Answer key</h3>
+      <p><b>1. D</b> — Factor VII has the shortest half-life (6 h); AC77 also notes cirrhosis lowers factors II and VII while sparing factor VIII.</p>
+      <p><b>2. B</b> — Complete correction after IV vitamin K proves cholestatic vitamin K malabsorption rather than hepatocyte synthetic failure (D).</p>
+      <p><b>3. D</b> — Persistent INR elevation despite IV vitamin K rules out malabsorption (C) and proves synthetic failure (AC70; AC81 pairs IV vit K/FVIII).</p>
+      <p><b>4. C</b> — PT reflects acute synthetic failure via factor VII (6 h); albumin (14–21 d) lags and AST/ALT measure injury, not function.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 9: TOPIC 8 -->
+<section class="page">
+  <div class="top">
+    <span>Liver Chemistry and Function Tests · Topic 8 of 9</span>
+    <span><b>Page 1162</b> · p. 9</span>
+  </div>
+  <h1>Quantitative Liver Function Tests, Bile Acids &amp; DILI</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="12-liver-chemistry-and-function-tests-slides/009.jpg" alt=""><figcaption>p. 1162</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Quantitative LFTs (mostly research) <small>p. 1162</small></h2>
+      <ul>
+        <li><span class="k">Indocyanine green</span> (ICG): 97% excreted unchanged into bile; insensitive and inaccurate for cirrhosis blood flow (↓ extraction).</li>
+        <li><span class="k">Galactose elimination capacity</span> (GEC): measures functional hepatic mass; predicts short- and long-term cirrhosis mortality.</li>
+        <li>Caffeine clearance: probes ⟨cytochrome P450 1A2⟩, ⟨N-acetyltransferase⟩, and ⟨xanthine oxidase⟩ (↑ by tobacco, ↓ with age).</li>
+        <li>Lidocaine → <span class="k">MEGX</span> via hepatic ⟨CYP450⟩ (not superior to CTP or MELD); <sup>14</sup>C/<sup>15</sup>C <span class="k">aminopyrine breath test</span> measures mixed-function oxidase mass via exhaled labeled CO<sub>2</sub> (healthy 6.6 ± 1.3% in 2 h; ↓ in hepatocellular injury).</li>
+      </ul>
+      <h2>Serum bile acids <small>p. 1162</small></h2>
+      <ul>
+        <li>Synthesized from cholesterol, conjugated to glycine/taurine, actively reabsorbed in small intestine, and extracted from portal blood (sensitive but nonspecific; poor histologic correlation).</li>
+        <li>Elevated in {cholestasis} but <span class="k">normal in Gilbert</span> and <span class="k">Dubin-Johnson</span> syndromes → distinguishes these benign defects from cholestatic liver disease.</li>
+      </ul>
+      <h2>Drug-induced liver injury (DILI) <small>p. 1162</small></h2>
+      <ul>
+        <li><span class="k">Idiosyncratic</span> DILI: unpredictable, therapeutic doses, 1/1,000–1/100,000, latency 5–90+ days<br>* whereas <span class="k">dose-dependent</span> DILI is predictable and high-incidence (classic: <span class="k">acetaminophen</span>, &gt;15 g in 80% of cases; ≤4 g/day can injure chronic ethanol users).</li>
+        <li><span class="k">King’s College criteria</span> (poor prognosis in overdose injury): arterial pH &lt;<span class="k">7.3</span>, OR INR &gt;<span class="k">6.5</span> + Cr &gt;3.4 g/dL (source prints g/dL) + stage 3–4 hepatic encephalopathy.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Past papers &amp; checks</h3>
+    <ol class="qs">
+      <li>How do serum bile acid levels help distinguish cholestatic liver disease from Gilbert syndrome or Dubin-Johnson syndrome? <span class="src">Check</span></li>
+      <li>What are the two King’s College criteria pathways that identify poor prognosis in acetaminophen-induced liver injury? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot">
+    <div class="key">
+      <h3>Answer key</h3>
+      <p><b>1. Elevated vs normal</b> — Serum bile acids rise in cholestatic liver diseases because biliary excretion fails, but stay normal in Gilbert and Dubin-Johnson syndromes.</p>
+      <p><b>2. pH &lt;7.3 OR triad</b> — Arterial pH &lt;7.3 alone, OR all three of INR &gt;6.5, serum creatinine &gt;3.4 (printed g/dL), and stage 3–4 encephalopathy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 10: TOPIC 9 -->
+<section class="page">
+  <div class="top">
+    <span>Liver Chemistry and Function Tests · Topic 9 of 9</span>
+    <span><b>Page 1163</b> · p. 10</span>
+  </div>
+  <h1>Hy’s Law, Surgical Candidacy &amp; MELD / MELD-Na Allocation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="12-liver-chemistry-and-function-tests-slides/010.jpg" alt=""><figcaption>p. 1163</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Hy’s Law &amp; perioperative risk by liver disease <small>p. 1163</small></h2>
+      <ul>
+        <li>Isolated aminotransferase elevation (&gt;3× ULN) in DILI usually resolves after drug withdrawal, whereas elevation plus <span class="k">clinical jaundice</span> (Hy’s Law) raises mortality to <span class="k">10%</span>.</li>
+        <li>Routine pre-op LFTs are not recommended in healthy patients, but unexpected elevation requires postponing elective surgery; <span class="k">acute viral hepatitis</span> carries ~<span class="k">9.5%</span> laparotomy mortality.</li>
+        <li>Chronic hepatitis risk tracks histology (portal/interface = low; panlobular = high); in alcohol-associated disease, steatosis is low risk whereas <span class="k">alcoholic hepatitis</span> reaches <span class="k">55%</span> mortality → require 3–6 months abstinence.</li>
+        <li>Abdominal surgery mortality in cirrhosis by Child-Pugh class: Class A <span class="k">10%</span> (may proceed), Class B <span class="k">30–31%</span> (optimize first), Class C <span class="k">76–82%</span> (prohibitive — avoid surgery).</li>
+      </ul>
+      <h2>MELD &amp; MELD-Na equations <small>p. 1163</small></h2>
+      <ul>
+        <li>Created for TIPS survival, validated for non-transplant surgery and liver transplant allocation (working range <span class="k">6–40</span>), using three objective variables (creatinine, total bilirubin, INR):
+          \[\text{MELD} = 9.57 \ln(\text{Cr}) + 3.78 \ln(\text{TB}) + 11.2 \ln(\text{INR}) + 6.43\]
+        </li>
+        <li>Added <span class="k">serum sodium</span> in 2016 for organ allocation (prevents <span class="k">7%</span> of waitlist deaths; not yet studied for non-LT surgical risk):
+          \[\text{MELD-Na} = \text{MELD} + 1.32(137 - \text{Na}) - [0.033 \times \text{MELD} \times (137 - \text{Na})]\]
+        </li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Past papers &amp; checks</h3>
+    <ol class="qs">
+      <li>What defines Hy’s Law in drug-induced liver injury, and how does it change expected prognosis compared with isolated aminotransferase elevation? <span class="src">Check</span></li>
+      <li>A patient with Child-Pugh class C cirrhosis is scheduled for elective abdominal surgery. What is the estimated mortality risk and recommended surgical decision? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey’s Anatomy S6E4 “Tainted Obligation” (liver transplant): Thatcher Grey’s liver fails after years of alcohol abuse, forcing Meredith to step in and donate part of her own liver.</p>
+  <div class="foot">
+    <div class="key">
+      <h3>Answer key</h3>
+      <p><b>1. Aminotransferases + jaundice (10%)</b> — Isolated &gt;3× aminotransferase rise typically resolves on stopping the drug, whereas accompanying clinical jaundice raises mortality to 10%.</p>
+      <p><b>2. 76–82%; avoid surgery</b> — Child-Pugh C carries prohibitive operative mortality (vs 10% in Class A and 30–31% after optimization in Class B).</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 11: SUMMARY 1 -->
+<section class="page">
+  <div class="top">
+    <span>Liver Chemistry and Function Tests · Summary 1 of 2</span>
+    <span><b>Pages 1154–1160</b> · p. 11</span>
+  </div>
+  <h1>Summary: Bilirubin, Aminotransferases &amp; Cholestatic Panels</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Bilirubin pathway &amp; isolated hyperbilirubinemia <small>pp. 1154–1156</small></h2>
+      <ul>
+        <li>Heme → (⟨heme oxygenase⟩) biliverdin → (⟨biliverdin reductase⟩) unconjugated bilirubin → binds <span class="k">serum carrier</span> (albumin) → hepatocyte OATP/⟨GST⟩ → ER ⟨B-UGT⟩ {glucuronidation} → <span class="k">ATP-dependent MRP2</span> export → gut bacterial ⟨β-glucuronidase⟩ → <span class="k">colorless urobilinogen</span> ({enterohepatic circulation} + urine fraction).</li>
+        <li>Diazo assay: direct = conjugated (30–60 s), total = with accelerant (30–60 min); <span class="k">delta bilirubin</span> (covalently bound; prolonged albumin-like t<sub>1/2</sub>) explains slow jaundice resolution without urinary pigment.</li>
+        <li>Isolated direct &lt;<span class="k">15%</span>: {hemolysis}, rifampin/probenecid, <span class="k">Gilbert</span> (6–12%, ~1/3 ⟨B-UGT⟩), Crigler-Najjar II (&lt;10%) / I (0%, kernicterus); direct &gt;15% (often &gt;50%): <span class="k">Dubin-Johnson</span> (MRP2) or <span class="k">Rotor</span> (OATP1B1/1B3).</li>
+        <li>Conjunctival icterus ≥3.0 mg/dL; unconjugated bilirubin is never filtered into urine; <span class="k">bilirubinuria</span> = conjugated hyperbilirubinemia.</li>
+      </ul>
+      <h2>Aminotransferases (hepatocellular injury) <small>pp. 1156–1157</small></h2>
+      <ul>
+        <li>⟨ALT⟩ (cytosolic, liver-specific) and ⟨AST⟩ (cytosol + mitochondria, widespread); ULN ≤30 U/L men, ≤19 U/L women; degree does not reflect extent of necrosis.</li>
+        <li>&gt;<span class="k">1000</span> U/L: viral hepatitis, drugs/toxins, <span class="k">ischemic hepatitis</span> (also AIH, Budd-Chiari, Wilson ALF, acute CBD stone).</li>
+        <li>⟨AST⟩/⟨ALT⟩ &gt;<span class="k">2</span> (&lt;300 U/L) = <span class="k">alcohol-associated</span> liver disease (vitamin B<sub>6</sub> deficiency); persistent HCV/NAFLD &lt;1 shifts &gt;<span class="k">1</span> in cirrhosis; asymptomatic ≤5× → repeat, stop drugs, check ⟨CK⟩/⟨aldolase⟩, screen HBV/HCV/Fe/AIH/Wilson/NAFLD, then α<sub>1</sub>-AT/TFTs/celiac (3–4%).</li>
+      </ul>
+      <h2>Cholestasis &amp; synthetic protein <small>pp. 1157–1160</small></h2>
+      <ul>
+        <li>⟨ALP⟩ rises via bile acid–induced synthesis (physiologic ↑ in O/B fatty meal, adolescents 2×, older women; low in Wilson ALF + hemolysis); confirm liver origin with <span class="k">GGTP</span> (preferred over ⟨5′NT⟩; normal in bone disease/pregnancy; induced by alcohol &amp; antiepileptics).</li>
+        <li>RUQ US: non-dilated = intrahepatic (drugs/VBDS, <span class="k">PBC</span> [95% AMA+], <span class="k">PSC</span> [IBD, MRCP], sarcoidosis, EBV/CMV) vs dilated = extrahepatic (stone, malignancy → ERCP/CT).</li>
+        <li>Albumin (t<sub>1/2</sub> <span class="k">14–21</span> d) assesses <span class="k">chronic</span> synthetic function (&lt;3 g/dL suggests longstanding injury; confounded by ascites, malnutrition, nephrotic syndrome, inflammation).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Review checks</h3>
+    <ol class="qs">
+      <li><b>Quiz</b> · Why does acute liver failure produce predominantly conjugated rather than unconjugated hyperbilirubinemia? <span class="src">Check</span></li>
+      <li><b>Think</b> · A 62-year-old woman has isolated ALP 2× ULN, normal GGT, and normal bilirubin. What is the most likely tissue source, and why? <span class="src">Check</span></li>
+      <li><b>Think</b> · A patient with prolonged obstructive jaundice improves clinically after stenting, yet total serum bilirubin falls very slowly and urine bilirubin is absent. What explains this? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot">
+    <div class="key">
+      <h3>Answer key</h3>
+      <p><b>1. MRP2 ATP step</b> — Canalicular export of conjugated bilirubin via MRP2 is the only ATP-dependent step, so it fails first in acute liver injury.</p>
+      <p><b>2. Bone (or physiologic age)</b> — Normal GGT excludes hepatobiliary cholestasis; ALP rises physiologically in older women and in bone disease.</p>
+      <p><b>3. Delta bilirubin</b> — Conjugated bilirubin covalently bound to albumin has a 14–21 day half-life and is not filtered by the glomerulus.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 12: SUMMARY 2 -->
+<section class="page">
+  <div class="top">
+    <span>Liver Chemistry and Function Tests · Summary 2 of 2</span>
+    <span><b>Pages 1161–1163</b> · p. 12</span>
+  </div>
+  <h1>Summary: Synthetic Function, Fibrosis, DILI &amp; Prognostic Scores</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Prothrombin time (INR) vs albumin <small>pp. 1160–1161</small></h2>
+      <ul>
+        <li>Liver synthesizes all clotting factors except endothelial <span class="k">factor VIII</span>; PT (factors II, V, VII, X) tracks <span class="k">rapid-onset</span> synthetic failure via <span class="k">factor VII</span> (t<sub>1/2</sub> <span class="k">6</span> h), whereas albumin (14–21 d) tracks chronic dysfunction.</li>
+        <li>Differentiating prolonged PT: ↓ endothelial clotting factor = <span class="k">DIC</span>; normal/↑ level + ≥<span class="k">30%</span> correction after <span class="k">IV vitamin K</span> (10 mg) = hypovitaminosis K; no correction = hepatic synthetic failure.</li>
+        <li>PT/INR does not measure cirrhosis bleeding risk (ignores reduced protein C and antithrombin) and ISI is not validated for cirrhosis.</li>
+      </ul>
+      <h2>Fibrosis, quantitative LFTs &amp; cholestatic acids <small>pp. 1161–1162</small></h2>
+      <ul>
+        <li>Noninvasive fibrosis: <span class="k">hyaluronic acid</span> (&gt;100 mg/L; sinusoidal capillarization), FibroTest/FIBROSpect II, <span class="k">FibroScan</span> (50 Hz US; best for cirrhosis vs non-cirrhosis), <span class="k">MRE</span> (65 Hz; superior staging).</li>
+        <li>Quantitative LFTs (research): ICG (97% bile), GEC (functional mass), caffeine (CYP1A2), lidocaine/MEGX (CYP450), aminopyrine breath test (mixed-function oxidase).</li>
+        <li>Serum <span class="k">bile acids</span> rise in {cholestasis} but stay normal in Gilbert and Dubin-Johnson syndromes.</li>
+      </ul>
+      <h2>DILI, surgical candidacy &amp; MELD / MELD-Na <small>pp. 1162–1163</small></h2>
+      <ul>
+        <li>Idiosyncratic DILI (unpredictable, 5–90 d) vs dose-dependent (<span class="k">acetaminophen</span> &gt;15 g; ≤4 g/day in chronic ethanol); <span class="k">King’s College</span> poor prognosis = pH &lt;7.3 OR INR &gt;6.5 + Cr &gt;3.4 (printed g/dL) + stage 3–4 encephalopathy; <span class="k">Hy’s Law</span> (aminotransferases + jaundice) = up to <span class="k">10%</span> mortality.</li>
+        <li>Postpone elective surgery in acute viral hepatitis (~9.5% mortality) and alcoholic hepatitis (up to 55%; 3–6 mo abstinence); cirrhosis abdominal surgery mortality: Child-Pugh A <span class="k">10%</span>, B <span class="k">30–31%</span>, C <span class="k">76–82%</span> (avoid).</li>
+        <li>Transplant allocation (range 6–40) uses Cr, TB, INR, and Na: \(\text{MELD} = 9.57\ln(\text{Cr}) + 3.78\ln(\text{TB}) + 11.2\ln(\text{INR}) + 6.43\); MELD-Na prevents <span class="k">7%</span> of waitlist deaths.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Review checks</h3>
+    <ol class="qs">
+      <li><b>Quiz</b> · Which three laboratory variables enter the original MELD score, and which fourth variable was added in 2016? <span class="src">Check</span></li>
+      <li><b>Think</b> · A patient with chronic cholestasis has INR 2.4, normal factor VIII, and INR drops to 1.2 after IV vitamin K. What is the diagnosis, and why not give oral vitamin K? <span class="src">Check</span></li>
+      <li><b>Think</b> · Why is a cirrhotic patient with INR 2.0 not necessarily protected from thrombosis or accurately risk-stratified for bleeding by PT alone? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot">
+    <div class="key">
+      <h3>Answer key</h3>
+      <p><b>1. Cr, TB, INR; + Na</b> — Original MELD combines creatinine, total bilirubin, and INR; serum sodium was added in 2016 (MELD-Na) to cut waitlist mortality by 7%.</p>
+      <p><b>2. Vitamin K malabsorption</b> — Normal factor VIII excludes DIC and ≥30% correction proves vitamin K deficiency; oral vitamin K is poorly absorbed in jaundice.</p>
+      <p><b>3. Anticoagulants fall too</b> — PT measures only procoagulant factors and ignores parallel reductions in hepatic anticoagulants protein C and antithrombin.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>
