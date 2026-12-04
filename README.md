@@ -1,6 +1,6 @@
 # GI I handouts
 
-3000268 Alimentary System I (GI block). Follow-along lecture handouts for GoodNotes, 19 lectures.
+3000268 Alimentary System I · GI Block. Follow-along lecture handouts for GoodNotes, 19 lectures.
 
 Each handout shows the lecture's own pages whole, with tape-ready bullets, AC-based learning items with an answer key,
 and Netflix-based learning episode lines. The QR codes on each cover open the page here and the Google Drive folder.
@@ -27,9 +27,9 @@ and Netflix-based learning episode lines. The QR codes on each cover open the pa
 | 11 | [Physiology of GI motility](https://kaopunnawit.github.io/gi-1-handouts/11-gi-motility-handout.html) | Pakkapon Rattanachaisit, MD | 16 |
 | 12-1 | [Liver physiology (part 1)](https://kaopunnawit.github.io/gi-1-handouts/12-1-liver-physiology-part-1-handout.html) | Maneerat Chayanupatkul, MD | 15 |
 | 12-2 | [Liver chemistry and function tests](https://kaopunnawit.github.io/gi-1-handouts/12-2-liver-physiology-part-2-handout.html) | Assoc. Prof. Maneerat Chayanupatkul, MD | 9 |
-| 12 | [Liver Chemistry and Function Tests](https://kaopunnawit.github.io/gi-1-handouts/12-liver-chemistry-and-function-tests-handout.html) | Chapter 73 · Daniel S. Pratt (Sleisenger & Fordtran) | 9 |
+| 12 | [Liver Chemistry and Function Tests](https://kaopunnawit.github.io/gi-1-handouts/12-liver-chemistry-and-function-tests-handout.html) | Chapter 73 | 9 |
 | 13 | [Physiology of gastrointestinal and pancreatic secretion](https://kaopunnawit.github.io/gi-1-handouts/13-gi-secretion-handout.html) | ศ.พญ.ดวงพร วีระวัฒกานนท์ (Prof. Duangporn Werawatganon, MD) | 17 |
-| 14 | [Digestion and absorption of food](https://kaopunnawit.github.io/gi-1-handouts/14-gi-digestion-and-absorption-handout.html) | การดูดซึมอาหาร · ศ.พญ.ดวงพร วีระวัฒกานนท์ (Prof. Duangporn Werawatganon, MD) | 15 |
+| 14 | [Digestion and absorption of food](https://kaopunnawit.github.io/gi-1-handouts/14-gi-digestion-and-absorption-handout.html) | การดูดซึมอาหาร | 15 |
 | 15 | [Control of food intake](https://kaopunnawit.github.io/gi-1-handouts/15-control-food-intake-handout.html) | Pakkapon Rattanachaisit, MD | 11 |
 
 ## Topics
