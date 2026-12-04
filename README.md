@@ -131,8 +131,7 @@ Search this page for a disease, drug, hormone or structure to find its lecture.
 - Cadaveric Dissection Review: IMA & Hypogastric Plexus
 - Summary 1: Mesenteric Arteries & Colonic Collaterals
 - Summary 2: Autonomic Nervous System of the Abdomen
-- Spot review 1
-- Spot review 2
+- Spot review
 
 
 ### 04b · Superior & Inferior Mesenteric Arteries & Autonomic Nerves of the Abdomen
@@ -170,8 +169,7 @@ Search this page for a disease, drug, hormone or structure to find its lecture.
 - Portosystemic anastomoses: paraumbilical and retroperitoneal
 - Summary 1: liver
 - Summary 2: biliary tract and portal system
-- Spot review 1
-- Spot review 2
+- Spot review
 
 
 ### 06 · Histology of the gastrointestinal tract
@@ -247,6 +245,7 @@ Search this page for a disease, drug, hormone or structure to find its lecture.
 - Angiography of the abdomen
 - Summary 1: plain films and contrast studies
 - Summary 2: ultrasound, CT, MRI and angiography
+- Spot review
 
 
 ### 08-2 · Topographic Anatomy of the Abdomen
