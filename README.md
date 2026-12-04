@@ -65,6 +65,7 @@ Search this page for a disease, drug, hormone or structure to find its lecture.
 - Lab direction: rectus sheath and the inner wall
 - Summary 1: surface, layers and muscles
 - Summary 2: peritoneum and clinical anatomy
+- Spot review
 
 
 ### 02 · Upper GI tract, pancreas and spleen
@@ -88,6 +89,7 @@ Search this page for a disease, drug, hormone or structure to find its lecture.
 - Celiac trunk: level, territory and branches
 - Summary 1: GI divisions, esophagus and stomach
 - Summary 2: duodenum, pancreas, spleen and celiac trunk
+- Spot review
 
 
 ### 03 · Lower GI tract
@@ -108,6 +110,7 @@ Search this page for a disease, drug, hormone or structure to find its lecture.
 - Clinical application
 - Summary 1: small intestine
 - Summary 2: colon, rectum and anal canal
+- Spot review
 
 
 ### 04a · Superior and Inferior Mesenteric Arteries & ANS of the Abdomen
@@ -128,6 +131,8 @@ Search this page for a disease, drug, hormone or structure to find its lecture.
 - Cadaveric Dissection Review: IMA & Hypogastric Plexus
 - Summary 1: Mesenteric Arteries & Colonic Collaterals
 - Summary 2: Autonomic Nervous System of the Abdomen
+- Spot review 1
+- Spot review 2
 
 
 ### 04b · Superior & Inferior Mesenteric Arteries & Autonomic Nerves of the Abdomen
@@ -165,6 +170,8 @@ Search this page for a disease, drug, hormone or structure to find its lecture.
 - Portosystemic anastomoses: paraumbilical and retroperitoneal
 - Summary 1: liver
 - Summary 2: biliary tract and portal system
+- Spot review 1
+- Spot review 2
 
 
 ### 06 · Histology of the gastrointestinal tract
@@ -195,6 +202,7 @@ Search this page for a disease, drug, hormone or structure to find its lecture.
 - Clinical lower GI
 - Summary 1: mouth, esophagus and stomach
 - Summary 2: intestines and their defences
+- Spot review
 
 
 ### 07 · Histology and Cell Biology of Accessory Digestive Glands
@@ -213,6 +221,7 @@ Search this page for a disease, drug, hormone or structure to find its lecture.
 - Salivary excretory ducts and striated duct function
 - Summary: liver and gallbladder
 - Summary: pancreas and salivary glands
+- Spot review
 
 
 ### 08-1 · Radiologic anatomy of the GI tract and hepatobiliary system
@@ -249,6 +258,7 @@ Search this page for a disease, drug, hormone or structure to find its lecture.
 - Transverse ultrasonography: liver and celiac trunk
 - Ultrasonography: pancreas and sagittal great vessels
 - Summary
+- Spot review
 
 
 ### 09 · Basic of gut microbiota
